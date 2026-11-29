@@ -1,0 +1,301 @@
+complaint_id,date_received,product,sub_product,issue,sub_issue,company,state,complaint_what_happened,company_response
+9999500,2024-09-03T21:28:03.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,JPMORGAN CHASE & CO.,CA,,Closed with explanation
+9999439,2024-09-03T21:48:18.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,JPMORGAN CHASE & CO.,FL,,Closed with explanation
+9999411,2024-09-03T23:31:35.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"SOFI TECHNOLOGIES, INC.",CA,,Closed with explanation
+9999372,2024-09-03T23:54:57.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Bounced checks or returned payments,JPMORGAN CHASE & CO.,CA,,Closed with explanation
+9999355,2024-09-03T21:08:34.000Z,Checking or savings account,CD (Certificate of Deposit),Managing an account,Funds not handled or disbursed as instructed,"AXOS FINANCIAL, INC.",OH,,Closed with explanation
+9999353,2024-09-03T20:26:38.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,JPMORGAN CHASE & CO.,SC,,Closed with monetary relief
+9999346,2024-09-03T22:10:49.000Z,Checking or savings account,CD (Certificate of Deposit),Closing an account,Can't close your account,GOLDMAN SACHS BANK USA,OR,,Closed with explanation
+9999336,2024-09-03T23:12:15.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"BANK OF AMERICA, NATIONAL ASSOCIATION",MO,,Closed with explanation
+9999313,2024-09-03T23:07:18.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,GOLDMAN SACHS BANK USA,OR,,Closed with explanation
+9999296,2024-09-03T11:04:48.000Z,Checking or savings account,Savings account,Managing an account,Banking errors,"AXOS FINANCIAL, INC.",FL,,Closed with explanation
+9999293,2024-09-04T00:35:35.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Overdrafts and overdraft fees,WELLS FARGO & COMPANY,TX,,Closed with explanation
+9999251,2024-09-03T23:14:36.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,WELLS FARGO & COMPANY,WI,,Closed with explanation
+9999148,2024-09-03T22:29:37.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"Early Warning Services, LLC",GA,,Closed with explanation
+9999035,2024-09-04T00:15:32.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,"Early Warning Services, LLC",MI,,Closed with explanation
+9998923,2024-09-03T23:25:21.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,WELLS FARGO & COMPANY,CA,,Closed with monetary relief
+9998915,2024-09-03T23:06:09.000Z,Checking or savings account,CD (Certificate of Deposit),Managing an account,Banking errors,GOLDMAN SACHS BANK USA,CA,,Closed with explanation
+9998842,2024-09-04T00:15:10.000Z,Checking or savings account,Savings account,Managing an account,Funds not handled or disbursed as instructed,GOLDMAN SACHS BANK USA,CA,,Closed with explanation
+9998696,2024-09-03T23:29:40.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,NAVY FEDERAL CREDIT UNION,MI,,Closed with monetary relief
+9998632,2024-09-04T00:01:35.000Z,Checking or savings account,Checking account,Managing an account,Problem accessing account,ALLY FINANCIAL INC.,OR,,Closed with explanation
+9998472,2024-09-04T00:06:17.000Z,Checking or savings account,Other banking product or service,Managing an account,Banking errors,REGIONS FINANCIAL CORPORATION,AR,,Closed with explanation
+9998317,2024-09-04T00:30:59.000Z,Checking or savings account,Checking account,Managing an account,Problem making or receiving payments,JPMORGAN CHASE & CO.,NY,,Closed with monetary relief
+9997861,2024-09-04T02:47:38.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,JPMORGAN CHASE & CO.,CA,,Closed with monetary relief
+9997791,2024-09-04T02:26:31.000Z,Checking or savings account,Checking account,Managing an account,Fee problem,WELLS FARGO & COMPANY,PA,,Closed with explanation
+9997639,2024-09-04T02:48:33.000Z,Checking or savings account,Checking account,Closing an account,Can't close your account,CAPITAL ONE FINANCIAL CORPORATION,MD,,Closed with explanation
+9997525,2024-09-04T02:49:11.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,WELLS FARGO & COMPANY,PA,,Closed with explanation
+9997513,2024-09-04T02:25:49.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,CAPITAL ONE FINANCIAL CORPORATION,WV,,Closed with non-monetary relief
+9997509,2024-09-04T02:51:12.000Z,Checking or savings account,Checking account,Managing an account,Problem making or receiving payments,U.S. BANCORP,WA,,Closed with explanation
+9997431,2024-09-04T02:18:27.000Z,Checking or savings account,Checking account,Managing an account,Fee problem,WELLS FARGO & COMPANY,PA,,Closed with explanation
+9996240,2024-09-04T07:02:49.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"CITIBANK, N.A.",NY,,Closed with monetary relief
+9995967,2024-09-04T06:29:23.000Z,Checking or savings account,Checking account,Managing an account,Banking errors,WELLS FARGO & COMPANY,CA,,Closed with explanation
+9995736,2024-09-02T08:40:05.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,JPMORGAN CHASE & CO.,CA,,Closed with explanation
+9995415,2024-09-02T11:57:19.000Z,Checking or savings account,Checking account,Managing an account,Problem making or receiving payments,WELLS FARGO & COMPANY,DC,,Closed with explanation
+9995366,2024-09-02T03:55:10.000Z,Checking or savings account,Other banking product or service,Opening an account,Unable to open an account,"Fidelity National Information Services, Inc. (FNIS)",TX,,Closed with explanation
+9994650,2024-09-02T14:36:33.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,ALLY FINANCIAL INC.,PA,,Closed with explanation
+9994639,2024-09-02T01:39:23.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Overdrafts and overdraft fees,Chime Financial Inc,IN,,Closed with explanation
+9994637,2024-09-02T06:06:00.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,Chime Financial Inc,FL,,Closed with non-monetary relief
+9994619,2024-09-02T14:14:28.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,WELLS FARGO & COMPANY,DC,,Closed with explanation
+9994594,2024-09-02T14:11:11.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,ALLY FINANCIAL INC.,FL,,Closed with explanation
+9994427,2024-09-02T14:32:32.000Z,Checking or savings account,Savings account,Managing an account,Deposits and withdrawals,WELLS FARGO & COMPANY,FL,,Closed with explanation
+9994359,2024-09-02T14:05:28.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"HUNTINGTON NATIONAL BANK, THE",CA,,Closed with explanation
+9994232,2024-09-02T15:05:19.000Z,Checking or savings account,Savings account,Closing an account,Can't close your account,"CITIZENS FINANCIAL GROUP, INC.",NY,,Closed with explanation
+9994107,2024-09-02T14:45:44.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,Chime Financial Inc,GA,,Closed with explanation
+9994072,2024-09-02T14:52:56.000Z,Checking or savings account,Checking account,Opening an account,Didn't receive terms that were advertised,WELLS FARGO & COMPANY,TX,,Closed with explanation
+9994068,2024-08-31T00:38:18.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,Chime Financial Inc,CA,,Closed with explanation
+9994042,2024-09-02T07:17:20.000Z,Checking or savings account,Checking account,Closing an account,Can't close your account,Chime Financial Inc,CA,,Closed with explanation
+9993798,2024-09-02T14:29:55.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,WELLS FARGO & COMPANY,FL,,Closed with monetary relief
+9993621,2024-09-02T16:19:08.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,"Mercury Technologies, Inc.",FL,,Closed with explanation
+9993609,2024-09-02T15:59:21.000Z,Checking or savings account,Checking account,Managing an account,Problem accessing account,"Credit Karma, LLC",NY,,Closed with explanation
+9993314,2024-08-31T05:41:17.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,Chime Financial Inc,CA,,Closed with explanation
+9993284,2024-09-02T14:58:12.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,"CITIZENS FINANCIAL GROUP, INC.",MA,,Closed with explanation
+9993278,2024-09-02T17:17:39.000Z,Checking or savings account,Checking account,Opening an account,Unable to open an account,WELLS FARGO & COMPANY,NV,,Closed with explanation
+9993128,2024-09-02T17:17:04.000Z,Checking or savings account,Savings account,Managing an account,Deposits and withdrawals,"AXOS FINANCIAL, INC.",FL,,Closed with explanation
+9993121,2024-09-02T16:58:39.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"CITIZENS FINANCIAL GROUP, INC.",PA,,Closed with monetary relief
+9993009,2024-09-02T17:33:53.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,JPMORGAN CHASE & CO.,NY,,Closed with explanation
+9992877,2024-09-02T17:50:38.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,"Capstone Capital USA, LLC",TX,,Untimely response
+9992846,2024-09-02T18:02:17.000Z,Checking or savings account,Checking account,Managing an account,Problem accessing account,"CITIBANK, N.A.",OH,,Closed with non-monetary relief
+9992760,2024-09-02T18:01:20.000Z,Checking or savings account,Checking account,Opening an account,Unable to open an account,JPMORGAN CHASE & CO.,IN,,Closed with non-monetary relief
+9992740,2024-09-02T18:46:19.000Z,Checking or savings account,Checking account,Managing an account,Cashing a check,"BANK OF AMERICA, NATIONAL ASSOCIATION",CA,,Closed with explanation
+9992633,2024-09-02T17:50:28.000Z,Checking or savings account,Savings account,Managing an account,Deposits and withdrawals,GOLDMAN SACHS BANK USA,OK,,Closed with explanation
+9992341,2024-09-02T18:42:06.000Z,Checking or savings account,Checking account,Closing an account,Fees charged for closing account,WELLS FARGO & COMPANY,TX,,Closed with explanation
+9992059,2024-09-02T18:53:56.000Z,Checking or savings account,Checking account,Managing an account,Problem making or receiving payments,Revolut Technologies Inc.,FL,,Closed with explanation
+9992039,2024-09-02T19:16:09.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,FinCo Services Inc DBA Current,GA,,Closed with explanation
+9991893,2024-09-02T19:41:20.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,FISERV FINXACT CORE,PA,,Closed with explanation
+9991863,2024-09-02T19:53:59.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Overdrafts and overdraft fees,JPMORGAN CHASE & CO.,FL,,Closed with explanation
+9991832,2024-09-02T19:13:02.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,JPMORGAN CHASE & CO.,IL,,Closed with monetary relief
+9991814,2024-09-02T19:56:55.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,"Fidelity National Information Services, Inc. (FNIS)",CA,,Closed with explanation
+9991776,2024-09-02T18:59:46.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,UNITED SERVICES AUTOMOBILE ASSOCIATION,VA,,Closed with explanation
+9991771,2024-09-02T19:54:52.000Z,Checking or savings account,CD (Certificate of Deposit),Managing an account,Funds not handled or disbursed as instructed,SYNCHRONY FINANCIAL,PA,,Closed with explanation
+9991610,2024-09-02T19:42:21.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Overdrafts and overdraft fees,WELLS FARGO & COMPANY,FL,,Closed with explanation
+9991479,2024-09-02T19:40:45.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,JPMORGAN CHASE & CO.,TX,,Closed with explanation
+9991458,2024-09-02T19:13:35.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,WELLS FARGO & COMPANY,ID,,Closed with explanation
+9991453,2024-09-02T20:35:03.000Z,Checking or savings account,Other banking product or service,Opening an account,Didn't receive terms that were advertised,JPMORGAN CHASE & CO.,NH,,Closed with explanation
+9991254,2024-09-02T21:00:38.000Z,Checking or savings account,Checking account,Opening an account,Didn't receive terms that were advertised,PENTAGON FEDERAL CREDIT UNION,CA,,Closed with explanation
+9991242,2024-09-02T19:58:58.000Z,Checking or savings account,Other banking product or service,Closing an account,Funds not received from closed account,Self Financial Inc.,NY,,Closed with explanation
+9991234,2024-09-02T20:36:41.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,ROBINHOOD MARKETS INC.,UT,,Closed with explanation
+9991082,2024-09-02T21:16:20.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,"BANK OF AMERICA, NATIONAL ASSOCIATION",KS,,Closed with explanation
+9990774,2024-09-02T21:14:18.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,WELLS FARGO & COMPANY,SC,,Closed with explanation
+9990579,2024-09-02T19:58:49.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,WELLS FARGO & COMPANY,NV,,Closed with monetary relief
+9990474,2024-09-02T20:53:29.000Z,Checking or savings account,Checking account,Opening an account,Unable to open an account,"Fidelity National Information Services, Inc. (FNIS)",KY,,Closed with explanation
+9990398,2024-09-02T22:33:07.000Z,Checking or savings account,Checking account,Opening an account,Didn't receive terms that were advertised,WELLS FARGO & COMPANY,CA,,Closed with monetary relief
+9990390,2024-09-02T22:23:35.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,BMO BANK NATIONAL ASSOCIATION,VA,,Closed with explanation
+9990306,2024-09-02T21:25:48.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,WELLS FARGO & COMPANY,FL,,Closed with explanation
+9990242,2024-09-02T22:39:21.000Z,Checking or savings account,Checking account,Managing an account,Banking errors,PENTAGON FEDERAL CREDIT UNION,TX,,Closed with explanation
+9990227,2024-09-02T22:31:07.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,Chime Financial Inc,FL,,Closed with explanation
+9990149,2024-09-02T23:39:29.000Z,Checking or savings account,Checking account,Managing an account,Problem accessing account,NAVY FEDERAL CREDIT UNION,TX,,Closed with explanation
+9990010,2024-09-02T22:59:06.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"Westlake Services, LLC",CA,,Closed with explanation
+9990008,2024-09-02T21:35:36.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,WELLS FARGO & COMPANY,NY,,Closed with explanation
+9989994,2024-09-02T22:06:44.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,"Fidelity National Information Services, Inc. (FNIS)",MI,,Closed with explanation
+9989944,2024-09-02T22:31:31.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,"Block, Inc.",LA,,Closed with explanation
+9989908,2024-09-03T00:06:12.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"Block, Inc.",OH,,Closed with explanation
+9989838,2024-09-03T00:09:25.000Z,Checking or savings account,Savings account,Managing an account,Problem accessing account,HSBC NORTH AMERICA HOLDINGS INC.,CA,,Closed with explanation
+9989497,2024-09-03T00:10:02.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Overdrafts and overdraft fees,"BANK OF AMERICA, NATIONAL ASSOCIATION",TX,,Closed with monetary relief
+9989389,2024-09-03T00:27:04.000Z,Checking or savings account,Other banking product or service,Managing an account,Deposits and withdrawals,"Paypal Holdings, Inc",MA,,Closed with explanation
+9989102,2024-09-03T01:27:57.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Bounced checks or returned payments,NAVY FEDERAL CREDIT UNION,FL,,Closed with explanation
+9989071,2024-09-03T00:57:08.000Z,Checking or savings account,Checking account,Managing an account,Problem making or receiving payments,TRUIST FINANCIAL CORPORATION,MD,,Closed with explanation
+9988841,2024-09-03T01:02:22.000Z,Checking or savings account,Checking account,Managing an account,Cashing a check,WELLS FARGO & COMPANY,CA,,Closed with explanation
+9988678,2024-09-03T02:17:23.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,KEYCORP,NY,,Closed with non-monetary relief
+9988632,2024-09-03T02:40:43.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"Fidelity National Information Services, Inc. (FNIS)",FL,,Closed with explanation
+9988590,2024-09-03T02:33:35.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"Early Warning Services, LLC",FL,,Closed with explanation
+9988507,2024-09-03T01:30:13.000Z,Checking or savings account,Other banking product or service,Managing an account,Deposits and withdrawals,JPMORGAN CHASE & CO.,CA,,Closed with explanation
+9988462,2024-09-03T01:52:12.000Z,Checking or savings account,Checking account,Managing an account,Banking errors,ALLY FINANCIAL INC.,MA,,Closed with explanation
+9988460,2024-09-03T01:58:27.000Z,Checking or savings account,Other banking product or service,Problem with a lender or other company charging your account,Transaction was not authorized,"Paypal Holdings, Inc",GA,,Closed with explanation
+9988386,2024-09-03T01:59:31.000Z,Checking or savings account,Savings account,Managing an account,Deposits and withdrawals,FIFTH THIRD FINANCIAL CORPORATION,FL,,Closed with explanation
+9988352,2024-09-03T02:20:57.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,UNITED SERVICES AUTOMOBILE ASSOCIATION,TX,,Closed with explanation
+9988351,2024-09-03T02:27:11.000Z,Checking or savings account,CD (Certificate of Deposit),Managing an account,Problem with renewal,"CITIZENS FINANCIAL GROUP, INC.",DE,,Closed with explanation
+9988342,2024-09-03T02:45:36.000Z,Checking or savings account,CD (Certificate of Deposit),Closing an account,Company closed your account,CAPITAL ONE FINANCIAL CORPORATION,NY,,Closed with explanation
+9988308,2024-09-02T22:07:10.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,UNITED SERVICES AUTOMOBILE ASSOCIATION,CA,,Closed with explanation
+9988307,2024-09-02T22:10:52.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,"BANK OF AMERICA, NATIONAL ASSOCIATION",CA,,Closed with explanation
+9988305,2024-09-02T21:17:43.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,"BANK OF AMERICA, NATIONAL ASSOCIATION",CA,,Closed with explanation
+9988303,2024-09-02T21:24:41.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,CAPITAL ONE FINANCIAL CORPORATION,CA,,Closed with explanation
+9988300,2024-09-02T22:00:59.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,U.S. BANCORP,CA,,Closed with non-monetary relief
+9988226,2024-09-03T05:30:15.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,"BANK OF AMERICA, NATIONAL ASSOCIATION",TX,,Closed with explanation
+9987984,2024-09-03T05:11:07.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Non-sufficient funds and associated fees,JPMORGAN CHASE & CO.,TX,,Closed with explanation
+9987893,2024-09-02T02:46:14.000Z,Checking or savings account,Other banking product or service,Managing an account,Funds not handled or disbursed as instructed,"SOFI TECHNOLOGIES, INC.",WI,,Closed with explanation
+9987872,2024-08-31T19:05:39.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,"Block, Inc.",MI,,Closed with explanation
+9987870,2024-08-31T19:14:50.000Z,Checking or savings account,Other banking product or service,Closing an account,Company closed your account,ROBINHOOD MARKETS INC.,CO,,Closed with explanation
+9987840,2024-08-31T19:54:18.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Overdrafts and overdraft fees,WELLS FARGO & COMPANY,TX,,Closed with explanation
+9987796,2024-08-31T19:42:01.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,NAVY FEDERAL CREDIT UNION,OH,,Closed with explanation
+9987518,2024-09-01T17:58:51.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Money was taken from your account on the wrong day or for the wrong amount,TRUIST FINANCIAL CORPORATION,VA,,Closed with explanation
+9987394,2024-09-01T18:50:24.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,JPMORGAN CHASE & CO.,CO,,Closed with explanation
+9987331,2024-09-02T03:51:24.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,"BANK OF AMERICA, NATIONAL ASSOCIATION",OH,,Closed with explanation
+9987309,2024-09-02T03:15:04.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"BANK OF AMERICA, NATIONAL ASSOCIATION",MN,,Closed with monetary relief
+9987170,2024-09-02T00:57:49.000Z,Checking or savings account,CD (Certificate of Deposit),Managing an account,Problem with renewal,"CITIBANK, N.A.",CA,,Closed with explanation
+9987146,2024-09-02T02:46:17.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,CAPITAL ONE FINANCIAL CORPORATION,AZ,,Closed with non-monetary relief
+9987134,2024-09-02T03:02:01.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,U.S. BANCORP,CA,,Closed with explanation
+9986685,2024-08-29T13:49:36.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Overdrafts and overdraft fees,WELLS FARGO & COMPANY,TX,,Closed with explanation
+9986681,2024-08-29T14:27:05.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,PNC Bank N.A.,TX,,Closed with explanation
+9986673,2024-08-29T14:45:41.000Z,Checking or savings account,Savings account,Managing an account,Deposits and withdrawals,BMO BANK NATIONAL ASSOCIATION,IL,,Closed with explanation
+9986643,2024-09-01T06:24:55.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,Chime Financial Inc,AR,,Closed with explanation
+9986634,2024-09-01T06:20:13.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,"Block, Inc.",NY,,Closed with explanation
+9986449,2024-09-01T08:10:49.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,Chime Financial Inc,AR,,Closed with explanation
+9986424,2024-09-01T08:40:32.000Z,Checking or savings account,Checking account,Managing an account,Problem accessing account,"Paypal Holdings, Inc",VA,,Closed with explanation
+9986344,2024-08-29T03:40:11.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,FIFTH THIRD FINANCIAL CORPORATION,KY,,Closed with explanation
+9986287,2024-08-29T04:15:55.000Z,Checking or savings account,Checking account,Closing an account,Funds not received from closed account,WELLS FARGO & COMPANY,TX,,Closed with explanation
+9986282,2024-08-29T04:00:49.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"BANK OF AMERICA, NATIONAL ASSOCIATION",LA,,Closed with explanation
+9986162,2024-08-29T04:29:48.000Z,Checking or savings account,Checking account,Opening an account,Didn't receive terms that were advertised,"BANK OF AMERICA, NATIONAL ASSOCIATION",IL,,Closed with monetary relief
+9986113,2024-08-29T04:58:02.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,WELLS FARGO & COMPANY,VA,,Closed with explanation
+9985988,2024-08-29T05:11:23.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,Chime Financial Inc,AZ,,Closed with explanation
+9985913,2024-08-29T05:41:37.000Z,Checking or savings account,Checking account,Managing an account,Cashing a check,WELLS FARGO & COMPANY,CA,,Closed with non-monetary relief
+9985848,2024-08-29T06:37:50.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,WELLS FARGO & COMPANY,PA,,Closed with explanation
+9985599,2024-08-29T07:44:49.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,Chime Financial Inc,CA,,Closed with explanation
+9985577,2024-08-29T09:05:22.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"BANK OF AMERICA, NATIONAL ASSOCIATION",NV,,Closed with explanation
+9985568,2024-08-29T09:46:06.000Z,Checking or savings account,Checking account,Closing an account,Can't close your account,TransferWise Ltd,CA,,Closed with explanation
+9985416,2024-08-29T14:44:58.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,WELLS FARGO & COMPANY,CA,,Closed with explanation
+9985411,2024-08-29T11:39:00.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,Chime Financial Inc,PA,,Closed with explanation
+9985407,2024-08-29T14:23:27.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,PENTAGON FEDERAL CREDIT UNION,GA,,Closed with explanation
+9985403,2024-08-29T13:15:20.000Z,Checking or savings account,Savings account,Problem with a lender or other company charging your account,Transaction was not authorized,NAVY FEDERAL CREDIT UNION,FL,,Closed with explanation
+9985330,2024-08-29T10:37:49.000Z,Checking or savings account,Checking account,Managing an account,Problem accessing account,"CITIBANK, N.A.",FL,,Closed with non-monetary relief
+9985267,2024-08-29T11:40:52.000Z,Checking or savings account,CD (Certificate of Deposit),Managing an account,Problem with fees or penalties,PNC Bank N.A.,FL,,Closed with explanation
+9985262,2024-08-29T12:09:37.000Z,Checking or savings account,Other banking product or service,Managing an account,Banking errors,U.S. BANCORP,AR,,Closed with explanation
+9985258,2024-08-29T13:29:51.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,UNITED SERVICES AUTOMOBILE ASSOCIATION,PA,,Closed with explanation
+9985248,2024-08-29T13:23:50.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"SOFI TECHNOLOGIES, INC.",FL,,Closed with explanation
+9985233,2024-08-29T12:43:25.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,WELLS FARGO & COMPANY,NC,,Closed with explanation
+9985196,2024-08-29T12:57:38.000Z,Checking or savings account,Checking account,Managing an account,Problem accessing account,"CITIBANK, N.A.",FL,,Closed with monetary relief
+9985168,2024-08-29T12:39:13.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,JPMORGAN CHASE & CO.,TX,,Closed with explanation
+9985159,2024-08-29T12:43:33.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,Chime Financial Inc,OK,,Closed with monetary relief
+9985148,2024-08-29T12:37:02.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"SOFI TECHNOLOGIES, INC.",VA,,Closed with explanation
+9985144,2024-08-29T13:29:25.000Z,Checking or savings account,Checking account,Closing an account,Can't close your account,"Dave Operating, LLC",MA,,Closed with explanation
+9985140,2024-08-29T13:03:41.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,TRUIST FINANCIAL CORPORATION,FL,,Closed with explanation
+9985112,2024-08-29T13:07:15.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,"CITIBANK, N.A.",FL,,Closed with monetary relief
+9985087,2024-08-29T14:17:05.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,WELLS FARGO & COMPANY,CA,,Closed with explanation
+9985086,2024-08-29T15:19:40.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Overdrafts and overdraft fees,"BANK OF AMERICA, NATIONAL ASSOCIATION",TX,,Closed with explanation
+9985084,2024-08-29T13:55:06.000Z,Checking or savings account,Checking account,Opening an account,Didn't receive terms that were advertised,KEYCORP,OH,,Closed with explanation
+9985083,2024-08-29T14:23:13.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,JPMORGAN CHASE & CO.,NY,,Closed with explanation
+9985072,2024-08-29T15:46:18.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Non-sufficient funds and associated fees,"CHARLES SCHWAB CORPORATION, THE",NY,,Closed with explanation
+9985070,2024-08-29T13:52:10.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,"CITIBANK, N.A.",NY,,Closed with explanation
+9985069,2024-08-29T15:04:38.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,JPMORGAN CHASE & CO.,IL,,Closed with explanation
+9985067,2024-08-29T14:26:01.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,TD BANK US HOLDING COMPANY,NJ,,Closed with non-monetary relief
+9985059,2024-08-29T14:10:04.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Non-sufficient funds and associated fees,"BANK OF AMERICA, NATIONAL ASSOCIATION",NJ,,Closed with explanation
+9985052,2024-08-29T14:37:47.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"BANK OF AMERICA, NATIONAL ASSOCIATION",NC,,Closed with explanation
+9985049,2024-09-01T11:53:32.000Z,Checking or savings account,Checking account,Opening an account,Didn't receive terms that were advertised,TRUIST FINANCIAL CORPORATION,VA,,Closed with non-monetary relief
+9985042,2024-08-29T13:28:57.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,"BANK OF AMERICA, NATIONAL ASSOCIATION",UT,,Closed with monetary relief
+9985031,2024-08-29T14:22:55.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,PNC Bank N.A.,PA,,Closed with explanation
+9985021,2024-08-29T14:13:03.000Z,Checking or savings account,Checking account,Managing an account,Problem accessing account,"CITIBANK, N.A.",NY,,Closed with explanation
+9984999,2024-09-01T12:43:12.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,"BANK OF AMERICA, NATIONAL ASSOCIATION",RI,,Closed with explanation
+9984984,2024-08-29T14:13:52.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,WELLS FARGO & COMPANY,TX,,Closed with explanation
+9984969,2024-08-29T15:04:07.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,TD BANK US HOLDING COMPANY,VA,,Closed with non-monetary relief
+9984949,2024-08-29T15:24:10.000Z,Checking or savings account,Other banking product or service,Managing an account,Banking errors,UNITED SERVICES AUTOMOBILE ASSOCIATION,OK,,Closed with explanation
+9984933,2024-08-29T17:08:45.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"BANK OF AMERICA, NATIONAL ASSOCIATION",TX,,Closed with monetary relief
+9984921,2024-09-01T13:31:07.000Z,Checking or savings account,Savings account,Managing an account,Banking errors,JPMORGAN CHASE & CO.,OH,,Closed with explanation
+9984915,2024-08-29T16:00:30.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,WELLS FARGO & COMPANY,CA,,Closed with explanation
+9984888,2024-08-29T16:26:26.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,JPMORGAN CHASE & CO.,FL,,Closed with explanation
+9984848,2024-08-29T17:16:38.000Z,Checking or savings account,Checking account,Managing an account,Problem making or receiving payments,"SOFI TECHNOLOGIES, INC.",CA,,Closed with explanation
+9984818,2024-08-29T15:47:23.000Z,Checking or savings account,Other banking product or service,Problem with a lender or other company charging your account,Transaction was not authorized,"Block, Inc.",CA,,Closed with explanation
+9984794,2024-08-29T16:28:19.000Z,Checking or savings account,Other banking product or service,Managing an account,Funds not handled or disbursed as instructed,"BANK OF AMERICA, NATIONAL ASSOCIATION",NY,,Closed with monetary relief
+9984767,2024-08-29T15:38:00.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Non-sufficient funds and associated fees,WELLS FARGO & COMPANY,CA,,Closed with non-monetary relief
+9984758,2024-08-29T16:09:21.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,WELLS FARGO & COMPANY,TX,,Closed with explanation
+9984753,2024-08-29T15:11:51.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,"EVERBANK, NATIONAL ASSOCIATION",FL,,Closed with explanation
+9984752,2024-08-29T16:22:01.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,UNITED SERVICES AUTOMOBILE ASSOCIATION,TX,,Closed with monetary relief
+9984725,2024-09-01T13:10:30.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,JPMORGAN CHASE & CO.,OH,,Closed with explanation
+9984723,2024-08-29T18:31:24.000Z,Checking or savings account,Checking account,Managing an account,Problem accessing account,PNC Bank N.A.,CO,,Closed with explanation
+9984713,2024-08-29T17:46:08.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,TD BANK US HOLDING COMPANY,FL,,Closed with non-monetary relief
+9984698,2024-08-29T17:46:11.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,TRUIST FINANCIAL CORPORATION,GA,,Closed with explanation
+9984688,2024-08-29T18:11:35.000Z,Checking or savings account,Other banking product or service,Managing an account,Funds not handled or disbursed as instructed,"BANK OF AMERICA, NATIONAL ASSOCIATION",OK,,Closed with explanation
+9984685,2024-08-29T18:27:03.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,Payfare International Inc.,CA,,Closed with monetary relief
+9984684,2024-08-29T18:50:46.000Z,Checking or savings account,Checking account,Opening an account,Unable to open an account,"BANK OF AMERICA, NATIONAL ASSOCIATION",NY,,Closed with explanation
+9984675,2024-08-29T17:57:28.000Z,Checking or savings account,Other banking product or service,Managing an account,Problem making or receiving payments,OLD NATIONAL BANCORP,IL,,Closed with monetary relief
+9984646,2024-08-29T17:18:36.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"BANK OF AMERICA, NATIONAL ASSOCIATION",NJ,,Closed with monetary relief
+9984616,2024-08-29T17:13:22.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Overdrafts and overdraft fees,WELLS FARGO & COMPANY,NY,,Closed with explanation
+9984615,2024-09-01T13:41:43.000Z,Checking or savings account,Checking account,Managing an account,Problem making or receiving payments,PNC Bank N.A.,NC,,Closed with explanation
+9984573,2024-09-01T14:15:32.000Z,Checking or savings account,Savings account,Managing an account,Deposits and withdrawals,"BANK OF AMERICA, NATIONAL ASSOCIATION",NY,,Closed with explanation
+9984545,2024-08-29T18:19:46.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"CITIZENS FINANCIAL GROUP, INC.",NJ,,Closed with explanation
+9984544,2024-08-29T17:31:50.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"Block, Inc.",CA,,Closed with explanation
+9984542,2024-09-01T14:22:52.000Z,Checking or savings account,Other banking product or service,Closing an account,Company closed your account,"Paypal Holdings, Inc",NC,,Closed with explanation
+9984528,2024-08-29T18:06:07.000Z,Checking or savings account,Checking account,Managing an account,Banking errors,"BANK OF AMERICA, NATIONAL ASSOCIATION",NH,,Closed with monetary relief
+9984443,2024-09-01T15:28:14.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,REGIONS FINANCIAL CORPORATION,GA,,Closed with non-monetary relief
+9984415,2024-09-01T15:48:39.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,WELLS FARGO & COMPANY,CA,,Closed with explanation
+9984359,2024-09-01T14:34:46.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,"CITIBANK, N.A.",NY,,Closed with explanation
+9984347,2024-09-01T15:25:32.000Z,Checking or savings account,Checking account,Managing an account,Cashing a check,JPMORGAN CHASE & CO.,IL,,Closed with explanation
+9984342,2024-09-01T15:50:16.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,WELLS FARGO & COMPANY,MA,,Closed with non-monetary relief
+9984333,2024-09-01T15:40:06.000Z,Checking or savings account,Checking account,Closing an account,Funds not received from closed account,JPMORGAN CHASE & CO.,KS,,Closed with explanation
+9984317,2024-09-01T15:23:12.000Z,Checking or savings account,Other banking product or service,Managing an account,Deposits and withdrawals,"BANK OF AMERICA, NATIONAL ASSOCIATION",MD,,Closed with explanation
+9984304,2024-09-01T16:22:28.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,CAPITAL ONE FINANCIAL CORPORATION,LA,,Closed with monetary relief
+9984243,2024-09-01T16:06:56.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,CAPITAL ONE FINANCIAL CORPORATION,FL,,Closed with explanation
+9984230,2024-09-01T16:15:09.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Can't stop withdrawals from your account,JPMORGAN CHASE & CO.,MA,,Closed with explanation
+9984158,2024-09-01T16:54:31.000Z,Checking or savings account,Checking account,Improper use of your report,Reporting company used your report improperly,WELLS FARGO & COMPANY,FL,,Closed with explanation
+9984113,2024-09-01T16:54:38.000Z,Checking or savings account,Other banking product or service,Managing an account,Deposits and withdrawals,Comerica,OH,,Closed with monetary relief
+9984091,2024-09-01T17:28:06.000Z,Checking or savings account,Savings account,Managing an account,Funds not handled or disbursed as instructed,BMO BANK NATIONAL ASSOCIATION,CA,,Closed with explanation
+9984087,2024-09-01T17:15:51.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,JPMORGAN CHASE & CO.,NY,,Closed with explanation
+9984081,2024-09-01T17:20:15.000Z,Checking or savings account,Checking account,Managing an account,Cashing a check,WELLS FARGO & COMPANY,SC,,Closed with explanation
+9984073,2024-09-01T17:23:18.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,TRUIST FINANCIAL CORPORATION,NC,,Closed with explanation
+9983939,2024-08-30T01:53:31.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,"CITIBANK, N.A.",WA,,Closed with explanation
+9983872,2024-08-30T02:15:17.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"CITIBANK, N.A.",CA,,Closed with explanation
+9983849,2024-08-30T02:10:09.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,MoneyLion Inc.,VA,,Closed with non-monetary relief
+9983830,2024-08-30T03:06:07.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,U.S. BANCORP,CA,,Closed with explanation
+9983761,2024-08-30T03:12:10.000Z,Checking or savings account,Checking account,Managing an account,Problem making or receiving payments,TD BANK US HOLDING COMPANY,VA,,Closed with explanation
+9983740,2024-08-30T02:20:31.000Z,Checking or savings account,Checking account,Managing an account,Problem accessing account,NAVY FEDERAL CREDIT UNION,GA,,Closed with explanation
+9983671,2024-09-01T18:07:06.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,CAPITAL ONE FINANCIAL CORPORATION,NJ,,Closed with explanation
+9983649,2024-08-31T19:22:00.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,JPMORGAN CHASE & CO.,NY,,Closed with explanation
+9983591,2024-08-30T02:33:33.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,ALLY FINANCIAL INC.,CA,,Closed with non-monetary relief
+9983124,2024-09-01T19:45:30.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,"Block, Inc.",CA,,Closed with explanation
+9983101,2024-09-01T18:34:52.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Bounced checks or returned payments,WELLS FARGO & COMPANY,CA,,Closed with explanation
+9983028,2024-08-30T09:08:54.000Z,Checking or savings account,Checking account,Managing an account,Banking errors,"BANK OF AMERICA, NATIONAL ASSOCIATION",CA,,Closed with monetary relief
+9983022,2024-09-01T19:00:43.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Money was taken from your account on the wrong day or for the wrong amount,TRUIST FINANCIAL CORPORATION,NC,,Closed with explanation
+9983012,2024-09-01T19:14:57.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Bounced checks or returned payments,NAVY FEDERAL CREDIT UNION,TN,,Closed with explanation
+9982972,2024-09-01T19:36:53.000Z,Checking or savings account,Savings account,Problem caused by your funds being low,Non-sufficient funds and associated fees,"BANK OF AMERICA, NATIONAL ASSOCIATION",CT,,Closed with monetary relief
+9982958,2024-08-30T09:00:06.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"SOFI TECHNOLOGIES, INC.",FL,,Closed with explanation
+9982900,2024-08-30T12:29:07.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,STATE EMPLOYEES’ CREDIT UNION,NC,,Closed with explanation
+9982879,2024-08-30T12:53:05.000Z,Checking or savings account,Checking account,Managing an account,Banking errors,"BANK OF AMERICA, NATIONAL ASSOCIATION",MA,,Closed with monetary relief
+9982851,2024-08-30T12:56:18.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,PNC Bank N.A.,CA,,Closed with monetary relief
+9982811,2024-09-01T20:53:12.000Z,Checking or savings account,Checking account,Opening an account,Unable to open an account,"Fidelity National Information Services, Inc. (FNIS)",PA,,Closed with explanation
+9982776,2024-09-01T19:40:36.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,WELLS FARGO & COMPANY,CA,,Closed with non-monetary relief
+9982748,2024-09-01T20:54:58.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,Chime Financial Inc,IN,,Closed with explanation
+9982713,2024-09-01T20:03:22.000Z,Checking or savings account,Checking account,Opening an account,Didn't receive terms that were advertised,"CITIZENS FINANCIAL GROUP, INC.",NY,,Closed with monetary relief
+9982699,2024-08-30T12:58:09.000Z,Checking or savings account,Other banking product or service,Closing an account,Funds not received from closed account,ROBINHOOD MARKETS INC.,NY,,Closed with explanation
+9982666,2024-09-01T20:24:24.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,"Fidelity National Information Services, Inc. (FNIS)",OH,,Closed with explanation
+9982527,2024-09-01T03:57:41.000Z,Checking or savings account,Checking account,Closing an account,Funds not received from closed account,JPMORGAN CHASE & CO.,DE,,Closed with explanation
+9982442,2024-09-01T20:36:35.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,"Early Warning Services, LLC",GA,,Closed with explanation
+9982307,2024-09-01T22:16:08.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,TD BANK US HOLDING COMPANY,MD,,Closed with explanation
+9982289,2024-09-01T22:17:43.000Z,Checking or savings account,CD (Certificate of Deposit),Closing an account,Funds not received from closed account,"CITIBANK, N.A.",GA,,Closed with explanation
+9982105,2024-09-01T22:26:51.000Z,Checking or savings account,Checking account,Opening an account,Unable to open an account,PNC Bank N.A.,,,Closed with explanation
+9981810,2024-09-01T22:58:00.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,FIFTH THIRD FINANCIAL CORPORATION,FL,,Closed with explanation
+9981736,2024-09-02T00:38:18.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,CAPITAL ONE FINANCIAL CORPORATION,NY,,Closed with explanation
+9981617,2024-09-02T00:24:31.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,CATHAY BANK,CA,,Closed with explanation
+9981600,2024-09-02T00:05:47.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"SANTANDER HOLDINGS USA, INC.",PA,,Closed with explanation
+9981568,2024-09-01T23:31:00.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,TD BANK US HOLDING COMPANY,NY,,Closed with explanation
+9981539,2024-08-30T23:24:22.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,"CITIBANK, N.A.",NY,,Closed with monetary relief
+9981480,2024-08-31T02:52:14.000Z,Checking or savings account,Savings account,Problem with a lender or other company charging your account,Can't stop withdrawals from your account,"SOFI TECHNOLOGIES, INC.",MO,,Closed with explanation
+9981469,2024-08-31T03:05:15.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,ALLY FINANCIAL INC.,FL,,Closed with explanation
+9981465,2024-08-31T00:06:34.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,U.S. BANCORP,OH,,Closed with explanation
+9981416,2024-08-31T03:19:36.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,TRUIST FINANCIAL CORPORATION,NC,,Closed with explanation
+9981357,2024-08-30T23:54:20.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,"HUNTINGTON NATIONAL BANK, THE",IL,,Closed with explanation
+9981311,2024-08-31T00:14:12.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"BANK OF AMERICA, NATIONAL ASSOCIATION",NJ,,Closed with explanation
+9981260,2024-09-02T02:24:08.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,Chime Financial Inc,MO,,Closed with explanation
+9981233,2024-08-31T01:30:42.000Z,Checking or savings account,Checking account,Closing an account,Funds not received from closed account,HSBC NORTH AMERICA HOLDINGS INC.,AZ,,Closed with explanation
+9981189,2024-08-31T03:47:19.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Bounced checks or returned payments,FULTON FINANCIAL CORPORATION,NJ,,Closed with explanation
+9981188,2024-09-02T02:18:02.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,REGIONS FINANCIAL CORPORATION,TN,,Closed with explanation
+9981126,2024-08-31T04:11:42.000Z,Checking or savings account,Savings account,Problem caused by your funds being low,Non-sufficient funds and associated fees,"CITIBANK, N.A.",,,Closed with explanation
+9981124,2024-08-31T03:40:53.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,JPMORGAN CHASE & CO.,NC,,Closed with explanation
+9981042,2024-08-31T05:00:10.000Z,Checking or savings account,Checking account,Managing an account,Cashing a check,JPMORGAN CHASE & CO.,CA,,Closed with explanation
+9981040,2024-09-02T02:42:30.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,"CITIZENS FINANCIAL GROUP, INC.",CA,,Closed with explanation
+9980988,2024-08-31T03:13:35.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,REGIONS FINANCIAL CORPORATION,GA,,Closed with explanation
+9980948,2024-08-31T04:12:45.000Z,Checking or savings account,Checking account,Opening an account,Unable to open an account,"Early Warning Services, LLC",NC,,Closed with explanation
+9980852,2024-08-30T23:55:12.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,JPMORGAN CHASE & CO.,OR,,Closed with explanation
+9980825,2024-08-31T03:37:02.000Z,Checking or savings account,Other banking product or service,Improper use of your report,Reporting company used your report improperly,STATE EMPLOYEES’ CREDIT UNION,NC,,Closed with explanation
+9980767,2024-08-31T04:00:27.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,JPMORGAN CHASE & CO.,LA,,Closed with monetary relief
+9980765,2024-08-31T00:12:15.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"CITIBANK, N.A.",NY,,Closed with monetary relief
+9980728,2024-08-31T04:06:54.000Z,Checking or savings account,Checking account,Opening an account,Unable to open an account,"Fidelity National Information Services, Inc. (FNIS)",NC,,Closed with explanation
+9980217,2024-08-31T19:04:43.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,CAPITAL ONE FINANCIAL CORPORATION,NY,,Closed with explanation
+9980201,2024-08-31T19:06:22.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,WELLS FARGO & COMPANY,GA,,Closed with explanation
+9980017,2024-08-31T19:20:24.000Z,Checking or savings account,Other banking product or service,Managing an account,Deposits and withdrawals,WELLS FARGO & COMPANY,CO,,Closed with monetary relief
+9979952,2024-08-31T19:21:13.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,JPMORGAN CHASE & CO.,CA,,Closed with monetary relief
+9979948,2024-08-31T18:11:29.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"BANK OF AMERICA, NATIONAL ASSOCIATION",MD,,Closed with monetary relief
+9979443,2024-08-31T07:33:17.000Z,Checking or savings account,Checking account,Closing an account,Company closed your account,"CITIBANK, N.A.",GA,,Closed with explanation
+9978823,2024-08-31T10:22:50.000Z,Checking or savings account,Other banking product or service,Closing an account,Company closed your account,MoneyLion Inc.,MT,,Closed with non-monetary relief
+9978808,2024-08-31T10:06:55.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,JPMORGAN CHASE & CO.,IL,,Closed with explanation
+9978739,2024-08-31T10:12:28.000Z,Checking or savings account,Checking account,Opening an account,Account opened without my consent or knowledge,"Fidelity National Information Services, Inc. (FNIS)",TX,,Closed with explanation
+9978705,2024-08-31T10:49:15.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Overdrafts and overdraft fees,"BANK OF AMERICA, NATIONAL ASSOCIATION",AZ,,Closed with monetary relief
+9977660,2024-08-31T11:54:09.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,WELLS FARGO & COMPANY,NY,,Closed with explanation
+9977558,2024-08-31T12:48:16.000Z,Checking or savings account,Checking account,Managing an account,Problem accessing account,Chime Financial Inc,CA,,Closed with explanation
+9976952,2024-08-31T13:06:35.000Z,Checking or savings account,Checking account,Closing an account,Funds not received from closed account,U.S. BANCORP,CA,,Closed with non-monetary relief
+9976913,2024-08-31T13:11:33.000Z,Checking or savings account,Checking account,Problem with a lender or other company charging your account,Transaction was not authorized,TRUIST FINANCIAL CORPORATION,GA,,Closed with explanation
+9976880,2024-08-31T13:17:18.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,Chime Financial Inc,NV,,Closed with explanation
+9976532,2024-08-31T14:21:30.000Z,Checking or savings account,Checking account,Problem caused by your funds being low,Overdrafts and overdraft fees,BEACON FINANCIAL CORPORATION,VT,,Closed with explanation
+9976451,2024-08-31T14:22:51.000Z,Checking or savings account,Checking account,Managing an account,Funds not handled or disbursed as instructed,WELLS FARGO & COMPANY,FL,,Closed with explanation
+9976387,2024-08-31T14:28:47.000Z,Checking or savings account,Checking account,Opening an account,Unable to open an account,"Early Warning Services, LLC",MS,,Closed with explanation
+9976265,2024-08-31T15:06:33.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,FIRST NATIONAL BANK OF PENNSYLVANIA,PA,,Closed with monetary relief
+9976176,2024-08-31T15:40:35.000Z,Checking or savings account,Checking account,Closing an account,Funds not received from closed account,FinCo Services Inc DBA Current,KS,,Closed with explanation
+9976121,2024-08-31T15:36:02.000Z,Checking or savings account,Checking account,Managing an account,Problem using a debit or ATM card,"BANK OF AMERICA, NATIONAL ASSOCIATION",NY,,Closed with monetary relief
+9976092,2024-08-29T14:14:38.000Z,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,"Early Warning Services, LLC",OK,,Closed with explanation

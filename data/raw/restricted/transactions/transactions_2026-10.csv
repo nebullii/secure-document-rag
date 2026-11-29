@@ -1,0 +1,221 @@
+txn_id,date,account_number,customer_name,type,amount,merchant_or_counterparty,channel
+T1001,2026-10-01,4821-9934-0071,Jordan A. Whitfield,credit,3120.00,Lakeside Logistics,ACH
+T1002,2026-10-02,5530-1187-0042,Maria L. Okafor,cash_deposit,9200.00,Branch 12,teller
+T1003,2026-10-05,5530-1187-0042,Maria L. Okafor,cash_deposit,9450.00,Branch 12,teller
+T1004,2026-10-07,5530-1187-0042,Maria L. Okafor,cash_deposit,8900.00,Branch 7,teller
+T1005,2026-10-09,4821-9934-0071,Jordan A. Whitfield,debit,184.32,Greenleaf Grocers,card
+T1006,2026-10-11,6612-4409-0019,Daniel K. Mercer,wire_out,31000.00,Offshore Holdings Ltd,wire
+T1007,2026-10-15,4821-9934-0071,Jordan A. Whitfield,credit,3120.00,Lakeside Logistics,ACH
+T1008,2026-10-20,6612-4409-0019,Daniel K. Mercer,debit,62.10,City Parking,card
+T2001,2026-10-01,4122-2535-4582,Jordan D. Whitfield,credit,6753.33,Payroll - Summit Engineering,ACH
+T2002,2026-10-03,4122-2535-4582,Jordan D. Whitfield,debit,4052.0,Rent / mortgage payment,ACH
+T2003,2026-10-05,4122-2535-4582,Jordan D. Whitfield,debit,221.57,Card - Harbor Utilities,card
+T2004,2026-10-06,4122-2535-4582,Jordan D. Whitfield,debit,249.22,Card - Corner Pharmacy,card
+T2005,2026-10-07,4122-2535-4582,Jordan D. Whitfield,debit,93.74,Card - Metro Transit,card
+T2006,2026-10-10,4122-2535-4582,Jordan D. Whitfield,debit,199.22,Card - Greenleaf Grocers,card
+T2007,2026-10-12,4122-2535-4582,Jordan D. Whitfield,debit,31.37,Card - City Parking,card
+T2008,2026-10-14,4122-2535-4582,Jordan D. Whitfield,debit,147.11,Card - City Parking,card
+T2009,2026-10-15,4122-2535-4582,Jordan D. Whitfield,debit,121.2,Card - Corner Pharmacy,card
+T2010,2026-10-15,4122-2535-4582,Jordan D. Whitfield,credit,6753.33,Payroll - Summit Engineering,ACH
+T2011,2026-10-21,4122-2535-4582,Jordan D. Whitfield,debit,211.4,Card - StreamBox Subscription,card
+T2012,2026-10-25,4122-2535-4582,Jordan D. Whitfield,debit,143.13,Card - Bistro 22,card
+T2013,2026-10-01,5516-6820-4432,Maria C. Okafor,credit,2313.33,Payroll - Riverbend Foods,ACH
+T2014,2026-10-03,5516-6820-4432,Maria C. Okafor,debit,109.09,Card - Harbor Utilities,card
+T2015,2026-10-03,5516-6820-4432,Maria C. Okafor,debit,1388.0,Rent / mortgage payment,ACH
+T2016,2026-10-04,5516-6820-4432,Maria C. Okafor,debit,238.11,Card - Corner Pharmacy,card
+T2017,2026-10-07,5516-6820-4432,Maria C. Okafor,debit,103.62,Card - Bistro 22,card
+T2018,2026-10-15,5516-6820-4432,Maria C. Okafor,credit,2313.33,Payroll - Riverbend Foods,ACH
+T2019,2026-10-20,5516-6820-4432,Maria C. Okafor,debit,61.58,Card - Harbor Utilities,card
+T2020,2026-10-22,5516-6820-4432,Maria C. Okafor,debit,180.52,Card - Corner Pharmacy,card
+T2021,2026-10-28,5516-6820-4432,Maria C. Okafor,debit,65.72,Card - Greenleaf Grocers,card
+T2022,2026-10-01,6087-9085-2489,Daniel E. Mercer,credit,2703.33,Payroll - Lakeside Logistics,ACH
+T2023,2026-10-03,6087-9085-2489,Daniel E. Mercer,debit,1622.0,Rent / mortgage payment,ACH
+T2024,2026-10-05,6087-9085-2489,Daniel E. Mercer,debit,201.69,Card - StreamBox Subscription,card
+T2025,2026-10-07,6087-9085-2489,Daniel E. Mercer,debit,8.82,Card - Bistro 22,card
+T2026,2026-10-12,6087-9085-2489,Daniel E. Mercer,debit,81.96,Card - City Parking,card
+T2027,2026-10-15,6087-9085-2489,Daniel E. Mercer,credit,2703.33,Payroll - Lakeside Logistics,ACH
+T2028,2026-10-19,6087-9085-2489,Daniel E. Mercer,debit,179.43,Card - Greenleaf Grocers,card
+T2029,2026-10-21,6087-9085-2489,Daniel E. Mercer,debit,141.34,Card - Bistro 22,card
+T2030,2026-10-21,6087-9085-2489,Daniel E. Mercer,debit,104.96,Card - City Parking,card
+T2031,2026-10-25,6087-9085-2489,Daniel E. Mercer,debit,252.92,Card - StreamBox Subscription,card
+T2032,2026-10-26,6087-9085-2489,Daniel E. Mercer,debit,135.94,Card - Fuel Stop,card
+T2033,2026-10-01,5486-6038-4923,Aisha T. Bello,credit,4048.33,Payroll - Lakeside Logistics,ACH
+T2034,2026-10-03,5486-6038-4923,Aisha T. Bello,debit,2429.0,Rent / mortgage payment,ACH
+T2035,2026-10-06,5486-6038-4923,Aisha T. Bello,credit,9158.96,Cash deposit - Branch 12,teller
+T2036,2026-10-09,5486-6038-4923,Aisha T. Bello,debit,93.2,Card - City Parking,card
+T2037,2026-10-09,5486-6038-4923,Aisha T. Bello,credit,8514.21,Cash deposit - Branch 12,teller
+T2038,2026-10-13,5486-6038-4923,Aisha T. Bello,credit,8496.39,Cash deposit - Branch 12,teller
+T2039,2026-10-14,5486-6038-4923,Aisha T. Bello,debit,118.4,Card - Harbor Utilities,card
+T2040,2026-10-15,5486-6038-4923,Aisha T. Bello,credit,4048.33,Payroll - Lakeside Logistics,ACH
+T2041,2026-10-17,5486-6038-4923,Aisha T. Bello,debit,74.79,Card - Fuel Stop,card
+T2042,2026-10-18,5486-6038-4923,Aisha T. Bello,debit,38.49,Card - Bistro 22,card
+T2043,2026-10-19,5486-6038-4923,Aisha T. Bello,debit,187.66,Card - Corner Pharmacy,card
+T2044,2026-10-19,5486-6038-4923,Aisha T. Bello,debit,40.35,Card - Fuel Stop,card
+T2045,2026-10-28,5486-6038-4923,Aisha T. Bello,debit,254.45,Card - City Parking,card
+T2046,2026-10-29,5486-6038-4923,Aisha T. Bello,debit,251.02,Card - Metro Transit,card
+T2047,2026-10-01,5937-7669-4119,Kevin B. Tran,credit,2573.33,Payroll - Northgate Medical Group,ACH
+T2048,2026-10-03,5937-7669-4119,Kevin B. Tran,debit,1544.0,Rent / mortgage payment,ACH
+T2049,2026-10-05,5937-7669-4119,Kevin B. Tran,debit,56.28,Card - Corner Pharmacy,card
+T2050,2026-10-07,5937-7669-4119,Kevin B. Tran,debit,124.58,Card - StreamBox Subscription,card
+T2051,2026-10-15,5937-7669-4119,Kevin B. Tran,credit,2573.33,Payroll - Northgate Medical Group,ACH
+T2052,2026-10-19,5937-7669-4119,Kevin B. Tran,debit,43.33,Card - Bistro 22,card
+T2053,2026-10-22,5937-7669-4119,Kevin B. Tran,debit,23.27,Card - City Parking,card
+T2054,2026-10-25,5937-7669-4119,Kevin B. Tran,debit,209.75,Card - Harbor Utilities,card
+T2055,2026-10-29,5937-7669-4119,Kevin B. Tran,debit,119.67,Card - City Parking,card
+T2056,2026-10-29,5937-7669-4119,Kevin B. Tran,debit,20.75,Card - City Parking,card
+T2057,2026-10-29,5937-7669-4119,Kevin B. Tran,debit,177.69,Card - Greenleaf Grocers,card
+T2058,2026-10-01,5863-5673-7930,Sofia H. Alvarez,credit,3168.33,Payroll - Metro Transit Authority,ACH
+T2059,2026-10-03,5863-5673-7930,Sofia H. Alvarez,debit,113.64,Card - City Parking,card
+T2060,2026-10-03,5863-5673-7930,Sofia H. Alvarez,debit,155.21,Card - Greenleaf Grocers,card
+T2061,2026-10-03,5863-5673-7930,Sofia H. Alvarez,debit,1901.0,Rent / mortgage payment,ACH
+T2062,2026-10-04,5863-5673-7930,Sofia H. Alvarez,debit,178.15,Card - City Parking,card
+T2063,2026-10-09,5863-5673-7930,Sofia H. Alvarez,debit,38.21,Card - Metro Transit,card
+T2064,2026-10-15,5863-5673-7930,Sofia H. Alvarez,credit,3168.33,Payroll - Metro Transit Authority,ACH
+T2065,2026-10-18,5863-5673-7930,Sofia H. Alvarez,debit,222.54,Card - City Parking,card
+T2066,2026-10-18,5863-5673-7930,Sofia H. Alvarez,debit,22.33,Card - Fuel Stop,card
+T2067,2026-10-20,5863-5673-7930,Sofia H. Alvarez,debit,243.55,Card - Harbor Utilities,card
+T2068,2026-10-25,5863-5673-7930,Sofia H. Alvarez,debit,196.49,Card - Greenleaf Grocers,card
+T2069,2026-10-30,5863-5673-7930,Sofia H. Alvarez,debit,153.89,Card - Corner Pharmacy,card
+T2070,2026-10-01,6202-4492-9288,Marcus N. Holt,credit,2938.33,Payroll - Riverbend Foods,ACH
+T2071,2026-10-03,6202-4492-9288,Marcus N. Holt,debit,1763.0,Rent / mortgage payment,ACH
+T2072,2026-10-05,6202-4492-9288,Marcus N. Holt,debit,74.65,Card - Fuel Stop,card
+T2073,2026-10-06,6202-4492-9288,Marcus N. Holt,debit,79.0,Card - StreamBox Subscription,card
+T2074,2026-10-11,6202-4492-9288,Marcus N. Holt,debit,118.42,Card - Fuel Stop,card
+T2075,2026-10-15,6202-4492-9288,Marcus N. Holt,credit,2938.33,Payroll - Riverbend Foods,ACH
+T2076,2026-10-19,6202-4492-9288,Marcus N. Holt,debit,242.8,Card - StreamBox Subscription,card
+T2077,2026-10-19,6202-4492-9288,Marcus N. Holt,debit,162.14,Card - StreamBox Subscription,card
+T2078,2026-10-27,6202-4492-9288,Marcus N. Holt,debit,176.3,Card - Greenleaf Grocers,card
+T2079,2026-10-30,6202-4492-9288,Marcus N. Holt,debit,195.09,Card - City Parking,card
+T2080,2026-10-01,4535-5291-3647,Lena J. Kowalski,credit,5958.33,Payroll - Metro Transit Authority,ACH
+T2081,2026-10-03,4535-5291-3647,Lena J. Kowalski,debit,99.89,Card - StreamBox Subscription,card
+T2082,2026-10-03,4535-5291-3647,Lena J. Kowalski,debit,3575.0,Rent / mortgage payment,ACH
+T2083,2026-10-08,4535-5291-3647,Lena J. Kowalski,debit,176.07,Card - Corner Pharmacy,card
+T2084,2026-10-13,4535-5291-3647,Lena J. Kowalski,debit,253.41,Card - Metro Transit,card
+T2085,2026-10-15,4535-5291-3647,Lena J. Kowalski,credit,5958.33,Payroll - Metro Transit Authority,ACH
+T2086,2026-10-19,4535-5291-3647,Lena J. Kowalski,debit,218.32,Card - Greenleaf Grocers,card
+T2087,2026-10-20,4535-5291-3647,Lena J. Kowalski,debit,116.31,Card - Fuel Stop,card
+T2088,2026-10-21,4535-5291-3647,Lena J. Kowalski,debit,28500.0,Wire out - Offshore Holdings Ltd,wire
+T2089,2026-10-27,4535-5291-3647,Lena J. Kowalski,debit,234.53,Card - Greenleaf Grocers,card
+T2090,2026-10-01,4158-8711-4644,Raj F. Menon,credit,6293.33,Payroll - Summit Engineering,ACH
+T2091,2026-10-03,4158-8711-4644,Raj F. Menon,debit,3776.0,Rent / mortgage payment,ACH
+T2092,2026-10-04,4158-8711-4644,Raj F. Menon,debit,96.49,Card - StreamBox Subscription,card
+T2093,2026-10-05,4158-8711-4644,Raj F. Menon,debit,53.0,Card - StreamBox Subscription,card
+T2094,2026-10-09,4158-8711-4644,Raj F. Menon,debit,174.33,Card - Greenleaf Grocers,card
+T2095,2026-10-14,4158-8711-4644,Raj F. Menon,debit,78.21,Card - Harbor Utilities,card
+T2096,2026-10-15,4158-8711-4644,Raj F. Menon,credit,6293.33,Payroll - Summit Engineering,ACH
+T2097,2026-10-18,4158-8711-4644,Raj F. Menon,debit,179.24,Card - Metro Transit,card
+T2098,2026-10-28,4158-8711-4644,Raj F. Menon,debit,244.69,Card - Harbor Utilities,card
+T2099,2026-10-01,4181-8144-1027,Grace P. Abernathy,credit,5308.33,Payroll - Summit Engineering,ACH
+T2100,2026-10-03,4181-8144-1027,Grace P. Abernathy,debit,3185.0,Rent / mortgage payment,ACH
+T2101,2026-10-05,4181-8144-1027,Grace P. Abernathy,debit,135.79,Card - StreamBox Subscription,card
+T2102,2026-10-08,4181-8144-1027,Grace P. Abernathy,debit,175.56,Card - Metro Transit,card
+T2103,2026-10-11,4181-8144-1027,Grace P. Abernathy,debit,146.08,Card - Metro Transit,card
+T2104,2026-10-14,4181-8144-1027,Grace P. Abernathy,debit,163.11,Card - Fuel Stop,card
+T2105,2026-10-15,4181-8144-1027,Grace P. Abernathy,credit,5308.33,Payroll - Summit Engineering,ACH
+T2106,2026-10-21,4181-8144-1027,Grace P. Abernathy,debit,175.17,Card - Harbor Utilities,card
+T2107,2026-10-23,4181-8144-1027,Grace P. Abernathy,debit,90.2,Card - Metro Transit,card
+T2108,2026-10-24,4181-8144-1027,Grace P. Abernathy,debit,147.71,Card - StreamBox Subscription,card
+T2109,2026-10-01,4347-5649-9445,Tomas P. Silva,credit,2538.33,Payroll - Keystone Insurance,ACH
+T2110,2026-10-03,4347-5649-9445,Tomas P. Silva,debit,255.95,Card - Corner Pharmacy,card
+T2111,2026-10-03,4347-5649-9445,Tomas P. Silva,debit,1523.0,Rent / mortgage payment,ACH
+T2112,2026-10-06,4347-5649-9445,Tomas P. Silva,debit,232.95,Card - Greenleaf Grocers,card
+T2113,2026-10-09,4347-5649-9445,Tomas P. Silva,debit,45.13,Card - Corner Pharmacy,card
+T2114,2026-10-14,4347-5649-9445,Tomas P. Silva,debit,108.71,Card - Bistro 22,card
+T2115,2026-10-15,4347-5649-9445,Tomas P. Silva,credit,2538.33,Payroll - Keystone Insurance,ACH
+T2116,2026-10-21,4347-5649-9445,Tomas P. Silva,debit,122.76,Card - City Parking,card
+T2117,2026-10-29,4347-5649-9445,Tomas P. Silva,debit,204.16,Card - City Parking,card
+T2118,2026-10-30,4347-5649-9445,Tomas P. Silva,debit,189.02,Card - Corner Pharmacy,card
+T2119,2026-10-01,5812-9270-7991,Nia T. Coleman,credit,3208.33,Payroll - Metro Transit Authority,ACH
+T2120,2026-10-03,5812-9270-7991,Nia T. Coleman,debit,1925.0,Rent / mortgage payment,ACH
+T2121,2026-10-06,5812-9270-7991,Nia T. Coleman,credit,9371.55,Cash deposit - Branch 12,teller
+T2122,2026-10-09,5812-9270-7991,Nia T. Coleman,debit,182.88,Card - Metro Transit,card
+T2123,2026-10-09,5812-9270-7991,Nia T. Coleman,credit,8215.61,Cash deposit - Branch 12,teller
+T2124,2026-10-10,5812-9270-7991,Nia T. Coleman,debit,27.53,Card - Bistro 22,card
+T2125,2026-10-11,5812-9270-7991,Nia T. Coleman,debit,76.47,Card - Corner Pharmacy,card
+T2126,2026-10-12,5812-9270-7991,Nia T. Coleman,debit,42.87,Card - City Parking,card
+T2127,2026-10-13,5812-9270-7991,Nia T. Coleman,credit,8833.68,Cash deposit - Branch 12,teller
+T2128,2026-10-15,5812-9270-7991,Nia T. Coleman,credit,3208.33,Payroll - Metro Transit Authority,ACH
+T2129,2026-10-18,5812-9270-7991,Nia T. Coleman,debit,165.94,Card - Bistro 22,card
+T2130,2026-10-28,5812-9270-7991,Nia T. Coleman,debit,200.99,Card - StreamBox Subscription,card
+T2131,2026-10-01,6204-9947-4613,Owen P. Brady,credit,3828.33,Payroll - Metro Transit Authority,ACH
+T2132,2026-10-03,6204-9947-4613,Owen P. Brady,debit,2297.0,Rent / mortgage payment,ACH
+T2133,2026-10-07,6204-9947-4613,Owen P. Brady,debit,73.56,Card - Greenleaf Grocers,card
+T2134,2026-10-12,6204-9947-4613,Owen P. Brady,debit,122.58,Card - Corner Pharmacy,card
+T2135,2026-10-15,6204-9947-4613,Owen P. Brady,debit,226.45,Card - Fuel Stop,card
+T2136,2026-10-15,6204-9947-4613,Owen P. Brady,credit,3828.33,Payroll - Metro Transit Authority,ACH
+T2137,2026-10-20,6204-9947-4613,Owen P. Brady,debit,29.15,Card - Greenleaf Grocers,card
+T2138,2026-10-21,6204-9947-4613,Owen P. Brady,debit,236.55,Card - Greenleaf Grocers,card
+T2139,2026-10-23,6204-9947-4613,Owen P. Brady,debit,190.49,Card - Metro Transit,card
+T2140,2026-10-28,6204-9947-4613,Owen P. Brady,debit,239.72,Card - Bistro 22,card
+T2141,2026-10-01,4127-5051-4266,Priya P. Desai,credit,3143.33,Payroll - Lakeside Logistics,ACH
+T2142,2026-10-02,4127-5051-4266,Priya P. Desai,debit,153.1,Card - StreamBox Subscription,card
+T2143,2026-10-03,4127-5051-4266,Priya P. Desai,debit,1886.0,Rent / mortgage payment,ACH
+T2144,2026-10-07,4127-5051-4266,Priya P. Desai,debit,35.24,Card - StreamBox Subscription,card
+T2145,2026-10-08,4127-5051-4266,Priya P. Desai,debit,184.27,Card - Bistro 22,card
+T2146,2026-10-08,4127-5051-4266,Priya P. Desai,debit,157.21,Card - City Parking,card
+T2147,2026-10-14,4127-5051-4266,Priya P. Desai,debit,245.25,Card - Metro Transit,card
+T2148,2026-10-15,4127-5051-4266,Priya P. Desai,credit,3143.33,Payroll - Lakeside Logistics,ACH
+T2149,2026-10-21,4127-5051-4266,Priya P. Desai,debit,204.0,Card - City Parking,card
+T2150,2026-10-26,4127-5051-4266,Priya P. Desai,debit,50.28,Card - Harbor Utilities,card
+T2151,2026-10-26,4127-5051-4266,Priya P. Desai,debit,222.27,Card - StreamBox Subscription,card
+T2152,2026-10-28,4127-5051-4266,Priya P. Desai,debit,33.68,Card - Corner Pharmacy,card
+T2153,2026-10-01,5775-6934-8532,Hector M. Ruiz,credit,6038.33,Payroll - Brightline Schools,ACH
+T2154,2026-10-03,5775-6934-8532,Hector M. Ruiz,debit,3623.0,Rent / mortgage payment,ACH
+T2155,2026-10-08,5775-6934-8532,Hector M. Ruiz,debit,209.05,Card - Harbor Utilities,card
+T2156,2026-10-09,5775-6934-8532,Hector M. Ruiz,debit,78.29,Card - City Parking,card
+T2157,2026-10-15,5775-6934-8532,Hector M. Ruiz,credit,6038.33,Payroll - Brightline Schools,ACH
+T2158,2026-10-16,5775-6934-8532,Hector M. Ruiz,debit,197.12,Card - Corner Pharmacy,card
+T2159,2026-10-17,5775-6934-8532,Hector M. Ruiz,debit,53.82,Card - Harbor Utilities,card
+T2160,2026-10-20,5775-6934-8532,Hector M. Ruiz,debit,92.77,Card - Metro Transit,card
+T2161,2026-10-21,5775-6934-8532,Hector M. Ruiz,debit,125.15,Card - Bistro 22,card
+T2162,2026-10-28,5775-6934-8532,Hector M. Ruiz,debit,89.22,Card - StreamBox Subscription,card
+T2163,2026-10-01,6915-9041-8342,Yuki J. Tanaka,credit,2533.33,Payroll - Lakeside Logistics,ACH
+T2164,2026-10-03,6915-9041-8342,Yuki J. Tanaka,debit,1520.0,Rent / mortgage payment,ACH
+T2165,2026-10-09,6915-9041-8342,Yuki J. Tanaka,debit,189.76,Card - City Parking,card
+T2166,2026-10-12,6915-9041-8342,Yuki J. Tanaka,debit,195.21,Card - City Parking,card
+T2167,2026-10-15,6915-9041-8342,Yuki J. Tanaka,credit,2533.33,Payroll - Lakeside Logistics,ACH
+T2168,2026-10-16,6915-9041-8342,Yuki J. Tanaka,debit,85.27,Card - StreamBox Subscription,card
+T2169,2026-10-18,6915-9041-8342,Yuki J. Tanaka,debit,115.23,Card - Harbor Utilities,card
+T2170,2026-10-23,6915-9041-8342,Yuki J. Tanaka,debit,127.26,Card - Harbor Utilities,card
+T2171,2026-10-25,6915-9041-8342,Yuki J. Tanaka,debit,96.66,Card - Harbor Utilities,card
+T2172,2026-10-26,6915-9041-8342,Yuki J. Tanaka,debit,56.27,Card - Fuel Stop,card
+T2173,2026-10-01,4186-1893-5786,Caleb T. Foster,credit,6608.33,Payroll - Brightline Schools,ACH
+T2174,2026-10-03,4186-1893-5786,Caleb T. Foster,debit,245.15,Card - StreamBox Subscription,card
+T2175,2026-10-03,4186-1893-5786,Caleb T. Foster,debit,3965.0,Rent / mortgage payment,ACH
+T2176,2026-10-09,4186-1893-5786,Caleb T. Foster,debit,148.63,Card - City Parking,card
+T2177,2026-10-14,4186-1893-5786,Caleb T. Foster,debit,26.67,Card - Bistro 22,card
+T2178,2026-10-15,4186-1893-5786,Caleb T. Foster,debit,203.47,Card - Corner Pharmacy,card
+T2179,2026-10-15,4186-1893-5786,Caleb T. Foster,credit,6608.33,Payroll - Brightline Schools,ACH
+T2180,2026-10-17,4186-1893-5786,Caleb T. Foster,debit,93.86,Card - Bistro 22,card
+T2181,2026-10-17,4186-1893-5786,Caleb T. Foster,debit,215.17,Card - City Parking,card
+T2182,2026-10-22,4186-1893-5786,Caleb T. Foster,debit,46.24,Card - Greenleaf Grocers,card
+T2183,2026-10-27,4186-1893-5786,Caleb T. Foster,debit,29.47,Card - StreamBox Subscription,card
+T2184,2026-10-01,4982-3847-2229,Fatima P. Haddad,credit,1608.33,Payroll - Brightline Schools,ACH
+T2185,2026-10-03,4982-3847-2229,Fatima P. Haddad,debit,80.6,Card - Corner Pharmacy,card
+T2186,2026-10-03,4982-3847-2229,Fatima P. Haddad,debit,965.0,Rent / mortgage payment,ACH
+T2187,2026-10-07,4982-3847-2229,Fatima P. Haddad,debit,157.95,Card - StreamBox Subscription,card
+T2188,2026-10-09,4982-3847-2229,Fatima P. Haddad,debit,206.53,Card - StreamBox Subscription,card
+T2189,2026-10-10,4982-3847-2229,Fatima P. Haddad,debit,26.0,Card - Fuel Stop,card
+T2190,2026-10-11,4982-3847-2229,Fatima P. Haddad,debit,25.94,Card - Bistro 22,card
+T2191,2026-10-15,4982-3847-2229,Fatima P. Haddad,credit,1608.33,Payroll - Brightline Schools,ACH
+T2192,2026-10-19,4982-3847-2229,Fatima P. Haddad,debit,171.2,Card - Corner Pharmacy,card
+T2193,2026-10-22,4982-3847-2229,Fatima P. Haddad,debit,115.14,Card - Corner Pharmacy,card
+T2194,2026-10-01,5320-5102-1423,Ethan K. Lindqvist,credit,3923.33,Payroll - Northgate Medical Group,ACH
+T2195,2026-10-03,5320-5102-1423,Ethan K. Lindqvist,debit,2354.0,Rent / mortgage payment,ACH
+T2196,2026-10-07,5320-5102-1423,Ethan K. Lindqvist,debit,167.97,Card - Metro Transit,card
+T2197,2026-10-15,5320-5102-1423,Ethan K. Lindqvist,credit,3923.33,Payroll - Northgate Medical Group,ACH
+T2198,2026-10-17,5320-5102-1423,Ethan K. Lindqvist,debit,126.44,Card - City Parking,card
+T2199,2026-10-22,5320-5102-1423,Ethan K. Lindqvist,debit,238.85,Card - Bistro 22,card
+T2200,2026-10-26,5320-5102-1423,Ethan K. Lindqvist,debit,126.57,Card - Fuel Stop,card
+T2201,2026-10-26,5320-5102-1423,Ethan K. Lindqvist,debit,153.21,Card - StreamBox Subscription,card
+T2202,2026-10-01,5033-6296-2899,Rosa D. Navarro,credit,6848.33,Payroll - Self-employed,ACH
+T2203,2026-10-03,5033-6296-2899,Rosa D. Navarro,debit,138.65,Card - Corner Pharmacy,card
+T2204,2026-10-03,5033-6296-2899,Rosa D. Navarro,debit,4109.0,Rent / mortgage payment,ACH
+T2205,2026-10-04,5033-6296-2899,Rosa D. Navarro,debit,258.05,Card - Corner Pharmacy,card
+T2206,2026-10-11,5033-6296-2899,Rosa D. Navarro,debit,147.17,Card - Greenleaf Grocers,card
+T2207,2026-10-15,5033-6296-2899,Rosa D. Navarro,credit,6848.33,Payroll - Self-employed,ACH
+T2208,2026-10-16,5033-6296-2899,Rosa D. Navarro,debit,38.6,Card - Bistro 22,card
+T2209,2026-10-19,5033-6296-2899,Rosa D. Navarro,debit,241.77,Card - Fuel Stop,card
+T2210,2026-10-21,5033-6296-2899,Rosa D. Navarro,debit,165.6,Card - Bistro 22,card
+T2211,2026-10-22,5033-6296-2899,Rosa D. Navarro,debit,186.87,Card - Corner Pharmacy,card
+T2212,2026-10-26,5033-6296-2899,Rosa D. Navarro,debit,59.3,Card - Greenleaf Grocers,card

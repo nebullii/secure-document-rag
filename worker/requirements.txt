@@ -1,0 +1,12 @@
+# Worker dependencies. Pinned so every machine and the container get the same versions.
+boto3[crt]==1.44.13
+pdfplumber==0.11.7
+pypdfium2==4.30.0
+pytesseract==0.3.13
+pandas==2.3.3
+openpyxl==3.1.5
+presidio-analyzer==2.2.366
+spacy==3.8.18
+en_core_web_lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl
+deltalake==1.7.0
+pyarrow==26.0.1

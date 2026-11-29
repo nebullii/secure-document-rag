@@ -1,0 +1,100 @@
+apiVersion: v1
+kind: Namespace
+metadata: { name: logging }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: fluent-bit, namespace: logging }
+---
+# Read-only: lets Fluent Bit look up pod name/namespace/labels to tag each line
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: { name: fluent-bit-read }
+rules:
+  - apiGroups: [""]
+    resources: [pods, namespaces]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: { name: fluent-bit-read }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: fluent-bit-read }
+subjects: [{ kind: ServiceAccount, name: fluent-bit, namespace: logging }]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: fluent-bit-config, namespace: logging }
+data:
+  fluent-bit.yaml: |
+    service:
+      flush: 5
+      log_level: info
+    pipeline:
+      inputs:
+        - name: tail
+          path: /var/log/containers/*_ingestion_*.log   # only the ingestion namespace
+          tag: kube.*
+          multiline.parser: cri
+          db: /var/fluent-bit/state/flb.db               # remembers position: no duplicates after restart
+          refresh_interval: 5
+        - name: tail
+          path: /var/log/containers/*_embedding_*.log
+          tag: embed.*
+          multiline.parser: cri
+          db: /var/fluent-bit/state/flb-embed.db
+          read_from_head: true
+          refresh_interval: 5
+      filters:
+        - name: kubernetes
+          match: kube.*
+          merge_log: on        # our JSON log lines become real fields in CloudWatch
+          keep_log: off
+          labels: on
+          annotations: off
+        - name: kubernetes
+          match: embed.*
+          kube_tag_prefix: embed.var.log.containers.
+          merge_log: on
+          keep_log: off
+          labels: on
+          annotations: off
+      outputs:
+        - name: cloudwatch_logs
+          match: kube.*
+          region: us-east-2
+          log_group_name: /bank-rag/ingestion
+          log_stream_prefix: ingest-
+          auto_create_group: false                     # group is owned by Terraform
+        - name: cloudwatch_logs
+          match: embed.*
+          region: us-east-2
+          log_group_name: /bank-rag/embedding
+          log_stream_prefix: embed-
+          auto_create_group: false
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: { name: fluent-bit, namespace: logging, labels: { app: fluent-bit } }
+spec:
+  selector: { matchLabels: { app: fluent-bit } }
+  template:
+    metadata: { labels: { app: fluent-bit } }
+    spec:
+      serviceAccountName: fluent-bit
+      containers:
+        - name: fluent-bit
+          image: fluent/fluent-bit:5.2.1
+          args: ["-c", "/fluent-bit/etc/fluent-bit.yaml"]
+          envFrom: [{ secretRef: { name: aws-creds } }]
+          env: [{ name: AWS_REGION, value: us-east-2 }]
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits:   { cpu: 200m, memory: 128Mi }
+          volumeMounts:
+            - { name: config, mountPath: /fluent-bit/etc/fluent-bit.yaml, subPath: fluent-bit.yaml }
+            - { name: varlog, mountPath: /var/log, readOnly: true }
+            - { name: state, mountPath: /var/fluent-bit/state }
+      volumes:
+        - { name: config, configMap: { name: fluent-bit-config } }
+        - { name: varlog, hostPath: { path: /var/log } }
+        - { name: state, hostPath: { path: /var/fluent-bit/state, type: DirectoryOrCreate } }

@@ -1,0 +1,5 @@
+boto3[crt]==1.44.13
+deltalake==1.7.0
+pyarrow==26.0.1
+opensearch-py==3.2.0
+requests==2.34.2

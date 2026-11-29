@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: Namespace
+metadata: { name: embedding }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: embedder
+  namespace: embedding
+spec:
+  schedule: "*/5 * * * *"            # every 5 minutes
+  concurrencyPolicy: Forbid          # never two runs at once (no double-embedding)
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2                # a failed run retries twice, then waits for the next schedule
+      activeDeadlineSeconds: 1200    # a stuck run is killed after 20 min
+      template:
+        metadata: { labels: { app: embedder } }
+        spec:
+          restartPolicy: Never
+          securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+          containers:
+            - name: embedder
+              image: bank-rag-embedder:0.1.1
+              imagePullPolicy: IfNotPresent
+              env:
+                - { name: AWS_REGION, value: us-east-2 }
+                - { name: SILVER_URI, value: "s3://bank-rag-docs-219244752688/silver/chunks" }
+                - { name: OPENSEARCH_ENDPOINT, valueFrom: { configMapKeyRef: { name: embedder-config, key: OPENSEARCH_ENDPOINT } } }
+                - { name: MAX_PER_RUN, value: "1000" }
+              envFrom: [{ secretRef: { name: aws-creds } }]
+              resources:
+                requests: { cpu: 250m, memory: 512Mi }
+                limits:   { cpu: "1", memory: 1Gi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: { drop: [ALL] }
+              volumeMounts: [{ name: tmp, mountPath: /tmp }]
+          volumes: [{ name: tmp, emptyDir: { sizeLimit: 256Mi } }]

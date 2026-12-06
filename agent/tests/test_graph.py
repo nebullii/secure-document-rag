@@ -1,0 +1,160 @@
+import json
+import logging
+
+import pytest
+
+import graph
+from generate import generate
+
+SECRET = "SSN 123-45-6789"
+GOOD = {"answered": True, "answer": SECRET, "citations": [1]}
+seen = []                                  # what retrieve was asked to search for
+
+
+def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None, question=SECRET, id_route=False):
+    def fake_retrieve(search, bedrock, queries, r, k=5):
+        seen.extend(queries)
+        if fail:
+            raise fail
+        if r == "intern":
+            raise PermissionError("denied")
+        return [{"chunk_id": f"c{i}", "doc_id": "D", "page": 1, "text": SECRET, "score": s,
+                 **({"route": "id"} if i == 0 and id_route else {})}
+                for i, s in enumerate(scores)]
+
+    def fake_generate(bedrock, question, chunks):
+        if isinstance(model, Exception):
+            raise model
+        return model, {"input_tokens": 100, "output_tokens": 20}
+
+    def fake_rewrite(bedrock, question):
+        if isinstance(rewriter, Exception):
+            raise rewriter
+        return (question if rewriter is None else rewriter), {"input_tokens": 10, "output_tokens": 5}
+
+    seen.clear()
+    monkeypatch.setattr(graph.rw, "rewrite", fake_rewrite)
+    monkeypatch.setattr(graph, "retrieve_routed", fake_retrieve)
+    monkeypatch.setattr(graph, "generate", fake_generate)
+    caplog.set_level(logging.INFO, logger="agent")
+    ctx = graph.Context(role, None, None, "req-1")
+    return graph.build_graph().invoke({"question": question}, context=ctx)
+
+
+def lines(caplog):
+    return [json.loads(r.message) for r in caplog.records if r.name == "agent"]
+
+
+def steps(caplog):
+    return [(l["node"], l["outcome"]) for l in lines(caplog)]
+
+
+# --- retrieve / filter / refuse -------------------------------------------
+
+def test_nothing_found_is_refused_without_calling_the_model(monkeypatch, caplog):
+    out = run(monkeypatch, caplog, "teller", [], model=AssertionError("model must not run"))
+    assert out["answer"] == graph.REFUSAL
+    assert steps(caplog) == [("rewrite", "ok"), ("retrieve", "ok"), ("refuse", "refused")]
+    assert {l["request_id"] for l in lines(caplog)} == {"req-1"}
+
+
+def test_denied_is_logged_and_still_raises(monkeypatch, caplog):
+    with pytest.raises(PermissionError):
+        run(monkeypatch, caplog, "intern", [0.9])
+    assert [l["outcome"] for l in lines(caplog)] == ["ok", "denied"]
+
+
+def test_crash_fails_closed_and_hides_the_message(monkeypatch, caplog):
+    with pytest.raises(RuntimeError):
+        run(monkeypatch, caplog, "teller", [], fail=RuntimeError(SECRET))
+    assert lines(caplog)[1]["error"] == "RuntimeError"
+    assert SECRET not in json.dumps(lines(caplog))
+
+
+# --- generate ---------------------------------------------------------------
+
+def test_good_answer_is_returned_and_logged_without_text(monkeypatch, caplog):
+    out = run(monkeypatch, caplog, "compliance", [0.8, 0.5])
+    assert out["answer"] == SECRET and out["guard"] == "passed"
+    assert steps(caplog) == [("rewrite", "ok"), ("retrieve", "ok"), ("generate", "ok")]
+    gen = lines(caplog)[2]
+    assert gen["citations"] == [1] and gen["input_tokens"] == 100
+    assert all(SECRET not in json.dumps(l) for l in lines(caplog))   # no PII, no answer text
+
+
+@pytest.mark.parametrize("model, reason", [
+    ({"answered": True, "answer": SECRET, "citations": [7]}, "bad_citation"),   # source we never sent
+    ({"answered": True, "answer": SECRET, "citations": []}, "bad_citation"),    # no source at all
+    ({"answered": False, "answer": "", "citations": []}, "no_answer"),
+    (ValueError("schema"), "bad_schema"),
+])
+def test_blocked_answer_becomes_refusal(monkeypatch, caplog, model, reason):
+    out = run(monkeypatch, caplog, "compliance", [0.8], model=model)
+    assert out["answer"] == graph.REFUSAL
+    assert steps(caplog)[-2:] == [("generate", "blocked"), ("refuse", "refused")]
+    assert lines(caplog)[2]["guard"] == reason
+
+
+def test_model_outage_fails_closed(monkeypatch, caplog):
+    with pytest.raises(RuntimeError):
+        run(monkeypatch, caplog, "compliance", [0.8], model=RuntimeError("throttled"))
+    assert steps(caplog)[-1] == ("generate", "error")
+
+
+def test_id_hits_are_counted_in_the_log(monkeypatch, caplog):
+    run(monkeypatch, caplog, "loan_officer", [0.9, 0.5], id_route=True)
+    assert lines(caplog)[1]["id_hits"] == 1
+    assert "APP-LA" not in json.dumps(lines(caplog))         # the count is logged, never the ID
+
+
+# --- rewrite ----------------------------------------------------------------
+
+def test_rewrite_and_original_are_both_searched_but_not_logged(monkeypatch, caplog):
+    out = run(monkeypatch, caplog, "teller", [0.8], rewriter="overdraft fee " + SECRET)
+    assert seen == [SECRET, "overdraft fee " + SECRET]      # original first, then the rewrite
+    assert lines(caplog)[1]["queries"] == 2
+    assert out["question"] == SECRET                       # generation still sees the original
+    assert lines(caplog)[0]["rewrite_check"] == "passed"
+    assert SECRET not in json.dumps(lines(caplog))        # query text is never logged
+
+
+@pytest.mark.parametrize("rewriter, reason", [
+    ("transaction T2080", "lost_id"),                     # changed an ID: must not be searched
+    ("", "empty"),
+    ("x" * 400, "too_long"),
+    (ValueError("schema"), "bad_schema"),
+    (RuntimeError("throttled"), "model_error:RuntimeError"),
+])
+def test_bad_rewrite_falls_back_to_the_question(monkeypatch, caplog, rewriter, reason):
+    question = "Who was the counterparty on transaction T2088?"
+    run(monkeypatch, caplog, "teller", [], rewriter=rewriter, question=question)
+    assert seen == [question]                             # searched once, with the original
+    assert lines(caplog)[1]["queries"] == 1
+    assert lines(caplog)[0]["rewrite_check"] == reason
+    assert lines(caplog)[0]["outcome"] == "ok"            # degraded, not failed
+
+
+# --- the real generate() against a fake Bedrock reply -----------------------
+
+class FakeBedrock:
+    def __init__(self, tool_inputs):
+        self.tool_inputs = tool_inputs
+
+    def converse(self, **kw):
+        content = [{"toolUse": {"input": t}} for t in self.tool_inputs]
+        return {"output": {"message": {"content": content}}, "stopReason": "tool_use",
+                "usage": {"inputTokens": 1, "outputTokens": 1}}
+
+
+CHUNK = [{"doc_id": "D", "page": 1, "text": "t"}]
+
+
+@pytest.mark.parametrize("tool_inputs", [
+    [],                                                                  # no tool call
+    [GOOD, GOOD],                                                        # two tool calls
+    [{"answered": "yes", "answer": "a", "citations": [1]}],              # wrong type
+    [{"answered": True, "answer": "a"}],                                 # missing field
+])
+def test_generate_rejects_broken_output(tool_inputs):
+    with pytest.raises(ValueError):
+        generate(FakeBedrock(tool_inputs), "q", CHUNK)

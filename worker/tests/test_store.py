@@ -9,7 +9,7 @@ from store import CONTRACT, ChunkStore
 
 
 def doc(version):
-    return {"doc_id": "POL-LEND-001", "version": version, "key": f"raw/internal/policy/v{version}.pdf",
+    return {"doc_id": "POL-LEND-001", "title": "Consumer Loan Policy", "version": version, "key": f"raw/internal/policy/v{version}.pdf",
             "sensitivity": "internal", "doc_type": "policy", "effective_date": "2026-07-01", "job_id": "m1"}
 
 

@@ -1,0 +1,2 @@
+-r ../retriever/requirements.txt
+langgraph==1.2.24

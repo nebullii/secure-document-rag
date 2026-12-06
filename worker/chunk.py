@@ -92,15 +92,16 @@ def chunk_document(pages, doc):
         pieces = [(sec, txt, "text") for sec, txt in _text_pieces(page["text"])]
         pieces += [(None, t, "table") for table in page["tables"] for t in _table_pieces(table)]
         for section, text, kind in pieces:
-            header = f"Doc: {doc['doc_id']} v{doc['version']} · {doc['doc_type']} · page {page['page']}"
+            header = f"{doc['title']} ({doc['doc_id']} v{doc['version']}) · page {page['page']}"
             if section:
                 header += f" · Section: {section}"
+            embed_text = f"{header}\n{text}"
             chunks.append({
                 "chunk_id": f"{doc['doc_id']}:v{doc['version']}:p{page['page']}:c{n}",
                 "doc_id": doc["doc_id"], "version": str(doc["version"]), "source_key": doc["key"],
                 "page": page["page"], "section": section, "kind": kind,
-                "text": text, "embed_text": f"{header}\n{text}",
-                "content_hash": _hash(text),
+                "text": text, "embed_text": embed_text,
+                "content_hash": _hash(embed_text),          # header change -> re-embed
                 "sensitivity": doc["sensitivity"], "doc_type": doc["doc_type"], "allowed_roles": roles,
                 "effective_date": doc.get("effective_date"),
                 "extract_method": page["method"], "ocr_confidence": page.get("ocr_confidence"),

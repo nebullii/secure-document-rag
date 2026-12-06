@@ -1,0 +1,106 @@
+"""RAG agent graph: rewrite -> retrieve (exact-ID route + multi-query hybrid) -> generate; refuse when anything fails a check."""
+import sys
+import uuid
+from dataclasses import dataclass
+from typing import Any, TypedDict
+
+from langgraph.graph import END, START, StateGraph
+from langgraph.runtime import Runtime
+
+from generate import check, generate
+from observe import observed
+from retrieve import make_clients, retrieve_routed
+import rewrite as rw
+
+REFUSAL = "I could not find this in the documents you can access."
+
+class State(TypedDict, total=False):      # data that changes, shared by the nodes
+    question: str
+    query: str            # what we search with; the LLM still sees the question
+    rewrite_check: str    # 'passed' or why the original question was used
+    queries: int          # how many distinct queries were searched (1 or 2)
+    id_hits: int          # chunks that came from a doc ID named in the question
+    chunks: list[dict]
+    answer: str
+    citations: list[int]
+    guard: str            # 'passed' or why the answer was blocked
+    usage: dict           # token counts, for cost
+
+@dataclass(frozen=True)                   # fixed for this run; the LLM cannot change it
+class Context:
+    role: str
+    search: Any
+    bedrock: Any
+    request_id: str
+
+
+def rewrite_node(state: State, runtime: Runtime[Context]):
+    """Optional helper: any failure falls back to the original question (search still works)."""
+    question = state["question"]
+    try:
+        query, usage = rw.rewrite(runtime.context.bedrock, question)
+    except ValueError:
+        return {"query": question, "rewrite_check": "bad_schema"}
+    except Exception as e:                # model down or throttled: degrade, never fail the request
+        return {"query": question, "rewrite_check": f"model_error:{type(e).__name__}"}
+    reason = rw.check(question, query)
+    return {"query": query if reason == "passed" else question, "rewrite_check": reason, "usage": usage}
+
+
+def retrieve_node(state: State, runtime: Runtime[Context]):
+    c = runtime.context
+    # Search with the original AND the rewrite; same text twice is searched once
+    queries = list(dict.fromkeys([state["question"], state.get("query", state["question"])]))
+    chunks = retrieve_routed(c.search, c.bedrock, queries, c.role)
+    return {"chunks": chunks, "queries": len(queries),
+            "id_hits": sum(ch.get("route") == "id" for ch in chunks)}
+
+
+def after_retrieve(state: State):         # conditional edge: picks the next node
+    return "generate" if state["chunks"] else "refuse"
+
+
+def generate_node(state: State, runtime: Runtime[Context]):
+    try:
+        out, usage = generate(runtime.context.bedrock, state["question"], state["chunks"])
+    except ValueError:                    # broken output never reaches the user
+        return {"guard": "bad_schema", "citations": []}
+    guard = check(out, state["chunks"])
+    cites = [n for n in out["citations"] if type(n) is int]   # only numbers reach the log
+    update = {"guard": guard, "citations": cites, "usage": usage}
+    if guard == "passed":
+        update["answer"] = out["answer"]
+    return update
+
+
+def after_generate(state: State):
+    return END if state["guard"] == "passed" else "refuse"
+
+
+def refuse_node(state: State, runtime: Runtime[Context]):
+    return {"answer": REFUSAL}
+
+
+def build_graph():
+    g = StateGraph(State, context_schema=Context)
+    g.add_node("rewrite", observed("rewrite", rewrite_node))
+    g.add_node("retrieve", observed("retrieve", retrieve_node))
+    g.add_node("generate", observed("generate", generate_node))
+    g.add_node("refuse", observed("refuse", refuse_node))
+    g.add_edge(START, "rewrite")
+    g.add_edge("rewrite", "retrieve")
+    g.add_conditional_edges("retrieve", after_retrieve, ["generate", "refuse"])
+    g.add_conditional_edges("generate", after_generate, ["refuse", END])
+    g.add_edge("refuse", END)
+    return g.compile()
+
+
+if __name__ == "__main__":
+    question, role = sys.argv[1], sys.argv[2]
+    search, bedrock = make_clients()
+    result = build_graph().invoke({"question": question},
+                                  context=Context(role, search, bedrock, str(uuid.uuid4())))
+    print(result.get("answer", ""))
+    print("guard:", result.get("guard"), "| citations:", result.get("citations"))
+    for c in result["chunks"]:
+        print(round(c["score"], 4), c["doc_id"], "p", c["page"], "|", c["text"][:90])

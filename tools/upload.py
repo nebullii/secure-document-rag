@@ -27,7 +27,7 @@ DATE = re.compile(r"^(\d{4}-\d{2}-\d{2}|unknown)$")
 def validate(row, data_dir):
     """Return a list of problems with one manifest row (empty list = valid)."""
     problems = []
-    for field in ("doc_id", "path", "sensitivity", "doc_type", "version", "effective_date", "owner"):
+    for field in ("doc_id", "path", "sensitivity", "doc_type", "version", "effective_date", "owner", "title"):
         if not row.get(field, "").strip():
             problems.append(f"missing {field}")
     if row.get("sensitivity") not in SENSITIVITY:
@@ -81,7 +81,7 @@ def main():
         key = f"raw/{r['path']}"
         checksum = sha256_b64(file)
         metadata = {"doc-id": r["doc_id"], "version": r["version"], "effective-date": r["effective_date"],
-                    "sensitivity": r["sensitivity"], "doc-type": r["doc_type"], "owner": r["owner"]}
+                    "sensitivity": r["sensitivity"], "doc-type": r["doc_type"], "owner": r["owner"], "title": r["title"]}
 
         # 2. Skip unchanged files: same bytes AND same metadata already in S3
         try:

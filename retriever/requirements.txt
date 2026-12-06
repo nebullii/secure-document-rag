@@ -1,0 +1,4 @@
+boto3[crt]==1.44.13
+opensearch-py==3.2.0
+requests==2.34.2
+langgraph==1.2.24

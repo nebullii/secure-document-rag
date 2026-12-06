@@ -21,11 +21,11 @@ OPENSEARCH_ENDPOINT = os.environ.get("OPENSEARCH_ENDPOINT", "")
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "1000"))
 BATCH_SIZE = int(os.environ.get("BATCH_SIZE", "50"))
 WORKERS = int(os.environ.get("WORKERS", "4"))
-CONTRACT = pathlib.Path(__file__).parent / "contracts" / "search_chunks.v1.json"
+CONTRACT = pathlib.Path(__file__).parent / "contracts" / "search_chunks.v2.json"
 
 COLUMNS = ["chunk_id", "doc_id", "version", "doc_type", "sensitivity", "allowed_roles", "is_active",
            "effective_date", "section", "page", "source_key", "text", "embed_text", "embed_status"]
-INDEX_FIELDS = [c for c in COLUMNS if c not in ("embed_text", "embed_status")]
+INDEX_FIELDS = [c for c in COLUMNS if c != "embed_status"]
 
 logging.basicConfig(stream=sys.stdout, level=logging.INFO, format="%(message)s")
 log = logging.getLogger("embedder")

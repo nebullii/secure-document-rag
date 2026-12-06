@@ -18,7 +18,7 @@ spec:
         runAsUser: 10001
       containers:
         - name: worker
-          image: bank-rag-worker:0.8.0
+          image: bank-rag-worker:0.9.0
           imagePullPolicy: IfNotPresent    # use the image loaded into kind
           env:
             - { name: QUEUE_NAME, value: bank-rag-ingest }
@@ -29,7 +29,7 @@ spec:
             - secretRef: { name: aws-creds }
           resources:
             requests: { cpu: 250m, memory: 1Gi }
-            limits:   { cpu: "1", memory: 2Gi }
+            limits:   { cpu: "1", memory: 4Gi }
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

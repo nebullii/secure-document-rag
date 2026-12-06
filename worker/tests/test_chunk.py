@@ -1,6 +1,6 @@
 from chunk import MAX_CHARS, chunk_document
 
-DOC = {"doc_id": "POL-LEND-001", "version": 4, "key": "raw/internal/policy/loan_policy_v4.pdf",
+DOC = {"doc_id": "POL-LEND-001", "title": "Consumer Loan Policy", "version": 4, "key": "raw/internal/policy/loan_policy_v4.pdf",
        "sensitivity": "internal", "doc_type": "policy", "effective_date": "2026-07-01", "job_id": "m1"}
 
 
@@ -54,3 +54,12 @@ def test_new_chunks_are_pending_and_active():
 def test_numbered_sentence_is_not_a_section():
     chunks = chunk_document([page("## Background\n1. To appraise the quality of the bank's compliance system.")], DOC)
     assert [c["section"] for c in chunks] == ["Background"]
+
+
+def test_title_in_header_and_header_change_reembeds():
+    pages = [page("## 2. Eligibility\nApplicant must have 12 months of continuous employment.")]
+    a = chunk_document(pages, DOC)[0]
+    b = chunk_document(pages, dict(DOC, title="Personal Loan Policy"))[0]
+    assert a["embed_text"].startswith("Consumer Loan Policy (POL-LEND-001 v4)")
+    assert a["text"] == b["text"]                       # what the LLM reads is unchanged
+    assert a["content_hash"] != b["content_hash"]       # but a new header means re-embed

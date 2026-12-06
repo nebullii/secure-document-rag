@@ -3,7 +3,7 @@ import pytest
 from worker import MetadataError, doc_from_metadata
 
 META = {"doc-id": "POL-LEND-001", "version": "4", "sensitivity": "internal",
-        "doc-type": "policy", "effective-date": "2026-07-01", "owner": "Lending"}
+        "doc-type": "policy", "effective-date": "2026-07-01", "owner": "Lending", "title": "Test Policy"}
 KEY = "raw/internal/policy/loan_policy_v4.pdf"
 
 

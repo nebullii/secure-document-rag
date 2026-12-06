@@ -82,7 +82,7 @@ def test_search_doc_matches_the_index_contract_exactly():
 def test_index_name_has_model_and_alias_points_to_it(tmp_path):
     client = FakeOpenSearch()
     embed.run(client, CONTRACT, fake_embed, table(tmp_path, [row("a")]))
-    assert client.indices.aliases[embed.INDEX_ALIAS] == "bank-rag-chunks-v1-titan-v2-1024"
+    assert client.indices.aliases[embed.INDEX_ALIAS] == "bank-rag-chunks-v2-titan-v2-1024"
 
 
 def test_second_run_does_nothing(tmp_path):

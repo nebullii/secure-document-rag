@@ -134,14 +134,14 @@ def parse_note(body):
 
 def doc_from_metadata(meta, key, job_id):
     """Turn the S3 object metadata (set by tools/upload.py) into document facts for the chunker."""
-    missing = [f for f in ("doc-id", "version", "sensitivity", "doc-type") if not meta.get(f)]
+    missing = [f for f in ("doc-id", "version", "sensitivity", "doc-type", "title") if not meta.get(f)]
     if missing:
         raise MetadataError(f"missing metadata {missing} on {key}")
     # Defense: metadata may not claim a lower sensitivity than the folder the file sits in
     if not key.startswith(f"raw/{meta['sensitivity']}/"):
         raise MetadataError(f"sensitivity {meta['sensitivity']!r} does not match path {key}")
     effective = meta.get("effective-date")
-    return {"doc_id": meta["doc-id"], "version": meta["version"], "key": key,
+    return {"doc_id": meta["doc-id"], "version": meta["version"], "key": key, "title": meta["title"],
             "sensitivity": meta["sensitivity"], "doc_type": meta["doc-type"],
             "effective_date": None if effective in (None, "unknown") else effective, "job_id": job_id}
 

@@ -11,7 +11,7 @@ GOOD = {"answered": True, "answer": SECRET, "citations": [1]}
 seen = []                                  # what retrieve was asked to search for
 
 
-def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None, question=SECRET, id_route=False):
+def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None, question=SECRET, id_route=False, db=None, sql_rows=None):
     def fake_retrieve(search, bedrock, queries, r, k=5):
         seen.extend(queries)
         if fail:
@@ -32,17 +32,30 @@ def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None,
             raise rewriter
         return (question if rewriter is None else rewriter), {"input_tokens": 10, "output_tokens": 5}
 
+    def fake_lookup(conn, q, r):
+        if isinstance(sql_rows, Exception):
+            raise sql_rows
+        if r not in graph.sql.SQL_ROLES:
+            return [], "not_allowed"
+        return [graph.sql.to_source(row) for row in (sql_rows or [])], "passed"
+
     seen.clear()
+    monkeypatch.setattr(graph.sql, "lookup", fake_lookup)
     monkeypatch.setattr(graph.rw, "rewrite", fake_rewrite)
     monkeypatch.setattr(graph, "retrieve_routed", fake_retrieve)
     monkeypatch.setattr(graph, "generate", fake_generate)
     caplog.set_level(logging.INFO, logger="agent")
-    ctx = graph.Context(role, None, None, "req-1")
+    ctx = graph.Context(role, None, None, "req-1", db)
     return graph.build_graph().invoke({"question": question}, context=ctx)
 
 
 def lines(caplog):
     return [json.loads(r.message) for r in caplog.records if r.name == "agent"]
+
+
+def node(caplog, name):
+    """The log line of one node (tests stay valid when nodes are added)."""
+    return next(l for l in lines(caplog) if l["node"] == name)
 
 
 def steps(caplog):
@@ -54,20 +67,20 @@ def steps(caplog):
 def test_nothing_found_is_refused_without_calling_the_model(monkeypatch, caplog):
     out = run(monkeypatch, caplog, "teller", [], model=AssertionError("model must not run"))
     assert out["answer"] == graph.REFUSAL
-    assert steps(caplog) == [("rewrite", "ok"), ("retrieve", "ok"), ("refuse", "refused")]
+    assert steps(caplog) == [("rewrite", "ok"), ("sql", "ok"), ("retrieve", "ok"), ("refuse", "refused")]
     assert {l["request_id"] for l in lines(caplog)} == {"req-1"}
 
 
 def test_denied_is_logged_and_still_raises(monkeypatch, caplog):
     with pytest.raises(PermissionError):
         run(monkeypatch, caplog, "intern", [0.9])
-    assert [l["outcome"] for l in lines(caplog)] == ["ok", "denied"]
+    assert [l["outcome"] for l in lines(caplog)] == ["ok", "ok", "denied"]
 
 
 def test_crash_fails_closed_and_hides_the_message(monkeypatch, caplog):
     with pytest.raises(RuntimeError):
         run(monkeypatch, caplog, "teller", [], fail=RuntimeError(SECRET))
-    assert lines(caplog)[1]["error"] == "RuntimeError"
+    assert node(caplog, "retrieve")["error"] == "RuntimeError"
     assert SECRET not in json.dumps(lines(caplog))
 
 
@@ -76,8 +89,8 @@ def test_crash_fails_closed_and_hides_the_message(monkeypatch, caplog):
 def test_good_answer_is_returned_and_logged_without_text(monkeypatch, caplog):
     out = run(monkeypatch, caplog, "compliance", [0.8, 0.5])
     assert out["answer"] == SECRET and out["guard"] == "passed"
-    assert steps(caplog) == [("rewrite", "ok"), ("retrieve", "ok"), ("generate", "ok")]
-    gen = lines(caplog)[2]
+    assert steps(caplog) == [("rewrite", "ok"), ("sql", "ok"), ("retrieve", "ok"), ("generate", "ok")]
+    gen = node(caplog, "generate")
     assert gen["citations"] == [1] and gen["input_tokens"] == 100
     assert all(SECRET not in json.dumps(l) for l in lines(caplog))   # no PII, no answer text
 
@@ -92,7 +105,7 @@ def test_blocked_answer_becomes_refusal(monkeypatch, caplog, model, reason):
     out = run(monkeypatch, caplog, "compliance", [0.8], model=model)
     assert out["answer"] == graph.REFUSAL
     assert steps(caplog)[-2:] == [("generate", "blocked"), ("refuse", "refused")]
-    assert lines(caplog)[2]["guard"] == reason
+    assert node(caplog, "generate")["guard"] == reason
 
 
 def test_model_outage_fails_closed(monkeypatch, caplog):
@@ -103,8 +116,45 @@ def test_model_outage_fails_closed(monkeypatch, caplog):
 
 def test_id_hits_are_counted_in_the_log(monkeypatch, caplog):
     run(monkeypatch, caplog, "loan_officer", [0.9, 0.5], id_route=True)
-    assert lines(caplog)[1]["id_hits"] == 1
+    assert node(caplog, "retrieve")["id_hits"] == 1
     assert "APP-LA" not in json.dumps(lines(caplog))         # the count is logged, never the ID
+
+
+# --- sql ----------------------------------------------------------------------
+
+ROW = ("T2088", "2026-10-21", "debit", 28500, "Wire out - Offshore Holdings Ltd", "wire",
+       "TOK_ACCT_aaaa", "TOK_NAME_bbbb")
+TXN_Q = "Who was the counterparty on transaction T2088?"
+
+
+def test_transaction_row_becomes_the_first_source(monkeypatch, caplog):
+    out = run(monkeypatch, caplog, "loan_officer", [0.5], db=object(), sql_rows=[ROW], question=TXN_Q)
+    assert out["chunks"][0]["chunk_id"] == "sql:transactions:T2088"
+    assert "Offshore Holdings" in out["chunks"][0]["text"] and "$28,500.00" in out["chunks"][0]["text"]
+    assert node(caplog, "sql")["sql_check"] == "passed" and node(caplog, "sql")["sql_rows"] == 1
+    assert "Offshore" not in json.dumps(lines(caplog))           # row content is never logged
+
+
+def test_teller_gets_no_rows_and_the_normal_refusal(monkeypatch, caplog):
+    out = run(monkeypatch, caplog, "teller", [], db=object(), sql_rows=[ROW], question=TXN_Q)
+    assert out["answer"] == graph.REFUSAL
+    assert node(caplog, "sql")["sql_check"] == "not_allowed" and node(caplog, "sql")["sql_rows"] == 0
+
+
+@pytest.mark.parametrize("db, rows, check", [
+    (None, [ROW], "no_db"),                                       # no database configured
+    (object(), RuntimeError("timeout " + SECRET), "db_error:RuntimeError"),  # DB down or slow
+])
+def test_sql_failure_degrades_and_never_leaks_the_error(monkeypatch, caplog, db, rows, check):
+    out = run(monkeypatch, caplog, "compliance", [], db=db, sql_rows=rows, question=TXN_Q)
+    assert out["answer"] == graph.REFUSAL                          # nothing found -> refuse, no invented row
+    assert node(caplog, "sql")["sql_check"] == check and node(caplog, "sql")["outcome"] == "ok"
+    assert SECRET not in json.dumps(lines(caplog))
+
+
+def test_question_without_txn_id_skips_the_database(monkeypatch, caplog):
+    run(monkeypatch, caplog, "compliance", [0.5], db=object(), sql_rows=RuntimeError("must not run"))
+    assert node(caplog, "sql")["sql_check"] == "no_ids"
 
 
 # --- rewrite ----------------------------------------------------------------
@@ -112,9 +162,9 @@ def test_id_hits_are_counted_in_the_log(monkeypatch, caplog):
 def test_rewrite_and_original_are_both_searched_but_not_logged(monkeypatch, caplog):
     out = run(monkeypatch, caplog, "teller", [0.8], rewriter="overdraft fee " + SECRET)
     assert seen == [SECRET, "overdraft fee " + SECRET]      # original first, then the rewrite
-    assert lines(caplog)[1]["queries"] == 2
+    assert node(caplog, "retrieve")["queries"] == 2
     assert out["question"] == SECRET                       # generation still sees the original
-    assert lines(caplog)[0]["rewrite_check"] == "passed"
+    assert node(caplog, "rewrite")["rewrite_check"] == "passed"
     assert SECRET not in json.dumps(lines(caplog))        # query text is never logged
 
 
@@ -129,9 +179,9 @@ def test_bad_rewrite_falls_back_to_the_question(monkeypatch, caplog, rewriter, r
     question = "Who was the counterparty on transaction T2088?"
     run(monkeypatch, caplog, "teller", [], rewriter=rewriter, question=question)
     assert seen == [question]                             # searched once, with the original
-    assert lines(caplog)[1]["queries"] == 1
-    assert lines(caplog)[0]["rewrite_check"] == reason
-    assert lines(caplog)[0]["outcome"] == "ok"            # degraded, not failed
+    assert node(caplog, "retrieve")["queries"] == 1
+    assert node(caplog, "rewrite")["rewrite_check"] == reason
+    assert node(caplog, "rewrite")["outcome"] == "ok"            # degraded, not failed
 
 
 # --- the real generate() against a fake Bedrock reply -----------------------

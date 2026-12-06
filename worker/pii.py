@@ -55,8 +55,14 @@ class PiiTokenizer:
     def __init__(self, hmac_key: bytes, vault, analyzer=None):
         self.key = hmac_key
         self.vault = vault
-        self.analyzer = analyzer or build_analyzer()
+        self._analyzer = analyzer  # built on first tokenize(), so token_for() alone never loads spaCy
         self._stored = set()  # tokens already written in this process (avoid repeat writes)
+
+    @property
+    def analyzer(self):
+        if self._analyzer is None:
+            self._analyzer = build_analyzer()
+        return self._analyzer
 
     def token_for(self, label, value):
         digest = hmac.new(self.key, _normalize(label, value).encode(), hashlib.sha256).hexdigest()

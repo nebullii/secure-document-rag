@@ -1,0 +1,37 @@
+# One-off: retire a document from search. Set the doc_id in args, then apply.
+# The embedder's next run deletes the chunks from OpenSearch; Delta keeps the history.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: retire-doc
+  namespace: ingestion
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+      containers:
+        - name: retire
+          image: bank-rag-worker:0.10.1
+          imagePullPolicy: IfNotPresent
+          command: ["python", "retire_doc.py"]
+          args: ["TXN-2026-10"]
+          env:
+            - { name: AWS_REGION, value: us-east-2 }
+            - { name: SILVER_URI, value: "s3://bank-rag-docs-219244752688/silver/chunks" }
+          envFrom:
+            - secretRef: { name: aws-creds }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits:   { cpu: 500m, memory: 1Gi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: tmp
+          emptyDir: { sizeLimit: 256Mi }

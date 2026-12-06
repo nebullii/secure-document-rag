@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr &
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY worker.py extract.py pii.py chunk.py store.py ./
+COPY worker.py extract.py pii.py chunk.py store.py load_transactions.py retire_doc.py ./
 COPY contracts/ contracts/
 RUN useradd --create-home --uid 10001 worker
 

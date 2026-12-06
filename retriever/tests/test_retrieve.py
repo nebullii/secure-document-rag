@@ -100,3 +100,14 @@ def test_routed_denies_bad_role_before_any_search():
     with pytest.raises(PermissionError):
         r.retrieve_routed(s, FakeBedrock(), ["LA-10300"], "intern")
     assert s.bodies == []
+
+
+def test_client_fails_fast_and_retries(monkeypatch):
+    monkeypatch.setenv("OS_HOST", "example.com")
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test")
+    monkeypatch.setenv("AWS_DEFAULT_REGION", "us-east-2")
+    search, _ = r.make_clients()
+    t = search.transport
+    assert t.max_retries == 2 and t.retry_on_timeout is True
+    assert t.kwargs.get("timeout") == 5 or t.connection_pool.connections[0].timeout == 5

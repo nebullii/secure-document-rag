@@ -1,6 +1,6 @@
 import pytest
 
-from worker import MetadataError, doc_from_metadata
+from worker import handle_file, MetadataError, doc_from_metadata
 
 META = {"doc-id": "POL-LEND-001", "version": "4", "sensitivity": "internal",
         "doc-type": "policy", "effective-date": "2026-07-01", "owner": "Lending", "title": "Test Policy"}
@@ -53,3 +53,29 @@ def test_heartbeat_gives_up_at_the_safety_cap():
     with Heartbeat(sqs, "q", "r", interval=0.05, extend=300, max_seconds=0.12):
         time.sleep(0.5)                       # "stuck worker"
     assert sqs.extensions <= 3                # stopped extending after the cap
+
+
+class FakeS3:
+    def __init__(self, meta):
+        self.meta, self.downloads = meta, 0
+
+    def head_object(self, Bucket, Key):
+        return {"Metadata": self.meta}
+
+    def download_fileobj(self, *a):
+        self.downloads += 1
+
+
+class FakeStore:
+    def __init__(self):
+        self.saved = []
+
+    def save(self, chunks):
+        self.saved.append(chunks)
+
+
+def test_transaction_tables_never_reach_vector_search():
+    meta = dict(META, **{"doc-id": "TXN-2026-10", "sensitivity": "restricted", "doc-type": "transactions"})
+    s3, store = FakeS3(meta), FakeStore()
+    out = handle_file(s3, None, store, "b", "raw/restricted/transactions/t.csv", "m1")
+    assert out == [] and s3.downloads == 0 and store.saved == []

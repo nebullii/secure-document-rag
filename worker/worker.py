@@ -42,6 +42,8 @@ VISIBILITY_EXTEND = int(os.environ.get("VISIBILITY_EXTEND", "300"))       # each
 MAX_PROCESSING_SECONDS = int(os.environ.get("MAX_PROCESSING_SECONDS", "3600"))  # stuck-worker safety cap
 # delta-rs MERGE retains ~19 MB per call (measured): recycle the process before memory builds up
 MAX_DOCS_PER_PROCESS = int(os.environ.get("MAX_DOCS_PER_PROCESS", "10"))
+# Tables go to Postgres (load_transactions.py), never into vector search
+STRUCTURED_TYPES = {"transactions"}
 BACKOFF_SECONDS = [30, 120]  # retry delays for attempt 1 and 2; attempt 3 goes to DLQ
 
 
@@ -149,6 +151,10 @@ def doc_from_metadata(meta, key, job_id):
 def handle_file(s3, tokenizer, store, bucket, key, job_id):
     """Download, extract, tokenize PII, chunk, save to Delta. Real values go only to the vault."""
     doc = doc_from_metadata(s3.head_object(Bucket=bucket, Key=key)["Metadata"], key, job_id)
+    if doc["doc_type"] in STRUCTURED_TYPES:
+        info("skipped structured file", key=key, doc_id=doc["doc_id"], doc_type=doc["doc_type"],
+             reason="loaded into postgres by load_transactions")
+        return []
     suffix = os.path.splitext(key)[1]
     with tempfile.NamedTemporaryFile(suffix=suffix) as tmp:
         s3.download_fileobj(bucket, key, tmp)

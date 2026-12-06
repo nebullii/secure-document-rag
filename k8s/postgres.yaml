@@ -1,0 +1,149 @@
+# Postgres for structured bank data (transactions). Local kind only.
+# Passwords come from Secret postgres-creds (made by k8s/postgres-secrets.sh), never from this file.
+# Roles: loader (write transactions), agent_ro (read-only, 2 s statement timeout, 10 connections).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: data
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+  namespace: data
+data:
+  # Runs once, on first start with an empty data folder.
+  # Passwords are read with \getenv inside psql, so they never appear in a command line or a log.
+  10-bank-schema.sh: |
+    #!/bin/sh
+    set -eu
+    psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<'SQL'
+    \getenv loader_pw LOADER_PASSWORD
+    \getenv agent_pw AGENT_RO_PASSWORD
+
+    CREATE TABLE transactions (
+      txn_id         text PRIMARY KEY CHECK (txn_id ~ '^T[0-9]{4}$'),
+      date           date NOT NULL,
+      account_token  text NOT NULL,
+      customer_token text NOT NULL,
+      type           text NOT NULL,
+      amount         numeric(14,2) NOT NULL,
+      counterparty   text NOT NULL,
+      channel        text NOT NULL,
+      source_doc     text NOT NULL DEFAULT 'TXN-2026-10',
+      loaded_at      timestamptz DEFAULT now()
+    );
+
+    -- Nobody gets anything by default
+    REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+    REVOKE ALL ON DATABASE bank FROM PUBLIC;
+
+    CREATE ROLE loader LOGIN PASSWORD :'loader_pw' CONNECTION LIMIT 5;
+    GRANT CONNECT ON DATABASE bank TO loader;
+    GRANT USAGE ON SCHEMA public TO loader;
+    GRANT SELECT, INSERT, UPDATE ON transactions TO loader;
+
+    CREATE ROLE agent_ro LOGIN PASSWORD :'agent_pw' CONNECTION LIMIT 10;
+    GRANT CONNECT ON DATABASE bank TO agent_ro;
+    GRANT USAGE ON SCHEMA public TO agent_ro;
+    GRANT SELECT ON transactions TO agent_ro;
+    ALTER ROLE agent_ro SET default_transaction_read_only = on;
+    ALTER ROLE agent_ro SET statement_timeout = '2s';
+    ALTER ROLE agent_ro SET idle_in_transaction_session_timeout = '30s';
+    SQL
+    echo '{"level":"INFO","msg":"bank schema initialized","roles":["loader","agent_ro"],"tables":["transactions"]}'
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: data
+  labels: { app: postgres }
+spec:
+  clusterIP: None            # headless: stable DNS postgres.data.svc for the StatefulSet pod
+  selector: { app: postgres }
+  ports:
+    - { name: postgres, port: 5432, targetPort: 5432 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: data
+  labels: { app: postgres }
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels: { app: postgres }
+  template:
+    metadata:
+      labels: { app: postgres }
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 70          # the postgres user in the alpine image
+        runAsGroup: 70
+        fsGroup: 70
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          imagePullPolicy: IfNotPresent
+          env:
+            - { name: POSTGRES_DB, value: bank }
+            - { name: POSTGRES_USER, value: postgres }
+            - { name: PGDATA, value: /var/lib/postgresql/data/pgdata }
+            # TCP (incl. 127.0.0.1, which port-forward uses) always needs a password.
+            # Only the in-container Unix socket is trusted, for the init script and probes.
+            - { name: POSTGRES_INITDB_ARGS, value: "--auth-local=trust --auth-host=scram-sha-256" }
+            - name: POSTGRES_PASSWORD
+              valueFrom: { secretKeyRef: { name: postgres-creds, key: POSTGRES_PASSWORD } }
+            - name: LOADER_PASSWORD
+              valueFrom: { secretKeyRef: { name: postgres-creds, key: LOADER_PASSWORD } }
+            - name: AGENT_RO_PASSWORD
+              valueFrom: { secretKeyRef: { name: postgres-creds, key: AGENT_RO_PASSWORD } }
+          args:                 # log slow queries and connections; never log statements with values
+            - -c
+            - log_connections=on
+            - -c
+            - log_min_duration_statement=1000
+            - -c
+            - password_encryption=scram-sha-256
+          ports:
+            - { name: postgres, containerPort: 5432 }
+          readinessProbe:
+            exec: { command: [pg_isready, -U, postgres, -d, bank, -h, 127.0.0.1] }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            exec: { command: [pg_isready, -U, postgres, -d, bank, -h, 127.0.0.1] }
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits:   { cpu: 500m, memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: pgdata, mountPath: /var/lib/postgresql/data }
+            - { name: init, mountPath: /docker-entrypoint-initdb.d, readOnly: true }
+            - { name: run, mountPath: /var/run/postgresql }   # socket and lock file
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: init
+          configMap: { name: postgres-init }
+        - name: run
+          emptyDir: {}
+        - name: tmp
+          emptyDir: { sizeLimit: 256Mi }
+  volumeClaimTemplates:
+    - metadata:
+        name: pgdata
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: standard     # kind default (rancher local-path)
+        resources:
+          requests: { storage: 1Gi }

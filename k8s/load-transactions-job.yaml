@@ -1,0 +1,42 @@
+# One-shot: load transactions CSV from S3 raw into Postgres with PII tokenized.
+# Re-run: kubectl delete job load-transactions -n ingestion, then apply again (the upsert is idempotent).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: load-transactions
+  namespace: ingestion
+  labels: { app: load-transactions }
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 600
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels: { app: load-transactions }
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: loader
+          image: bank-rag-worker:0.10.1
+          imagePullPolicy: IfNotPresent
+          command: [python, load_transactions.py]
+          env:
+            - { name: AWS_REGION, value: us-east-2 }
+          envFrom:
+            - secretRef: { name: aws-creds }
+            - secretRef: { name: loader-db }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits:   { cpu: 500m, memory: 1Gi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: tmp
+          emptyDir: { sizeLimit: 64Mi }

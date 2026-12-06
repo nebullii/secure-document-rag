@@ -1,4 +1,5 @@
-"""RAG agent graph: rewrite -> retrieve (exact-ID route + multi-query hybrid) -> generate; refuse when anything fails a check."""
+"""RAG agent graph: rewrite -> sql (transaction IDs) -> retrieve (exact-ID route + multi-query hybrid) -> generate; refuse when anything fails a check."""
+import os
 import sys
 import uuid
 from dataclasses import dataclass
@@ -11,6 +12,7 @@ from generate import check, generate
 from observe import observed
 from retrieve import make_clients, retrieve_routed
 import rewrite as rw
+import sql_tool as sql
 
 REFUSAL = "I could not find this in the documents you can access."
 
@@ -18,6 +20,8 @@ class State(TypedDict, total=False):      # data that changes, shared by the nod
     question: str
     query: str            # what we search with; the LLM still sees the question
     rewrite_check: str    # 'passed' or why the original question was used
+    sql_chunks: list[dict]  # transaction rows, as sources
+    sql_check: str        # 'passed', 'no_ids', 'not_allowed', 'no_db' or the error type
     queries: int          # how many distinct queries were searched (1 or 2)
     id_hits: int          # chunks that came from a doc ID named in the question
     chunks: list[dict]
@@ -32,6 +36,7 @@ class Context:
     search: Any
     bedrock: Any
     request_id: str
+    db: Any = None        # read-only Postgres connection, or None when there is no database
 
 
 def rewrite_node(state: State, runtime: Runtime[Context]):
@@ -47,11 +52,26 @@ def rewrite_node(state: State, runtime: Runtime[Context]):
     return {"query": query if reason == "passed" else question, "rewrite_check": reason, "usage": usage}
 
 
+def sql_node(state: State, runtime: Runtime[Context]):
+    """Exact transaction lookup. Any failure degrades to 'no rows': retrieval still runs,
+    and generate refuses if nothing answers the question. It never invents a row."""
+    c = runtime.context
+    if not sql.find_txn_ids(state["question"]):
+        return {"sql_chunks": [], "sql_check": "no_ids"}
+    if c.db is None:
+        return {"sql_chunks": [], "sql_check": "no_db"}
+    try:
+        rows, check = sql.lookup(c.db, state["question"], c.role)
+    except Exception as e:                # timeout, DB down, bad ID: log the type, not the message
+        return {"sql_chunks": [], "sql_check": f"db_error:{type(e).__name__}"}
+    return {"sql_chunks": rows, "sql_check": check}
+
+
 def retrieve_node(state: State, runtime: Runtime[Context]):
     c = runtime.context
     # Search with the original AND the rewrite; same text twice is searched once
     queries = list(dict.fromkeys([state["question"], state.get("query", state["question"])]))
-    chunks = retrieve_routed(c.search, c.bedrock, queries, c.role)
+    chunks = state.get("sql_chunks", []) + retrieve_routed(c.search, c.bedrock, queries, c.role)
     return {"chunks": chunks, "queries": len(queries),
             "id_hits": sum(ch.get("route") == "id" for ch in chunks)}
 
@@ -84,11 +104,13 @@ def refuse_node(state: State, runtime: Runtime[Context]):
 def build_graph():
     g = StateGraph(State, context_schema=Context)
     g.add_node("rewrite", observed("rewrite", rewrite_node))
+    g.add_node("sql", observed("sql", sql_node))
     g.add_node("retrieve", observed("retrieve", retrieve_node))
     g.add_node("generate", observed("generate", generate_node))
     g.add_node("refuse", observed("refuse", refuse_node))
     g.add_edge(START, "rewrite")
-    g.add_edge("rewrite", "retrieve")
+    g.add_edge("rewrite", "sql")
+    g.add_edge("sql", "retrieve")
     g.add_conditional_edges("retrieve", after_retrieve, ["generate", "refuse"])
     g.add_conditional_edges("generate", after_generate, ["refuse", END])
     g.add_edge("refuse", END)
@@ -98,9 +120,10 @@ def build_graph():
 if __name__ == "__main__":
     question, role = sys.argv[1], sys.argv[2]
     search, bedrock = make_clients()
+    db = sql.connect() if os.environ.get("AGENT_DB_URL") else None
     result = build_graph().invoke({"question": question},
-                                  context=Context(role, search, bedrock, str(uuid.uuid4())))
+                                  context=Context(role, search, bedrock, str(uuid.uuid4()), db))
     print(result.get("answer", ""))
     print("guard:", result.get("guard"), "| citations:", result.get("citations"))
     for c in result["chunks"]:
-        print(round(c["score"], 4), c["doc_id"], "p", c["page"], "|", c["text"][:90])
+        print(c.get("route") or round(c["score"], 4), c["doc_id"], "p", c["page"], "|", c["text"][:90])

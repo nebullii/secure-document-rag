@@ -9,6 +9,9 @@ INDEX = "bank-rag-chunks"
 MODEL_ID = "amazon.titan-embed-text-v2:0"      # must match the embedder
 ROLES = {"teller", "loan_officer", "analyst", "compliance"}
 FIELDS = ["chunk_id", "doc_id", "section", "page", "text"]
+# Searches take ~50 ms. If no reply in 5 s the request was lost on the network:
+# retry on a fresh connection instead of waiting 30 s and failing.
+TIMEOUT_S, MAX_RETRIES = 5, 2
 
 
 logging.basicConfig(stream=sys.stderr, level=logging.WARNING, format="%(message)s")
@@ -129,7 +132,8 @@ def make_clients():
     auth = AWSV4SignerAuth(boto3.Session().get_credentials(), REGION, "es")
     search = OpenSearch(hosts=[{"host": os.environ["OS_HOST"], "port": 443}], http_auth=auth,
                         use_ssl=True, verify_certs=True,
-                        connection_class=RequestsHttpConnection, timeout=30)
+                        connection_class=RequestsHttpConnection, timeout=TIMEOUT_S,
+                        max_retries=MAX_RETRIES, retry_on_timeout=True)
     return search, bedrock
 
 

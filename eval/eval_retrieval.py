@@ -1,7 +1,8 @@
 """Retrieval eval: golden set -> recall@k, MRR and leaks for knn, bm25, hybrid and multi.
 multi = hybrid on the original question AND the rewrite, fused.
 routed = exact-ID route first, then multi.
-routed+sql = transaction rows from Postgres first, then routed (what the graph runs; needs AGENT_DB_URL).
+routed+sql = transaction rows from Postgres first, then routed (needs AGENT_DB_URL).
++rerank = top 20 re-scored by the local cross-encoder, then top k (routed+sql+rerank is what the graph runs).
 
 Usage: python eval/eval_retrieval.py [--split dev|test|all] [--k 5] [--rewrite]
 """
@@ -11,9 +12,10 @@ from collections import defaultdict
 from chunk import allowed_roles                  # the same access rule ingestion used
 from retrieve import make_clients, retrieve, retrieve_multi, retrieve_routed
 import sql_tool as sql                          # the same SQL tool the graph uses
+import rerank as rr                              # the same reranker the graph uses
 import rewrite as rw                             # the same rewrite + guardrail the graph uses
 
-MODES = ["knn", "bm25", "hybrid", "multi", "routed", "routed+sql"]
+MODES = ["knn", "bm25", "hybrid", "multi", "routed", "routed+sql", "routed+rerank", "routed+sql+rerank"]
 
 
 def norm(s):
@@ -77,9 +79,11 @@ def main():
     if db is None:
         print("AGENT_DB_URL not set: routed+sql runs without the database")
     queries = search_queries(bedrock, rows, args.rewrite)
+    reranker = rr.CrossEncoder()
 
     for mode in MODES:
-        found, rr, leaks, misses = 0, 0.0, 0, []
+        found, mrr, leaks, misses = 0, 0.0, 0, []
+        rerank_checks = defaultdict(int)
         by_cat = defaultdict(lambda: [0, 0])          # category -> [found, total]
         for r in rows:
             q = queries[r["question"]]
@@ -87,9 +91,14 @@ def main():
                 chunks = retrieve_multi(search, bedrock, [r["question"], q], r["role"], k=args.k)
             elif mode == "routed":
                 chunks = retrieve_routed(search, bedrock, [r["question"], q], r["role"], k=args.k)
-            elif mode == "routed+sql":      # what the graph runs: SQL rows first, then routed
-                sql_rows = sql.lookup(db, r["question"], r["role"])[0] if db else []
-                chunks = sql_rows + retrieve_routed(search, bedrock, [r["question"], q], r["role"], k=args.k)
+            elif mode.startswith("routed+"):
+                sql_rows = sql.lookup(db, r["question"], r["role"])[0] if db and "+sql" in mode else []
+                if mode.endswith("+rerank"):    # top 20, re-scored with the cleaned query (as the graph)
+                    cands = retrieve_routed(search, bedrock, [r["question"], q], r["role"], k=rr.CANDIDATES)
+                    chunks, check = rr.rerank(reranker, q, sql_rows + cands, k=args.k)
+                    rerank_checks[check] += 1
+                else:
+                    chunks = sql_rows + retrieve_routed(search, bedrock, [r["question"], q], r["role"], k=args.k)
             else:
                 chunks = retrieve(search, bedrock, q, r["role"], k=args.k, mode=mode)
             leaks += sum(r["role"] not in access.get(c["doc_id"], set()) for c in chunks)
@@ -99,17 +108,19 @@ def main():
             by_cat[r["category"]][1] += 1
             if rank:
                 found += 1
-                rr += 1 / rank
+                mrr += 1 / rank
                 by_cat[r["category"]][0] += 1
             else:
                 misses.append(r["id"])
         n = len(answerable)
-        label = f"{mode}+rewrite" if args.rewrite and mode not in ("multi", "routed", "routed+sql") else mode
+        label = f"{mode}+rewrite" if args.rewrite and not mode.startswith(("multi", "routed")) else mode
         print(f"\n== {label}  ({args.split}, {n} answerable, {len(rows)} total)")
-        print(f"recall@{args.k} {found / n:.2f}   MRR {rr / n:.2f}   leaks {leaks}")
+        print(f"recall@{args.k} {found / n:.2f}   MRR {mrr / n:.2f}   leaks {leaks}")
         for cat, (f, t) in sorted(by_cat.items()):
             print(f"  {cat:24} {f}/{t}")
         print("  missed:", " ".join(misses) or "none")
+        if rerank_checks:
+            print("  rerank checks:", dict(rerank_checks))
 
 
 if __name__ == "__main__":

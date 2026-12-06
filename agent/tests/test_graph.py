@@ -11,7 +11,7 @@ GOOD = {"answered": True, "answer": SECRET, "citations": [1]}
 seen = []                                  # what retrieve was asked to search for
 
 
-def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None, question=SECRET, id_route=False, db=None, sql_rows=None):
+def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None, question=SECRET, id_route=False, db=None, sql_rows=None, reranker=None):
     def fake_retrieve(search, bedrock, queries, r, k=5):
         seen.extend(queries)
         if fail:
@@ -45,7 +45,7 @@ def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None,
     monkeypatch.setattr(graph, "retrieve_routed", fake_retrieve)
     monkeypatch.setattr(graph, "generate", fake_generate)
     caplog.set_level(logging.INFO, logger="agent")
-    ctx = graph.Context(role, None, None, "req-1", db)
+    ctx = graph.Context(role, None, None, "req-1", db, reranker)
     return graph.build_graph().invoke({"question": question}, context=ctx)
 
 
@@ -208,3 +208,40 @@ CHUNK = [{"doc_id": "D", "page": 1, "text": "t"}]
 def test_generate_rejects_broken_output(tool_inputs):
     with pytest.raises(ValueError):
         generate(FakeBedrock(tool_inputs), "q", CHUNK)
+
+
+# --- rerank -----------------------------------------------------------------
+
+class LovesSixth:
+    """Ranks search result #6 far above the others."""
+    def __init__(self, fail=None):
+        self.fail = fail
+
+    def score(self, query, texts):
+        if self.fail:
+            raise self.fail
+        return [100 if i == 5 else -i for i in range(len(texts))]
+
+
+def test_reranker_lifts_a_chunk_into_top_5(monkeypatch, caplog):
+    out = run(monkeypatch, caplog, "teller", [0.9] * 8, reranker=LovesSixth())
+    assert [c["chunk_id"] for c in out["chunks"]] == ["c0", "c1", "c2", "c5", "c3"]
+    assert node(caplog, "retrieve")["rerank_check"] == "passed"
+
+
+def test_reranker_keeps_the_named_doc_first(monkeypatch, caplog):
+    out = run(monkeypatch, caplog, "teller", [0.9] * 8, id_route=True, reranker=LovesSixth())
+    assert out["chunks"][0]["chunk_id"] == "c0" and out["chunks"][0]["route"] == "id"
+
+
+def test_broken_reranker_degrades_to_search_order(monkeypatch, caplog):
+    out = run(monkeypatch, caplog, "teller", [0.9] * 8, reranker=LovesSixth(RuntimeError("boom")))
+    assert [c["chunk_id"] for c in out["chunks"]] == ["c0", "c1", "c2", "c3", "c4"]
+    assert node(caplog, "retrieve")["rerank_check"] == "rerank_error:RuntimeError"
+    assert out["guard"] == "passed"
+
+
+def test_no_reranker_still_caps_at_5(monkeypatch, caplog):
+    out = run(monkeypatch, caplog, "teller", [0.9] * 8)
+    assert len(out["chunks"]) == graph.TOP_K
+    assert node(caplog, "retrieve")["rerank_check"] == "no_reranker"

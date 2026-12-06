@@ -36,7 +36,7 @@ def observed(name, node):
             fields["sql_rows"] = len(update["sql_chunks"])        # a count, never row content
         if "chunks" in update:
             fields["chunk_ids"] = [c["chunk_id"] for c in update["chunks"]]
-        for key in ("guard", "citations", "rewrite_check", "sql_check", "queries", "id_hits"):
+        for key in ("guard", "citations", "rewrite_check", "sql_check", "queries", "id_hits", "rerank_check"):
             if key in update:
                 fields[key] = update[key]
         if "usage" in update:

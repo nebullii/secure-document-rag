@@ -1,4 +1,4 @@
-"""RAG agent graph: rewrite -> sql (transaction IDs) -> retrieve (exact-ID route + multi-query hybrid) -> generate; refuse when anything fails a check."""
+"""RAG agent graph: rewrite -> sql (transaction IDs) -> retrieve (exact-ID route + multi-query hybrid + rerank) -> generate; refuse when anything fails a check."""
 import os
 import sys
 import uuid
@@ -11,9 +11,11 @@ from langgraph.runtime import Runtime
 from generate import check, generate
 from observe import observed
 from retrieve import make_clients, retrieve_routed
+import rerank as rr
 import rewrite as rw
 import sql_tool as sql
 
+TOP_K = 5                                 # chunks the LLM sees
 REFUSAL = "I could not find this in the documents you can access."
 
 class State(TypedDict, total=False):      # data that changes, shared by the nodes
@@ -24,6 +26,7 @@ class State(TypedDict, total=False):      # data that changes, shared by the nod
     sql_check: str        # 'passed', 'no_ids', 'not_allowed', 'no_db' or the error type
     queries: int          # how many distinct queries were searched (1 or 2)
     id_hits: int          # chunks that came from a doc ID named in the question
+    rerank_check: str     # 'passed', 'no_reranker', 'nothing_to_rerank' or the error type
     chunks: list[dict]
     answer: str
     citations: list[int]
@@ -37,6 +40,7 @@ class Context:
     bedrock: Any
     request_id: str
     db: Any = None        # read-only Postgres connection, or None when there is no database
+    reranker: Any = None  # cross-encoder, or None: then the search order is used
 
 
 def rewrite_node(state: State, runtime: Runtime[Context]):
@@ -71,8 +75,12 @@ def retrieve_node(state: State, runtime: Runtime[Context]):
     c = runtime.context
     # Search with the original AND the rewrite; same text twice is searched once
     queries = list(dict.fromkeys([state["question"], state.get("query", state["question"])]))
-    chunks = state.get("sql_chunks", []) + retrieve_routed(c.search, c.bedrock, queries, c.role)
-    return {"chunks": chunks, "queries": len(queries),
+    found = state.get("sql_chunks", []) + retrieve_routed(c.search, c.bedrock, queries, c.role, k=rr.CANDIDATES)
+    if c.reranker is None:
+        chunks, check = found[:TOP_K], "no_reranker"
+    else:                                 # re-score with the cleaned query; failure keeps search order
+        chunks, check = rr.rerank(c.reranker, queries[-1], found, k=TOP_K)
+    return {"chunks": chunks, "queries": len(queries), "rerank_check": check,
             "id_hits": sum(ch.get("route") == "id" for ch in chunks)}
 
 
@@ -122,8 +130,8 @@ if __name__ == "__main__":
     search, bedrock = make_clients()
     db = sql.connect() if os.environ.get("AGENT_DB_URL") else None
     result = build_graph().invoke({"question": question},
-                                  context=Context(role, search, bedrock, str(uuid.uuid4()), db))
+                                  context=Context(role, search, bedrock, str(uuid.uuid4()), db, rr.CrossEncoder()))
     print(result.get("answer", ""))
     print("guard:", result.get("guard"), "| citations:", result.get("citations"))
     for c in result["chunks"]:
-        print(c.get("route") or round(c["score"], 4), c["doc_id"], "p", c["page"], "|", c["text"][:90])
+        print(c.get("route") or round(c.get("rerank_score", c["score"]), 4), c["doc_id"], "p", c["page"], "|", c["text"][:90])

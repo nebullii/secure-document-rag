@@ -1,7 +1,9 @@
 # CI eval gate: GitHub Actions gets short-lived AWS credentials through OIDC. No access keys stored anywhere.
 # Cost: IAM roles are always free. Each CI run makes ~60 rewrite + ~120 embedding Bedrock calls.
 
-locals { github_repo = "nebullii/secure-document-rag" }
+# GitHub sends the "immutable" subject: owner and repo with their numeric IDs. A re-created repo
+# with the same name gets a new ID, so it cannot match. (gh api repos/<repo>/actions/oidc/customization/sub)
+locals { github_subject = "repo:nebullii@110523786/secure-document-rag@1476147791" }
 
 # The account already has GitHub's OIDC provider (one per URL per account), so reuse it
 data "aws_iam_openid_connect_provider" "github" {
@@ -22,8 +24,8 @@ resource "aws_iam_role" "ci_eval" {
       Condition = {
         StringEquals = { "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com" }
         StringLike = { "token.actions.githubusercontent.com:sub" = [
-          "repo:${local.github_repo}:pull_request",
-          "repo:${local.github_repo}:ref:refs/heads/main",
+          "${local.github_subject}:pull_request",
+          "${local.github_subject}:ref:refs/heads/main",
         ] }
       }
     }]

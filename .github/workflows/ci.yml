@@ -40,7 +40,7 @@ jobs:
       - name: worker tests in the same image Kubernetes runs (test stage)
         run: |
           docker build --target test -t worker-test worker
-          docker run --rm worker-test
+          docker run --rm -v "$PWD/data/raw:/data:ro" -e DATA_DIR=/data worker-test   # sample files, as deploy.sh does
 
   eval-gate:
     needs: [unit]

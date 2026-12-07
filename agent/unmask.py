@@ -43,13 +43,14 @@ class VaultReader:
 
 
 def unmask(reader, answer, role):
-    """Returns (text, check, counts). check: 'passed', 'no_tokens', 'not_allowed', 'too_many',
+    """Returns (text, check, counts). 'not_allowed' means the answer holds a token type this role
+    may not see; the graph then refuses the whole answer. Other checks: 'passed', 'no_tokens', 'too_many',
     'no_vault' or 'vault_error:<Type>'. counts: token type -> how many were unmasked."""
     tokens = list(dict.fromkeys(m.group(0) for m in TOKEN.finditer(answer)))
     if not tokens:
         return answer, "no_tokens", {}
     allowed = [t for t in tokens if TOKEN.fullmatch(t).group(1) in POLICY.get(role, set())]
-    if not allowed:
+    if len(allowed) < len(tokens):              # a value this role may not see: the graph refuses
         return answer, "not_allowed", {}
     if len(allowed) > MAX_TOKENS:
         return answer, "too_many", {}

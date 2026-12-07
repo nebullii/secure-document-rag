@@ -64,3 +64,4 @@ def test_source_has_tokens_not_real_values():
     src = sql.to_source(ROW)
     assert "TOK_NAME_b" in src["text"] and "$28,500.00" in src["text"]
     assert src["chunk_id"] == "sql:transactions:T2088" and src["route"] == "sql"
+    assert src["title"] == "Deposit Account Transactions - October 2026"

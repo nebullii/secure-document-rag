@@ -1,6 +1,6 @@
 """Silver layer: chunks as a Delta table on S3, the system of record.
 
-The table schema comes from contracts/silver_chunks.v1.json (single source of truth).
+The table schema comes from contracts/silver_chunks.v2.json (single source of truth).
 - MERGE on chunk_id: a retry or re-upload updates rows instead of duplicating them.
 - New document version: older versions of the same doc_id get is_active = false
   (kept for audit and time travel, excluded from search).
@@ -23,7 +23,7 @@ def contract_path(name):
     raise FileNotFoundError(f"contract {name} not found")
 
 
-CONTRACT = contract_path("silver_chunks.v1.json")
+CONTRACT = contract_path("silver_chunks.v2.json")
 TYPES = {"string": pa.string(), "int32": pa.int32(), "float64": pa.float64(),
          "bool": pa.bool_(), "list<string>": pa.list_(pa.string())}
 SAFE_ID = re.compile(r"^[A-Za-z0-9._:-]+$")  # doc_id/version go into SQL predicates: allow-list only

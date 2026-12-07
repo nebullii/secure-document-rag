@@ -98,7 +98,7 @@ def chunk_document(pages, doc):
             embed_text = f"{header}\n{text}"
             chunks.append({
                 "chunk_id": f"{doc['doc_id']}:v{doc['version']}:p{page['page']}:c{n}",
-                "doc_id": doc["doc_id"], "version": str(doc["version"]), "source_key": doc["key"],
+                "doc_id": doc["doc_id"], "title": doc["title"], "version": str(doc["version"]), "source_key": doc["key"],
                 "page": page["page"], "section": section, "kind": kind,
                 "text": text, "embed_text": embed_text,
                 "content_hash": _hash(embed_text),          # header change -> re-embed

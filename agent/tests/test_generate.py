@@ -99,3 +99,31 @@ def test_same_sentence_citing_two_sources_is_shown_once():
                  ("ATM overdrafts need opt-in.", 2, "ATM and one-time debit card overdrafts"))
     assert gen.check(out, [POLICY, POLICY]) == "passed"
     assert gen.answer_text(out) == "ATM overdrafts need opt-in."
+
+
+APP = [{"doc_id": "APP-LA-10304", "page": 1, "text": "Applicant: TOK_NAME_0123456789abcdef. Date of birth: TOK_DOB_fedcba9876543210."}]
+
+
+@pytest.mark.parametrize("text", [
+    "The date of birth of the applicant is redacted.",
+    "The applicant's DOB is masked.",
+    "The date of birth is withheld.",
+])
+def test_saying_a_value_is_hidden_is_blocked_when_the_source_does_not_say_so(text):
+    assert gen.check(answer((text, 1, "Date of birth: TOK_DOB_fedcba9876543210")), APP) == "unsupported_wording"
+
+
+def test_hidden_word_is_fine_when_the_source_really_says_it():
+    src = [{"doc_id": "POL-1", "page": 1, "text": "Card numbers are masked on all statements."}]
+    assert gen.check(answer(("Card numbers are masked on statements.", 1, "Card numbers are masked")), src) == "passed"
+
+
+def test_checked_claims_are_the_deduped_answer_claims():
+    out = answer(("A debit.", 1, "debit of $28,500.00"), ("A debit.", 1, "debit of $28,500.00"))
+    assert gen.checked_claims(out) == [{"text": "A debit.", "source": 1, "quote": "debit of $28,500.00"}]
+
+
+def test_prompt_tells_the_model_which_document_each_source_is_from():
+    p = gen.build_prompt("q", [{"doc_id": "POL-LEND-002", "title": "Auto Loan Policy", "page": 1, "text": "x"},
+                               {"doc_id": "D", "page": 2, "text": "y"}])
+    assert 'doc="POL-LEND-002" title="Auto Loan Policy"' in p and 'title="unknown"' in p

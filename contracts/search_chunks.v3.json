@@ -1,0 +1,32 @@
+{
+  "name": "bank-rag-chunks-v3",
+  "version": 3,
+  "description": "Hybrid search index: BM25 on text + kNN on Titan V2 embeddings. Built from silver_chunks v2 (active only). v3 adds title so the model knows which document a chunk is from.",
+  "settings": {
+    "index": { "knn": true, "number_of_shards": 1, "number_of_replicas": 0 }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "chunk_id":       { "type": "keyword" },
+      "doc_id":         { "type": "keyword" },
+      "title":          { "type": "text" },
+      "version":        { "type": "keyword" },
+      "doc_type":       { "type": "keyword" },
+      "sensitivity":    { "type": "keyword" },
+      "allowed_roles":  { "type": "keyword" },
+      "is_active":      { "type": "boolean" },
+      "effective_date": { "type": "date", "format": "yyyy-MM-dd" },
+      "section":        { "type": "text" },
+      "page":           { "type": "integer" },
+      "source_key":     { "type": "keyword", "index": false },
+      "text":           { "type": "text", "analyzer": "english" },
+      "embed_text":     { "type": "text", "analyzer": "english" },
+      "embedding": {
+        "type": "knn_vector",
+        "dimension": 1024,
+        "method": { "name": "hnsw", "engine": "lucene", "space_type": "cosinesimil" }
+      }
+    }
+  }
+}

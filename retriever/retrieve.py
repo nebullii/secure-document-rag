@@ -8,7 +8,7 @@ REGION = "us-east-2"
 INDEX = "bank-rag-chunks"
 MODEL_ID = "amazon.titan-embed-text-v2:0"      # must match the embedder
 ROLES = {"teller", "loan_officer", "analyst", "compliance"}
-FIELDS = ["chunk_id", "doc_id", "section", "page", "text"]
+FIELDS = ["chunk_id", "doc_id", "title", "section", "page", "text"]
 # Searches take ~50 ms. If no reply in 5 s the request was lost on the network:
 # retry on a fresh connection instead of waiting 30 s and failing.
 TIMEOUT_S, MAX_RETRIES = 5, 2

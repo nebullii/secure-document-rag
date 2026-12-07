@@ -8,7 +8,7 @@ WORKDIR /app
 COPY worker/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY worker/worker.py worker/extract.py worker/pii.py worker/chunk.py worker/store.py worker/load_transactions.py worker/retire_doc.py ./
-COPY contracts/silver_chunks.v1.json contracts/
+COPY contracts/silver_chunks.v2.json contracts/
 RUN useradd --create-home --uid 10001 worker
 
 # ---- test: base + pytest + tests (never shipped) ----

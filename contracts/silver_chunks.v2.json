@@ -1,0 +1,30 @@
+{
+  "name": "silver_chunks",
+  "version": 2,
+  "description": "One row per chunk. Text is PII-tokenized. System of record for the vector index.",
+  "location": "s3://bank-rag-docs-<account_id>/silver/chunks/",
+  "primary_key": "chunk_id",
+  "columns": [
+    {"name": "chunk_id", "type": "string", "nullable": false, "doc": "doc_id:v<version>:p<page>:c<n>, deterministic"},
+    {"name": "doc_id", "type": "string", "nullable": false, "doc": "from the upload manifest"},
+    {"name": "title", "type": "string", "nullable": true, "doc": "document title from the upload manifest. v2; null only on rows written before v2"},
+    {"name": "version", "type": "string", "nullable": false, "doc": "document version"},
+    {"name": "source_key", "type": "string", "nullable": false, "doc": "S3 key of the raw file"},
+    {"name": "page", "type": "int32", "nullable": false, "doc": "1-based page number"},
+    {"name": "section", "type": "string", "nullable": true, "doc": "heading found by layout (font size/bold)"},
+    {"name": "kind", "type": "string", "nullable": false, "doc": "text | table"},
+    {"name": "text", "type": "string", "nullable": false, "doc": "chunk text, PII tokenized"},
+    {"name": "embed_text", "type": "string", "nullable": false, "doc": "context header + text, what gets embedded"},
+    {"name": "content_hash", "type": "string", "nullable": false, "doc": "sha256 of text, detects changes"},
+    {"name": "sensitivity", "type": "string", "nullable": false, "doc": "public | internal | restricted"},
+    {"name": "doc_type", "type": "string", "nullable": false, "doc": "policy, statement, application, ..."},
+    {"name": "allowed_roles", "type": "list<string>", "nullable": false, "doc": "RBAC filter at search time"},
+    {"name": "effective_date", "type": "string", "nullable": true, "doc": "YYYY-MM-DD from the manifest"},
+    {"name": "extract_method", "type": "string", "nullable": false, "doc": "text | ocr | table"},
+    {"name": "ocr_confidence", "type": "float64", "nullable": true, "doc": "0-100, only for OCR pages"},
+    {"name": "is_active", "type": "bool", "nullable": false, "doc": "false = older version, kept for audit"},
+    {"name": "embed_status", "type": "string", "nullable": false, "doc": "pending | done"},
+    {"name": "job_id", "type": "string", "nullable": true, "doc": "SQS message id that produced the row"},
+    {"name": "ingested_at", "type": "string", "nullable": false, "doc": "UTC ISO-8601 timestamp"}
+  ]
+}

@@ -47,7 +47,7 @@ def fake_embed(text):
 
 
 def row(cid, active=True, status="pending"):
-    return {"chunk_id": cid, "doc_id": "D", "version": "1", "doc_type": "policy", "sensitivity": "internal",
+    return {"chunk_id": cid, "doc_id": "D", "title": "Auto Loan Policy", "version": "1", "doc_type": "policy", "sensitivity": "internal",
             "allowed_roles": ["analyst"], "is_active": active, "effective_date": None, "section": "S",
             "page": 1, "source_key": "k", "text": f"text {cid}", "embed_text": f"header\ntext {cid}",
             "embed_status": status}
@@ -77,12 +77,13 @@ def test_search_doc_matches_the_index_contract_exactly():
     doc = embed.build_doc(row("a"), fake_embed("t"))
     assert set(doc) == set(CONTRACT["mappings"]["properties"])
     assert len(doc["embedding"]) == 1024
+    assert doc["title"] == "Auto Loan Policy"           # v3: the model sees which document a chunk is from
 
 
 def test_index_name_has_model_and_alias_points_to_it(tmp_path):
     client = FakeOpenSearch()
     embed.run(client, CONTRACT, fake_embed, table(tmp_path, [row("a")]))
-    assert client.indices.aliases[embed.INDEX_ALIAS] == "bank-rag-chunks-v2-titan-v2-1024"
+    assert client.indices.aliases[embed.INDEX_ALIAS] == "bank-rag-chunks-v3-titan-v2-1024"
 
 
 def test_second_run_does_nothing(tmp_path):

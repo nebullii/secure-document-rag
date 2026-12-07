@@ -27,11 +27,14 @@ MIN_QUOTE = 12            # a quote like "the" proves nothing
 MIN_NUMBER_QUOTE = 4      # ...but "$5,389.12" does: a number is specific
 MAX_CLAIMS = 8
 NUMBER = re.compile(r"[A-Za-z_]*\d[\w.%$,:/-]*")   # amounts, dates, IDs, tokens
+# Words that say a value is hidden. The model must copy the token, not describe it:
+# "DOB is redacted" reads like an answer and hides that the role may not see the value.
+MASK_WORDS = re.compile(r"\b(redacted|masked|withheld|hidden|tokenized|not disclosed)\b")
 
 
 def build_prompt(question, chunks):
     sources = "\n\n".join(
-        f'<source id="{i}" doc="{c["doc_id"]}" page="{c["page"]}">\n{c["text"]}\n</source>'
+        f'<source id="{i}" doc="{c["doc_id"]}" title="{c.get("title") or "unknown"}" page="{c["page"]}">\n{c["text"]}\n</source>'
         for i, c in enumerate(chunks, start=1))
     return f"{sources}\n\n<question>{question}</question>"
 
@@ -113,12 +116,19 @@ def check(out, chunks, question=""):
             return "quote_not_found"
         if not numbers(c["text"]) <= numbers(chunk["text"]) | numbers(chunk["doc_id"]) | asked:
             return "unsupported_number"
+        if any(w not in norm(chunk["text"]) for w in MASK_WORDS.findall(norm(c["text"]))):
+            return "unsupported_wording"
     return "passed"
 
 
 def answer_text(out):
     """The user sees only the checked claims, nothing the model wrote around them."""
     return " ".join(c["text"].strip() for c in unique_claims(out))
+
+
+def checked_claims(out):
+    """The claims the judge reviews: the same ones the answer is built from."""
+    return [{"text": c["text"], "source": c["source"], "quote": c["quote"]} for c in unique_claims(out)]
 
 
 def citations(out):

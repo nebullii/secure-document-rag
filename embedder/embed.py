@@ -30,9 +30,9 @@ def contract_path(name):
     raise FileNotFoundError(f"contract {name} not found")
 
 
-CONTRACT = contract_path("search_chunks.v2.json")
+CONTRACT = contract_path("search_chunks.v3.json")
 
-COLUMNS = ["chunk_id", "doc_id", "version", "doc_type", "sensitivity", "allowed_roles", "is_active",
+COLUMNS = ["chunk_id", "doc_id", "title", "version", "doc_type", "sensitivity", "allowed_roles", "is_active",
            "effective_date", "section", "page", "source_key", "text", "embed_text", "embed_status"]
 INDEX_FIELDS = [c for c in COLUMNS if c != "embed_status"]
 

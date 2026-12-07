@@ -1,0 +1,23 @@
+{
+  "name": "judge",
+  "version": 1,
+  "description": "What the judge must return (forced tool call): one verdict per claim. Any claim not marked supported blocks the answer.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "verdicts": {
+        "type": "array",
+        "description": "One entry per claim, in the same order",
+        "items": {
+          "type": "object",
+          "properties": {
+            "claim":     {"type": "integer", "description": "Claim number, for example 1"},
+            "supported": {"type": "boolean", "description": "true only if the source says exactly this"}
+          },
+          "required": ["claim", "supported"]
+        }
+      }
+    },
+    "required": ["verdicts"]
+  }
+}

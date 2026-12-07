@@ -1,4 +1,4 @@
-"""RAG agent graph: rewrite -> sql (transaction IDs) -> retrieve (exact-ID route + multi-query hybrid + rerank) -> generate -> unmask; refuse when anything fails a check."""
+"""RAG agent graph: rewrite -> sql (transaction IDs) -> retrieve (exact-ID route + multi-query hybrid + rerank) -> generate -> judge -> unmask; refuse when anything fails a check."""
 import os
 import sys
 import uuid
@@ -9,6 +9,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.runtime import Runtime
 
 import generate as gen
+import judge as jd
 from observe import observed
 from retrieve import make_clients, retrieve_routed
 import rerank as rr
@@ -30,10 +31,12 @@ class State(TypedDict, total=False):      # data that changes, shared by the nod
     rerank_check: str     # 'passed', 'no_reranker', 'nothing_to_rerank' or the error type
     chunks: list[dict]
     answer: str
+    claims: list[dict]    # checked claims, for the judge (never logged)
+    dropped_claims: int   # claims the judge removed as unsupported
     citations: list[int]
-    guard: str            # 'passed' or why the answer was blocked (quote_not_found, unsupported_number, ...)
+    guard: str            # 'passed' or why the answer was blocked (quote_not_found, unsupported_claim, ...)
     usage: dict           # token counts, for cost
-    unmask_check: str     # 'passed', 'no_tokens', 'not_allowed', 'too_many', 'no_vault' or the error type
+    unmask_check: str     # 'passed', 'no_tokens', 'not_allowed' (refused), 'too_many', 'no_vault' or the error type
     unmasked: dict        # token type -> count swapped for real values (never the values)
 
 @dataclass(frozen=True)                   # fixed for this run; the LLM cannot change it
@@ -101,10 +104,35 @@ def generate_node(state: State, runtime: Runtime[Context]):
     update = {"guard": guard, "citations": gen.citations(out), "usage": usage}
     if guard == "passed":
         update["answer"] = gen.answer_text(out)   # built only from checked claims
+        update["claims"] = gen.checked_claims(out)
     return update
 
 
 def after_generate(state: State):
+    return "judge" if state["guard"] == "passed" else "refuse"
+
+
+def judge_node(state: State, runtime: Runtime[Context]):
+    """Second model checks each claim against its source. Unsupported claims are dropped;
+    the answer is rebuilt from the rest. Nothing left, or the judge fails: refuse (fail closed)."""
+    claims = state["claims"]
+    try:
+        kept, usage = jd.judge(runtime.context.bedrock, claims, state["chunks"])
+    except ValueError:
+        return {"guard": "judge_bad_schema"}
+    except Exception as e:                # judge down: we cannot vouch for the answer, so refuse
+        return {"guard": f"judge_error:{type(e).__name__}"}
+    used = state.get("usage", {})
+    update = {"usage": {k: used.get(k, 0) + usage[k] for k in usage},
+              "dropped_claims": len(claims) - len(kept)}
+    if not kept:
+        return {**update, "guard": "unsupported_claim"}
+    return {**update, "guard": "passed", "claims": kept,
+            "answer": " ".join(c["text"].strip() for c in kept),
+            "citations": sorted({c["source"] for c in kept})}
+
+
+def after_judge(state: State):
     return "unmask" if state["guard"] == "passed" else "refuse"
 
 
@@ -113,6 +141,10 @@ def unmask_node(state: State, runtime: Runtime[Context]):
     c = runtime.context
     text, check, counts = um.unmask(c.vault, state["answer"], c.role)
     return {"answer": text, "unmask_check": check, "unmasked": counts}
+
+
+def after_unmask(state: State):           # a value this role may not see: refuse, do not hint it exists
+    return "refuse" if state["unmask_check"] == "not_allowed" else END
 
 
 def refuse_node(state: State, runtime: Runtime[Context]):
@@ -125,14 +157,16 @@ def build_graph():
     g.add_node("sql", observed("sql", sql_node))
     g.add_node("retrieve", observed("retrieve", retrieve_node))
     g.add_node("generate", observed("generate", generate_node))
+    g.add_node("judge", observed("judge", judge_node))
     g.add_node("unmask", observed("unmask", unmask_node))
     g.add_node("refuse", observed("refuse", refuse_node))
     g.add_edge(START, "rewrite")
     g.add_edge("rewrite", "sql")
     g.add_edge("sql", "retrieve")
     g.add_conditional_edges("retrieve", after_retrieve, ["generate", "refuse"])
-    g.add_conditional_edges("generate", after_generate, ["unmask", "refuse"])
-    g.add_edge("unmask", END)
+    g.add_conditional_edges("generate", after_generate, ["judge", "refuse"])
+    g.add_conditional_edges("judge", after_judge, ["unmask", "refuse"])
+    g.add_conditional_edges("unmask", after_unmask, ["refuse", END])
     g.add_edge("refuse", END)
     return g.compile()
 

@@ -23,7 +23,7 @@ spec:
           securityContext: { runAsNonRoot: true, runAsUser: 10001 }
           containers:
             - name: embedder
-              image: bank-rag-embedder:0.2.0
+              image: bank-rag-embedder:0.3.0
               imagePullPolicy: IfNotPresent
               env:
                 - { name: AWS_REGION, value: us-east-2 }

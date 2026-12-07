@@ -6,7 +6,7 @@ WORKDIR /app
 COPY embedder/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY embedder/embed.py .
-COPY contracts/search_chunks.v2.json contracts/
+COPY contracts/search_chunks.v3.json contracts/
 RUN useradd --create-home --uid 10001 embedder
 
 FROM base AS test

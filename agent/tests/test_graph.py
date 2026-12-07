@@ -12,7 +12,7 @@ GOOD = {"answered": True, "claims": [{"text": SECRET, "source": 1, "quote": SECR
 seen = []                                  # what retrieve was asked to search for
 
 
-def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None, question=SECRET, id_route=False, db=None, sql_rows=None, reranker=None, vault=None):
+def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None, question=SECRET, id_route=False, db=None, sql_rows=None, reranker=None, vault=None, verdict="passed"):
     def fake_retrieve(search, bedrock, queries, r, k=5):
         seen.extend(queries)
         if fail:
@@ -40,7 +40,14 @@ def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None,
             return [], "not_allowed"
         return [graph.sql.to_source(row) for row in (sql_rows or [])], "passed"
 
+    def fake_judge(bedrock, claims, chunks):
+        if isinstance(verdict, Exception):
+            raise verdict
+        kept = claims if verdict == "passed" else [c for c in claims if c["text"] in verdict]
+        return kept, {"input_tokens": 50, "output_tokens": 5}
+
     seen.clear()
+    monkeypatch.setattr(graph.jd, "judge", fake_judge)
     monkeypatch.setattr(graph.sql, "lookup", fake_lookup)
     monkeypatch.setattr(graph.rw, "rewrite", fake_rewrite)
     monkeypatch.setattr(graph, "retrieve_routed", fake_retrieve)
@@ -90,7 +97,7 @@ def test_crash_fails_closed_and_hides_the_message(monkeypatch, caplog):
 def test_good_answer_is_returned_and_logged_without_text(monkeypatch, caplog):
     out = run(monkeypatch, caplog, "compliance", [0.8, 0.5])
     assert out["answer"] == SECRET and out["guard"] == "passed"
-    assert steps(caplog) == [("rewrite", "ok"), ("sql", "ok"), ("retrieve", "ok"), ("generate", "ok"), ("unmask", "ok")]
+    assert steps(caplog) == [("rewrite", "ok"), ("sql", "ok"), ("retrieve", "ok"), ("generate", "ok"), ("judge", "ok"), ("unmask", "ok")]
     gen = node(caplog, "generate")
     assert gen["citations"] == [1] and gen["input_tokens"] == 100
     assert all(SECRET not in json.dumps(l) for l in lines(caplog))   # no PII, no answer text
@@ -278,6 +285,7 @@ def tok_run(monkeypatch, caplog, role, vault):
         {"chunk_id": "c0", "doc_id": "D", "page": 1, "text": f"Payer {NAME_TOK}", "score": 1.0}])
     monkeypatch.setattr(graph.gen, "generate", lambda b, q, c: (TOK_ANSWER, {"input_tokens": 1, "output_tokens": 1}))
     monkeypatch.setattr(graph.rw, "rewrite", lambda b, q: (q, {"input_tokens": 1, "output_tokens": 1}))
+    monkeypatch.setattr(graph.jd, "judge", lambda b, cl, ch: (cl, {"input_tokens": 1, "output_tokens": 1}))
     caplog.set_level(logging.INFO, logger="agent")
     ctx = graph.Context(role, None, None, "req-1", None, None, vault)
     return graph.build_graph().invoke({"question": "who paid?"}, context=ctx)
@@ -291,10 +299,12 @@ def test_loan_officer_sees_the_real_name_and_the_log_has_counts_only(monkeypatch
     assert all("Jane Doe" not in json.dumps(l) and NAME_TOK not in json.dumps(l) for l in lines(caplog))
 
 
-def test_teller_keeps_the_token_and_the_vault_is_never_asked(monkeypatch, caplog):
+def test_teller_is_refused_and_the_vault_is_never_asked(monkeypatch, caplog):
     v = FakeVault()
     out = tok_run(monkeypatch, caplog, "teller", v)
-    assert out["answer"] == f"Payer {NAME_TOK}" and out["unmask_check"] == "not_allowed" and v.asked == []
+    assert out["answer"] == graph.REFUSAL and out["unmask_check"] == "not_allowed" and v.asked == []
+    assert steps(caplog)[-2:] == [("unmask", "ok"), ("refuse", "refused")]
+    assert all(NAME_TOK not in json.dumps(l) for l in lines(caplog))
 
 
 def test_vault_down_keeps_tokens(monkeypatch, caplog):
@@ -305,3 +315,36 @@ def test_vault_down_keeps_tokens(monkeypatch, caplog):
 def test_refused_answer_never_reaches_unmask(monkeypatch, caplog):
     run(monkeypatch, caplog, "compliance", [0.8], model=claim(source=7), vault=FakeVault())
     assert "unmask" not in [n for n, _ in steps(caplog)]
+
+
+# --- judge --------------------------------------------------------------------
+
+@pytest.mark.parametrize("verdict, guard", [
+    ((), "unsupported_claim"),                           # judge kept nothing
+    (ValueError("schema"), "judge_bad_schema"),
+    (TimeoutError("down"), "judge_error:TimeoutError"),  # judge down: refuse, never skip the check
+])
+def test_judge_doubt_or_failure_refuses(monkeypatch, caplog, verdict, guard):
+    out = run(monkeypatch, caplog, "compliance", [0.8], verdict=verdict)
+    assert out["answer"] == graph.REFUSAL and out["guard"] == guard
+    assert steps(caplog)[-2:] == [("judge", "blocked"), ("refuse", "refused")]
+    assert all(SECRET not in json.dumps(l) for l in lines(caplog))
+
+
+def test_judge_drops_the_unsupported_claim_and_keeps_the_rest(monkeypatch, caplog):
+    model = {"answered": True, "claims": [
+        {"text": "The SSN belongs to a CD account.", "source": 1, "quote": SECRET},
+        {"text": SECRET, "source": 2, "quote": SECRET}]}
+    out = run(monkeypatch, caplog, "compliance", [0.8, 0.5], model=model, verdict=(SECRET,))
+    assert out["answer"] == SECRET and out["citations"] == [2] and out["guard"] == "passed"
+    assert node(caplog, "judge")["dropped_claims"] == 1 and node(caplog, "judge")["citations"] == [2]
+
+
+def test_judge_tokens_are_added_to_the_cost(monkeypatch, caplog):
+    out = run(monkeypatch, caplog, "compliance", [0.8])
+    assert out["usage"] == {"input_tokens": 150, "output_tokens": 25}
+
+
+def test_blocked_answer_never_reaches_the_judge(monkeypatch, caplog):
+    run(monkeypatch, caplog, "compliance", [0.8], model=claim(source=7))
+    assert "judge" not in [n for n, _ in steps(caplog)]

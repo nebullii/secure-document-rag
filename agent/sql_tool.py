@@ -10,6 +10,7 @@ import re
 from chunk import allowed_roles               # the same access rule ingestion uses
 
 SOURCE_DOC = "TXN-2026-10"                     # the file the table was loaded from
+SOURCE_TITLE = "Deposit Account Transactions - October 2026"
 SQL_ROLES = set(allowed_roles("restricted", "transactions"))
 TXN_RE = re.compile(r"\bT\d{4}\b")             # IDs as people write them in questions
 VALID_ID = re.compile(r"^T\d{4}$")             # checked again right before the query
@@ -36,7 +37,7 @@ def to_source(row):
     txn_id, date, type_, amount, counterparty, channel, account, customer = row
     text = (f"Transaction {txn_id} on {date}: {type_} of ${amount:,.2f}, "
             f"counterparty {counterparty}, channel {channel}, account {account}, customer {customer}.")
-    return {"chunk_id": f"sql:transactions:{txn_id}", "doc_id": SOURCE_DOC, "page": "table",
+    return {"chunk_id": f"sql:transactions:{txn_id}", "doc_id": SOURCE_DOC, "title": SOURCE_TITLE, "page": "table",
             "section": "transactions", "text": text, "route": "sql"}
 
 

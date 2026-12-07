@@ -23,11 +23,10 @@ def test_allowed_type_is_swapped():
     assert (text, check, counts) == ("Payer Jane Doe.", "passed", {"NAME": 1})
 
 
-def test_loan_officer_never_sees_ssn_even_next_to_a_name():
+def test_one_forbidden_token_blocks_the_whole_answer():
     v = Vault()
-    text, check, _ = um.unmask(v, f"{NAME} has SSN {SSN}", "loan_officer")
-    assert text == f"Jane Doe has SSN {SSN}" and check == "passed"
-    assert v.asked == [[NAME]]                       # the SSN token was never even looked up
+    assert um.unmask(v, f"{NAME} has SSN {SSN}", "loan_officer") == (f"{NAME} has SSN {SSN}", "not_allowed", {})
+    assert v.asked == []                             # nothing is looked up, not even the allowed name
 
 
 def test_compliance_sees_ssn():

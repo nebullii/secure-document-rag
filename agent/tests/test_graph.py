@@ -12,7 +12,7 @@ GOOD = {"answered": True, "claims": [{"text": SECRET, "source": 1, "quote": SECR
 seen = []                                  # what retrieve was asked to search for
 
 
-def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None, question=SECRET, id_route=False, db=None, sql_rows=None, reranker=None):
+def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None, question=SECRET, id_route=False, db=None, sql_rows=None, reranker=None, vault=None):
     def fake_retrieve(search, bedrock, queries, r, k=5):
         seen.extend(queries)
         if fail:
@@ -46,7 +46,7 @@ def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None,
     monkeypatch.setattr(graph, "retrieve_routed", fake_retrieve)
     monkeypatch.setattr(graph.gen, "generate", fake_generate)
     caplog.set_level(logging.INFO, logger="agent")
-    ctx = graph.Context(role, None, None, "req-1", db, reranker)
+    ctx = graph.Context(role, None, None, "req-1", db, reranker, vault)
     return graph.build_graph().invoke({"question": question}, context=ctx)
 
 
@@ -90,7 +90,7 @@ def test_crash_fails_closed_and_hides_the_message(monkeypatch, caplog):
 def test_good_answer_is_returned_and_logged_without_text(monkeypatch, caplog):
     out = run(monkeypatch, caplog, "compliance", [0.8, 0.5])
     assert out["answer"] == SECRET and out["guard"] == "passed"
-    assert steps(caplog) == [("rewrite", "ok"), ("sql", "ok"), ("retrieve", "ok"), ("generate", "ok")]
+    assert steps(caplog) == [("rewrite", "ok"), ("sql", "ok"), ("retrieve", "ok"), ("generate", "ok"), ("unmask", "ok")]
     gen = node(caplog, "generate")
     assert gen["citations"] == [1] and gen["input_tokens"] == 100
     assert all(SECRET not in json.dumps(l) for l in lines(caplog))   # no PII, no answer text
@@ -254,3 +254,54 @@ def test_no_reranker_still_caps_at_5(monkeypatch, caplog):
     out = run(monkeypatch, caplog, "teller", [0.9] * 8)
     assert len(out["chunks"]) == graph.TOP_K
     assert node(caplog, "retrieve")["rerank_check"] == "no_reranker"
+
+
+# --- unmask -------------------------------------------------------------------
+
+NAME_TOK = "TOK_NAME_0123456789abcdef"
+TOK_ANSWER = claim(text=f"Payer {NAME_TOK}", quote=f"Payer {NAME_TOK}")
+
+
+class FakeVault:
+    def __init__(self, fail=None):
+        self.fail, self.asked = fail, []
+
+    def get(self, tokens):
+        self.asked.extend(tokens)
+        if self.fail:
+            raise self.fail
+        return {NAME_TOK: "Jane Doe"}
+
+
+def tok_run(monkeypatch, caplog, role, vault):
+    monkeypatch.setattr(graph, "retrieve_routed", lambda *a, **k: [
+        {"chunk_id": "c0", "doc_id": "D", "page": 1, "text": f"Payer {NAME_TOK}", "score": 1.0}])
+    monkeypatch.setattr(graph.gen, "generate", lambda b, q, c: (TOK_ANSWER, {"input_tokens": 1, "output_tokens": 1}))
+    monkeypatch.setattr(graph.rw, "rewrite", lambda b, q: (q, {"input_tokens": 1, "output_tokens": 1}))
+    caplog.set_level(logging.INFO, logger="agent")
+    ctx = graph.Context(role, None, None, "req-1", None, None, vault)
+    return graph.build_graph().invoke({"question": "who paid?"}, context=ctx)
+
+
+def test_loan_officer_sees_the_real_name_and_the_log_has_counts_only(monkeypatch, caplog):
+    out = tok_run(monkeypatch, caplog, "loan_officer", FakeVault())
+    assert out["answer"] == "Payer Jane Doe" and out["unmask_check"] == "passed"
+    u = node(caplog, "unmask")
+    assert u["unmask_check"] == "passed" and u["unmasked"] == {"NAME": 1}
+    assert all("Jane Doe" not in json.dumps(l) and NAME_TOK not in json.dumps(l) for l in lines(caplog))
+
+
+def test_teller_keeps_the_token_and_the_vault_is_never_asked(monkeypatch, caplog):
+    v = FakeVault()
+    out = tok_run(monkeypatch, caplog, "teller", v)
+    assert out["answer"] == f"Payer {NAME_TOK}" and out["unmask_check"] == "not_allowed" and v.asked == []
+
+
+def test_vault_down_keeps_tokens(monkeypatch, caplog):
+    out = tok_run(monkeypatch, caplog, "loan_officer", FakeVault(fail=TimeoutError("kms")))
+    assert out["answer"] == f"Payer {NAME_TOK}" and out["unmask_check"] == "vault_error:TimeoutError"
+
+
+def test_refused_answer_never_reaches_unmask(monkeypatch, caplog):
+    run(monkeypatch, caplog, "compliance", [0.8], model=claim(source=7), vault=FakeVault())
+    assert "unmask" not in [n for n, _ in steps(caplog)]

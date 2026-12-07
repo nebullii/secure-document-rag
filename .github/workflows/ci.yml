@@ -1,5 +1,5 @@
-# CI: unit tests on every PR, then the golden-set eval gate (dev split) against the real index.
-# The gate fails the PR if retrieval leaks a doc or drops below eval/baseline.json.
+# CI: unit tests on every PR, then two golden-set gates on the dev split against the real index:
+# retrieval (eval/baseline.json) and answers (eval/answer_baseline.json: correct, refusals, PII).
 name: ci
 
 on:
@@ -47,7 +47,7 @@ jobs:
     # Fork PRs get no AWS access (GitHub gives them no OIDC token), so the gate runs only for this repo's branches
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
       id-token: write                # lets the job ask AWS for short-lived credentials
@@ -102,9 +102,18 @@ jobs:
           PYTHONPATH=retriever:worker:agent python eval/eval_retrieval.py \
             --split dev --rewrite --modes routed+sql+rerank --json eval-results.json
 
-      - name: gate
+      - name: retrieval gate
         run: python eval/gate.py eval-results.json
+
+      - name: answer eval on the dev split (full graph, what users see)
+        run: |
+          export OS_HOST=$(aws opensearch describe-domain --domain-name bank-rag-search --query DomainStatus.Endpoint --output text)
+          export AGENT_DB_URL="postgresql://agent_ro:${AGENT_RO_PASSWORD}@localhost:5432/bank"
+          PYTHONPATH=retriever:worker:agent:eval python eval/eval_answers.py --split dev --json answer-results.json
+
+      - name: answer gate
+        run: python eval/gate.py answer-results.json --baseline eval/answer_baseline.json
 
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: eval-results, path: eval-results.json, if-no-files-found: ignore }
+        with: { name: eval-results, path: "eval-results.json\nanswer-results.json", if-no-files-found: ignore }

@@ -36,3 +36,38 @@ def test_different_settings_fail(setting):
 
 def test_missing_mode_fails():
     assert gate.check({**results(), "modes": {}}, BASE) == ["routed+sql+rerank: not in results"]
+
+
+# --- answer runs --------------------------------------------------------------
+
+ABASE = {"kind": "answers", "split": "dev", "correct_rate": 0.87, "false_refusal_rate": 0.09, "false_answers": 2}
+
+
+def answers(**over):
+    return {**{"kind": "answers", "split": "dev", "correct_rate": 0.87, "false_refusal_rate": 0.09,
+               "false_answers": 2, "pii_leaks": 0}, **over}
+
+
+def test_answer_run_at_baseline_passes():
+    assert gate.check(answers(), ABASE) == []
+
+
+def test_two_flaky_answers_pass_three_fail():
+    assert gate.check(answers(correct_rate=0.87 - 2 / 46), ABASE) == []
+    assert gate.check(answers(correct_rate=0.87 - 3 / 46), ABASE) != []
+
+
+def test_any_pii_leak_fails():
+    assert gate.check(answers(pii_leaks=1), ABASE) == ["1 answers contain raw PII"]
+
+
+def test_one_new_false_answer_fails():
+    assert "false answers" in gate.check(answers(false_answers=3), ABASE)[0]
+
+
+def test_more_false_refusals_fail():
+    assert "false refusals" in gate.check(answers(false_refusal_rate=0.20), ABASE)[0]
+
+
+def test_retrieval_results_cannot_pass_the_answer_gate():
+    assert gate.check({"split": "dev", "modes": {}}, ABASE) == ["results are not an answer run"]

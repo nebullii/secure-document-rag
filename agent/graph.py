@@ -1,4 +1,4 @@
-"""RAG agent graph: rewrite -> sql (transaction IDs) -> retrieve (exact-ID route + multi-query hybrid + rerank) -> generate; refuse when anything fails a check."""
+"""RAG agent graph: rewrite -> sql (transaction IDs) -> retrieve (exact-ID route + multi-query hybrid + rerank) -> generate -> unmask; refuse when anything fails a check."""
 import os
 import sys
 import uuid
@@ -14,6 +14,7 @@ from retrieve import make_clients, retrieve_routed
 import rerank as rr
 import rewrite as rw
 import sql_tool as sql
+import unmask as um
 
 TOP_K = 5                                 # chunks the LLM sees
 REFUSAL = "I could not find this in the documents you can access."
@@ -32,6 +33,8 @@ class State(TypedDict, total=False):      # data that changes, shared by the nod
     citations: list[int]
     guard: str            # 'passed' or why the answer was blocked (quote_not_found, unsupported_number, ...)
     usage: dict           # token counts, for cost
+    unmask_check: str     # 'passed', 'no_tokens', 'not_allowed', 'too_many', 'no_vault' or the error type
+    unmasked: dict        # token type -> count swapped for real values (never the values)
 
 @dataclass(frozen=True)                   # fixed for this run; the LLM cannot change it
 class Context:
@@ -41,6 +44,7 @@ class Context:
     request_id: str
     db: Any = None        # read-only Postgres connection, or None when there is no database
     reranker: Any = None  # cross-encoder, or None: then the search order is used
+    vault: Any = None     # VaultReader, or None: answers keep their tokens
 
 
 def rewrite_node(state: State, runtime: Runtime[Context]):
@@ -101,7 +105,14 @@ def generate_node(state: State, runtime: Runtime[Context]):
 
 
 def after_generate(state: State):
-    return END if state["guard"] == "passed" else "refuse"
+    return "unmask" if state["guard"] == "passed" else "refuse"
+
+
+def unmask_node(state: State, runtime: Runtime[Context]):
+    """Runs only on a checked answer. Swaps tokens for real values if the role may see them."""
+    c = runtime.context
+    text, check, counts = um.unmask(c.vault, state["answer"], c.role)
+    return {"answer": text, "unmask_check": check, "unmasked": counts}
 
 
 def refuse_node(state: State, runtime: Runtime[Context]):
@@ -114,12 +125,14 @@ def build_graph():
     g.add_node("sql", observed("sql", sql_node))
     g.add_node("retrieve", observed("retrieve", retrieve_node))
     g.add_node("generate", observed("generate", generate_node))
+    g.add_node("unmask", observed("unmask", unmask_node))
     g.add_node("refuse", observed("refuse", refuse_node))
     g.add_edge(START, "rewrite")
     g.add_edge("rewrite", "sql")
     g.add_edge("sql", "retrieve")
     g.add_conditional_edges("retrieve", after_retrieve, ["generate", "refuse"])
-    g.add_conditional_edges("generate", after_generate, ["refuse", END])
+    g.add_conditional_edges("generate", after_generate, ["unmask", "refuse"])
+    g.add_edge("unmask", END)
     g.add_edge("refuse", END)
     return g.compile()
 
@@ -128,9 +141,13 @@ if __name__ == "__main__":
     question, role = sys.argv[1], sys.argv[2]
     search, bedrock = make_clients()
     db = sql.connect() if os.environ.get("AGENT_DB_URL") else None
+    import boto3
+    vault = um.VaultReader(boto3.client("kms", region_name="us-east-2"),
+                           boto3.client("dynamodb", region_name="us-east-2"))
     result = build_graph().invoke({"question": question},
-                                  context=Context(role, search, bedrock, str(uuid.uuid4()), db, rr.CrossEncoder()))
+                                  context=Context(role, search, bedrock, str(uuid.uuid4()), db, rr.CrossEncoder(), vault))
     print(result.get("answer", ""))
-    print("guard:", result.get("guard"), "| citations:", result.get("citations"))
+    print("guard:", result.get("guard"), "| citations:", result.get("citations"),
+          "| unmask:", result.get("unmask_check"), result.get("unmasked"))
     for c in result["chunks"]:
         print(c.get("route") or round(c.get("rerank_score", c["score"]), 4), c["doc_id"], "p", c["page"], "|", c["text"][:90])

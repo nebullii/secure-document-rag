@@ -1,0 +1,9 @@
+{
+  "note": "Answer eval, dev split, full graph. Set 2026-12-06 after quote-checked generate. Known: q060 and q072 answer when they should refuse (false answers); q036 picks the wrong number from a real quote; q010 hits a Bedrock ModelErrorException every run. Update in the same PR when a change moves these on purpose.",
+  "kind": "answers",
+  "split": "dev",
+  "correct_rate": 0.87,
+  "false_refusal_rate": 0.07,
+  "false_answers": 2,
+  "pii_leaks": 0
+}

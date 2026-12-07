@@ -1,0 +1,9 @@
+{
+  "note": "Dev split, the mode the graph runs. Set 2026-12-06 after the reranker. Update in the same PR when a change moves the score on purpose.",
+  "split": "dev",
+  "k": 5,
+  "rewrite": true,
+  "modes": {
+    "routed+sql+rerank": {"recall": 1.0, "mrr": 0.88, "leaks": 0, "missed": []}
+  }
+}

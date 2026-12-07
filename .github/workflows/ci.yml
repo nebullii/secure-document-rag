@@ -1,0 +1,110 @@
+# CI: unit tests on every PR, then the golden-set eval gate (dev split) against the real index.
+# The gate fails the PR if retrieval leaks a doc or drops below eval/baseline.json.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["agent/**", "retriever/**", "eval/**", "worker/**", "embedder/**", "k8s/postgres.yaml", ".github/workflows/**"]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read                     # nothing gets write access by default
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true           # a new push stops the old run (saves model calls)
+
+env:
+  PYTHON_VERSION: "3.13"
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
+      - run: pip install -r agent/requirements.txt -r agent/requirements-dev.txt
+      - name: agent, retriever and gate tests (fakes only, no cloud)
+        run: PYTHONPATH=retriever:agent:worker:eval python -m pytest -q agent/tests retriever/tests eval/tests
+
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: worker tests in the same image Kubernetes runs (test stage)
+        run: |
+          docker build --target test -t worker-test worker
+          docker run --rm worker-test
+
+  eval-gate:
+    needs: [unit]
+    # Fork PRs get no AWS access (GitHub gives them no OIDC token), so the gate runs only for this repo's branches
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write                # lets the job ask AWS for short-lived credentials
+    services:
+      postgres:                      # throwaway DB on the runner, same schema as k8s/postgres.yaml
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-throwaway   # container lives only for this job and is not reachable outside it
+          POSTGRES_DB: bank
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.cache/fastembed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip }
+      - run: pip install -r agent/requirements.txt
+
+      - name: random DB passwords for this run
+        run: |
+          for v in LOADER_PASSWORD AGENT_RO_PASSWORD; do
+            pw=$(openssl rand -hex 16); echo "::add-mask::$pw"; echo "$v=$pw" >> "$GITHUB_ENV"
+          done
+
+      - name: create schema and roles (the script prod runs), then load tokenized transactions
+        # psql runs inside the postgres:16 container, like prod init, so the client version always matches
+        env: { PG: "${{ job.services.postgres.id }}" }
+        run: |
+          yq 'select(.kind=="ConfigMap") | .data["10-bank-schema.sh"]' k8s/postgres.yaml \
+            | docker exec -i -e LOADER_PASSWORD -e AGENT_RO_PASSWORD -e POSTGRES_USER=postgres -e POSTGRES_DB=bank "$PG" sh
+          docker exec -i -e PGPASSWORD="$LOADER_PASSWORD" "$PG" psql -h localhost -U loader -d bank -v ON_ERROR_STOP=1 \
+            -c "\copy transactions (txn_id, date, account_token, customer_token, type, amount, counterparty, channel) FROM STDIN CSV HEADER" \
+            < eval/fixtures/transactions.csv
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_CI_ROLE_ARN }}
+          aws-region: us-east-2
+          role-duration-seconds: 1800
+
+      - uses: actions/cache@v4
+        with:
+          path: .cache/fastembed
+          key: fastembed-ms-marco-MiniLM-L-6-v2
+
+      - name: eval on the dev split (the mode the graph runs)
+        run: |
+          export OS_HOST=$(aws opensearch describe-domain --domain-name bank-rag-search --query DomainStatus.Endpoint --output text)
+          export AGENT_DB_URL="postgresql://agent_ro:${AGENT_RO_PASSWORD}@localhost:5432/bank"
+          PYTHONPATH=retriever:worker:agent python eval/eval_retrieval.py \
+            --split dev --rewrite --modes routed+sql+rerank --json eval-results.json
+
+      - name: gate
+        run: python eval/gate.py eval-results.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-results, path: eval-results.json, if-no-files-found: ignore }

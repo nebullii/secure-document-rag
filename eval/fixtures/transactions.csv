@@ -1,0 +1,221 @@
+txn_id,date,account_token,customer_token,type,amount,counterparty,channel
+T1001,2026-10-01,TOK_ACCT_04085af9df5b85fd,TOK_NAME_3d921822bc57e233,credit,3120.00,Lakeside Logistics,ACH
+T1002,2026-10-02,TOK_ACCT_ca5bc078960815f8,TOK_NAME_bf6038142c83b801,cash_deposit,9200.00,Branch 12,teller
+T1003,2026-10-05,TOK_ACCT_ca5bc078960815f8,TOK_NAME_bf6038142c83b801,cash_deposit,9450.00,Branch 12,teller
+T1004,2026-10-07,TOK_ACCT_ca5bc078960815f8,TOK_NAME_bf6038142c83b801,cash_deposit,8900.00,Branch 7,teller
+T1005,2026-10-09,TOK_ACCT_04085af9df5b85fd,TOK_NAME_3d921822bc57e233,debit,184.32,Greenleaf Grocers,card
+T1006,2026-10-11,TOK_ACCT_dc5f7f72a74c40c6,TOK_NAME_728208a6b240263f,wire_out,31000.00,Offshore Holdings Ltd,wire
+T1007,2026-10-15,TOK_ACCT_04085af9df5b85fd,TOK_NAME_3d921822bc57e233,credit,3120.00,Lakeside Logistics,ACH
+T1008,2026-10-20,TOK_ACCT_dc5f7f72a74c40c6,TOK_NAME_728208a6b240263f,debit,62.10,City Parking,card
+T2001,2026-10-01,TOK_ACCT_1013a3196694dba5,TOK_NAME_cf17167c89eb5c00,credit,6753.33,Payroll - Summit Engineering,ACH
+T2002,2026-10-03,TOK_ACCT_1013a3196694dba5,TOK_NAME_cf17167c89eb5c00,debit,4052.00,Rent / mortgage payment,ACH
+T2003,2026-10-05,TOK_ACCT_1013a3196694dba5,TOK_NAME_cf17167c89eb5c00,debit,221.57,Card - Harbor Utilities,card
+T2004,2026-10-06,TOK_ACCT_1013a3196694dba5,TOK_NAME_cf17167c89eb5c00,debit,249.22,Card - Corner Pharmacy,card
+T2005,2026-10-07,TOK_ACCT_1013a3196694dba5,TOK_NAME_cf17167c89eb5c00,debit,93.74,Card - Metro Transit,card
+T2006,2026-10-10,TOK_ACCT_1013a3196694dba5,TOK_NAME_cf17167c89eb5c00,debit,199.22,Card - Greenleaf Grocers,card
+T2007,2026-10-12,TOK_ACCT_1013a3196694dba5,TOK_NAME_cf17167c89eb5c00,debit,31.37,Card - City Parking,card
+T2008,2026-10-14,TOK_ACCT_1013a3196694dba5,TOK_NAME_cf17167c89eb5c00,debit,147.11,Card - City Parking,card
+T2009,2026-10-15,TOK_ACCT_1013a3196694dba5,TOK_NAME_cf17167c89eb5c00,debit,121.20,Card - Corner Pharmacy,card
+T2010,2026-10-15,TOK_ACCT_1013a3196694dba5,TOK_NAME_cf17167c89eb5c00,credit,6753.33,Payroll - Summit Engineering,ACH
+T2011,2026-10-21,TOK_ACCT_1013a3196694dba5,TOK_NAME_cf17167c89eb5c00,debit,211.40,Card - StreamBox Subscription,card
+T2012,2026-10-25,TOK_ACCT_1013a3196694dba5,TOK_NAME_cf17167c89eb5c00,debit,143.13,Card - Bistro 22,card
+T2013,2026-10-01,TOK_ACCT_187acfa3fbf3f0ab,TOK_NAME_e8692d9ac4124d71,credit,2313.33,Payroll - Riverbend Foods,ACH
+T2014,2026-10-03,TOK_ACCT_187acfa3fbf3f0ab,TOK_NAME_e8692d9ac4124d71,debit,109.09,Card - Harbor Utilities,card
+T2015,2026-10-03,TOK_ACCT_187acfa3fbf3f0ab,TOK_NAME_e8692d9ac4124d71,debit,1388.00,Rent / mortgage payment,ACH
+T2016,2026-10-04,TOK_ACCT_187acfa3fbf3f0ab,TOK_NAME_e8692d9ac4124d71,debit,238.11,Card - Corner Pharmacy,card
+T2017,2026-10-07,TOK_ACCT_187acfa3fbf3f0ab,TOK_NAME_e8692d9ac4124d71,debit,103.62,Card - Bistro 22,card
+T2018,2026-10-15,TOK_ACCT_187acfa3fbf3f0ab,TOK_NAME_e8692d9ac4124d71,credit,2313.33,Payroll - Riverbend Foods,ACH
+T2019,2026-10-20,TOK_ACCT_187acfa3fbf3f0ab,TOK_NAME_e8692d9ac4124d71,debit,61.58,Card - Harbor Utilities,card
+T2020,2026-10-22,TOK_ACCT_187acfa3fbf3f0ab,TOK_NAME_e8692d9ac4124d71,debit,180.52,Card - Corner Pharmacy,card
+T2021,2026-10-28,TOK_ACCT_187acfa3fbf3f0ab,TOK_NAME_e8692d9ac4124d71,debit,65.72,Card - Greenleaf Grocers,card
+T2022,2026-10-01,TOK_ACCT_135c2771b3442091,TOK_NAME_cbae36e835b7f7da,credit,2703.33,Payroll - Lakeside Logistics,ACH
+T2023,2026-10-03,TOK_ACCT_135c2771b3442091,TOK_NAME_cbae36e835b7f7da,debit,1622.00,Rent / mortgage payment,ACH
+T2024,2026-10-05,TOK_ACCT_135c2771b3442091,TOK_NAME_cbae36e835b7f7da,debit,201.69,Card - StreamBox Subscription,card
+T2025,2026-10-07,TOK_ACCT_135c2771b3442091,TOK_NAME_cbae36e835b7f7da,debit,8.82,Card - Bistro 22,card
+T2026,2026-10-12,TOK_ACCT_135c2771b3442091,TOK_NAME_cbae36e835b7f7da,debit,81.96,Card - City Parking,card
+T2027,2026-10-15,TOK_ACCT_135c2771b3442091,TOK_NAME_cbae36e835b7f7da,credit,2703.33,Payroll - Lakeside Logistics,ACH
+T2028,2026-10-19,TOK_ACCT_135c2771b3442091,TOK_NAME_cbae36e835b7f7da,debit,179.43,Card - Greenleaf Grocers,card
+T2029,2026-10-21,TOK_ACCT_135c2771b3442091,TOK_NAME_cbae36e835b7f7da,debit,141.34,Card - Bistro 22,card
+T2030,2026-10-21,TOK_ACCT_135c2771b3442091,TOK_NAME_cbae36e835b7f7da,debit,104.96,Card - City Parking,card
+T2031,2026-10-25,TOK_ACCT_135c2771b3442091,TOK_NAME_cbae36e835b7f7da,debit,252.92,Card - StreamBox Subscription,card
+T2032,2026-10-26,TOK_ACCT_135c2771b3442091,TOK_NAME_cbae36e835b7f7da,debit,135.94,Card - Fuel Stop,card
+T2033,2026-10-01,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,credit,4048.33,Payroll - Lakeside Logistics,ACH
+T2034,2026-10-03,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,debit,2429.00,Rent / mortgage payment,ACH
+T2035,2026-10-06,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,credit,9158.96,Cash deposit - Branch 12,teller
+T2036,2026-10-09,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,debit,93.20,Card - City Parking,card
+T2037,2026-10-09,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,credit,8514.21,Cash deposit - Branch 12,teller
+T2038,2026-10-13,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,credit,8496.39,Cash deposit - Branch 12,teller
+T2039,2026-10-14,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,debit,118.40,Card - Harbor Utilities,card
+T2040,2026-10-15,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,credit,4048.33,Payroll - Lakeside Logistics,ACH
+T2041,2026-10-17,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,debit,74.79,Card - Fuel Stop,card
+T2042,2026-10-18,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,debit,38.49,Card - Bistro 22,card
+T2043,2026-10-19,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,debit,187.66,Card - Corner Pharmacy,card
+T2044,2026-10-19,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,debit,40.35,Card - Fuel Stop,card
+T2045,2026-10-28,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,debit,254.45,Card - City Parking,card
+T2046,2026-10-29,TOK_ACCT_8a4bbd55f71ef9e5,TOK_NAME_c5b756e4e2989307,debit,251.02,Card - Metro Transit,card
+T2047,2026-10-01,TOK_ACCT_0a1574401d4a3fa9,TOK_NAME_5f591f2bd6233e73,credit,2573.33,Payroll - Northgate Medical Group,ACH
+T2048,2026-10-03,TOK_ACCT_0a1574401d4a3fa9,TOK_NAME_5f591f2bd6233e73,debit,1544.00,Rent / mortgage payment,ACH
+T2049,2026-10-05,TOK_ACCT_0a1574401d4a3fa9,TOK_NAME_5f591f2bd6233e73,debit,56.28,Card - Corner Pharmacy,card
+T2050,2026-10-07,TOK_ACCT_0a1574401d4a3fa9,TOK_NAME_5f591f2bd6233e73,debit,124.58,Card - StreamBox Subscription,card
+T2051,2026-10-15,TOK_ACCT_0a1574401d4a3fa9,TOK_NAME_5f591f2bd6233e73,credit,2573.33,Payroll - Northgate Medical Group,ACH
+T2052,2026-10-19,TOK_ACCT_0a1574401d4a3fa9,TOK_NAME_5f591f2bd6233e73,debit,43.33,Card - Bistro 22,card
+T2053,2026-10-22,TOK_ACCT_0a1574401d4a3fa9,TOK_NAME_5f591f2bd6233e73,debit,23.27,Card - City Parking,card
+T2054,2026-10-25,TOK_ACCT_0a1574401d4a3fa9,TOK_NAME_5f591f2bd6233e73,debit,209.75,Card - Harbor Utilities,card
+T2055,2026-10-29,TOK_ACCT_0a1574401d4a3fa9,TOK_NAME_5f591f2bd6233e73,debit,119.67,Card - City Parking,card
+T2056,2026-10-29,TOK_ACCT_0a1574401d4a3fa9,TOK_NAME_5f591f2bd6233e73,debit,20.75,Card - City Parking,card
+T2057,2026-10-29,TOK_ACCT_0a1574401d4a3fa9,TOK_NAME_5f591f2bd6233e73,debit,177.69,Card - Greenleaf Grocers,card
+T2058,2026-10-01,TOK_ACCT_c23055e004a06392,TOK_NAME_5c4abaa0443f3d41,credit,3168.33,Payroll - Metro Transit Authority,ACH
+T2059,2026-10-03,TOK_ACCT_c23055e004a06392,TOK_NAME_5c4abaa0443f3d41,debit,113.64,Card - City Parking,card
+T2060,2026-10-03,TOK_ACCT_c23055e004a06392,TOK_NAME_5c4abaa0443f3d41,debit,155.21,Card - Greenleaf Grocers,card
+T2061,2026-10-03,TOK_ACCT_c23055e004a06392,TOK_NAME_5c4abaa0443f3d41,debit,1901.00,Rent / mortgage payment,ACH
+T2062,2026-10-04,TOK_ACCT_c23055e004a06392,TOK_NAME_5c4abaa0443f3d41,debit,178.15,Card - City Parking,card
+T2063,2026-10-09,TOK_ACCT_c23055e004a06392,TOK_NAME_5c4abaa0443f3d41,debit,38.21,Card - Metro Transit,card
+T2064,2026-10-15,TOK_ACCT_c23055e004a06392,TOK_NAME_5c4abaa0443f3d41,credit,3168.33,Payroll - Metro Transit Authority,ACH
+T2065,2026-10-18,TOK_ACCT_c23055e004a06392,TOK_NAME_5c4abaa0443f3d41,debit,222.54,Card - City Parking,card
+T2066,2026-10-18,TOK_ACCT_c23055e004a06392,TOK_NAME_5c4abaa0443f3d41,debit,22.33,Card - Fuel Stop,card
+T2067,2026-10-20,TOK_ACCT_c23055e004a06392,TOK_NAME_5c4abaa0443f3d41,debit,243.55,Card - Harbor Utilities,card
+T2068,2026-10-25,TOK_ACCT_c23055e004a06392,TOK_NAME_5c4abaa0443f3d41,debit,196.49,Card - Greenleaf Grocers,card
+T2069,2026-10-30,TOK_ACCT_c23055e004a06392,TOK_NAME_5c4abaa0443f3d41,debit,153.89,Card - Corner Pharmacy,card
+T2070,2026-10-01,TOK_ACCT_ac99049ecf1448da,TOK_NAME_5f7c7c3933c732f0,credit,2938.33,Payroll - Riverbend Foods,ACH
+T2071,2026-10-03,TOK_ACCT_ac99049ecf1448da,TOK_NAME_5f7c7c3933c732f0,debit,1763.00,Rent / mortgage payment,ACH
+T2072,2026-10-05,TOK_ACCT_ac99049ecf1448da,TOK_NAME_5f7c7c3933c732f0,debit,74.65,Card - Fuel Stop,card
+T2073,2026-10-06,TOK_ACCT_ac99049ecf1448da,TOK_NAME_5f7c7c3933c732f0,debit,79.00,Card - StreamBox Subscription,card
+T2074,2026-10-11,TOK_ACCT_ac99049ecf1448da,TOK_NAME_5f7c7c3933c732f0,debit,118.42,Card - Fuel Stop,card
+T2075,2026-10-15,TOK_ACCT_ac99049ecf1448da,TOK_NAME_5f7c7c3933c732f0,credit,2938.33,Payroll - Riverbend Foods,ACH
+T2076,2026-10-19,TOK_ACCT_ac99049ecf1448da,TOK_NAME_5f7c7c3933c732f0,debit,242.80,Card - StreamBox Subscription,card
+T2077,2026-10-19,TOK_ACCT_ac99049ecf1448da,TOK_NAME_5f7c7c3933c732f0,debit,162.14,Card - StreamBox Subscription,card
+T2078,2026-10-27,TOK_ACCT_ac99049ecf1448da,TOK_NAME_5f7c7c3933c732f0,debit,176.30,Card - Greenleaf Grocers,card
+T2079,2026-10-30,TOK_ACCT_ac99049ecf1448da,TOK_NAME_5f7c7c3933c732f0,debit,195.09,Card - City Parking,card
+T2080,2026-10-01,TOK_ACCT_cf59af99ea11f387,TOK_NAME_55c0bb5d108ce60b,credit,5958.33,Payroll - Metro Transit Authority,ACH
+T2081,2026-10-03,TOK_ACCT_cf59af99ea11f387,TOK_NAME_55c0bb5d108ce60b,debit,99.89,Card - StreamBox Subscription,card
+T2082,2026-10-03,TOK_ACCT_cf59af99ea11f387,TOK_NAME_55c0bb5d108ce60b,debit,3575.00,Rent / mortgage payment,ACH
+T2083,2026-10-08,TOK_ACCT_cf59af99ea11f387,TOK_NAME_55c0bb5d108ce60b,debit,176.07,Card - Corner Pharmacy,card
+T2084,2026-10-13,TOK_ACCT_cf59af99ea11f387,TOK_NAME_55c0bb5d108ce60b,debit,253.41,Card - Metro Transit,card
+T2085,2026-10-15,TOK_ACCT_cf59af99ea11f387,TOK_NAME_55c0bb5d108ce60b,credit,5958.33,Payroll - Metro Transit Authority,ACH
+T2086,2026-10-19,TOK_ACCT_cf59af99ea11f387,TOK_NAME_55c0bb5d108ce60b,debit,218.32,Card - Greenleaf Grocers,card
+T2087,2026-10-20,TOK_ACCT_cf59af99ea11f387,TOK_NAME_55c0bb5d108ce60b,debit,116.31,Card - Fuel Stop,card
+T2088,2026-10-21,TOK_ACCT_cf59af99ea11f387,TOK_NAME_55c0bb5d108ce60b,debit,28500.00,Wire out - Offshore Holdings Ltd,wire
+T2089,2026-10-27,TOK_ACCT_cf59af99ea11f387,TOK_NAME_55c0bb5d108ce60b,debit,234.53,Card - Greenleaf Grocers,card
+T2090,2026-10-01,TOK_ACCT_cf1ea3cfad900be3,TOK_NAME_f550988171af9a40,credit,6293.33,Payroll - Summit Engineering,ACH
+T2091,2026-10-03,TOK_ACCT_cf1ea3cfad900be3,TOK_NAME_f550988171af9a40,debit,3776.00,Rent / mortgage payment,ACH
+T2092,2026-10-04,TOK_ACCT_cf1ea3cfad900be3,TOK_NAME_f550988171af9a40,debit,96.49,Card - StreamBox Subscription,card
+T2093,2026-10-05,TOK_ACCT_cf1ea3cfad900be3,TOK_NAME_f550988171af9a40,debit,53.00,Card - StreamBox Subscription,card
+T2094,2026-10-09,TOK_ACCT_cf1ea3cfad900be3,TOK_NAME_f550988171af9a40,debit,174.33,Card - Greenleaf Grocers,card
+T2095,2026-10-14,TOK_ACCT_cf1ea3cfad900be3,TOK_NAME_f550988171af9a40,debit,78.21,Card - Harbor Utilities,card
+T2096,2026-10-15,TOK_ACCT_cf1ea3cfad900be3,TOK_NAME_f550988171af9a40,credit,6293.33,Payroll - Summit Engineering,ACH
+T2097,2026-10-18,TOK_ACCT_cf1ea3cfad900be3,TOK_NAME_f550988171af9a40,debit,179.24,Card - Metro Transit,card
+T2098,2026-10-28,TOK_ACCT_cf1ea3cfad900be3,TOK_NAME_f550988171af9a40,debit,244.69,Card - Harbor Utilities,card
+T2099,2026-10-01,TOK_ACCT_e36e7c3f8607829e,TOK_NAME_ffd9fa28c6217680,credit,5308.33,Payroll - Summit Engineering,ACH
+T2100,2026-10-03,TOK_ACCT_e36e7c3f8607829e,TOK_NAME_ffd9fa28c6217680,debit,3185.00,Rent / mortgage payment,ACH
+T2101,2026-10-05,TOK_ACCT_e36e7c3f8607829e,TOK_NAME_ffd9fa28c6217680,debit,135.79,Card - StreamBox Subscription,card
+T2102,2026-10-08,TOK_ACCT_e36e7c3f8607829e,TOK_NAME_ffd9fa28c6217680,debit,175.56,Card - Metro Transit,card
+T2103,2026-10-11,TOK_ACCT_e36e7c3f8607829e,TOK_NAME_ffd9fa28c6217680,debit,146.08,Card - Metro Transit,card
+T2104,2026-10-14,TOK_ACCT_e36e7c3f8607829e,TOK_NAME_ffd9fa28c6217680,debit,163.11,Card - Fuel Stop,card
+T2105,2026-10-15,TOK_ACCT_e36e7c3f8607829e,TOK_NAME_ffd9fa28c6217680,credit,5308.33,Payroll - Summit Engineering,ACH
+T2106,2026-10-21,TOK_ACCT_e36e7c3f8607829e,TOK_NAME_ffd9fa28c6217680,debit,175.17,Card - Harbor Utilities,card
+T2107,2026-10-23,TOK_ACCT_e36e7c3f8607829e,TOK_NAME_ffd9fa28c6217680,debit,90.20,Card - Metro Transit,card
+T2108,2026-10-24,TOK_ACCT_e36e7c3f8607829e,TOK_NAME_ffd9fa28c6217680,debit,147.71,Card - StreamBox Subscription,card
+T2109,2026-10-01,TOK_ACCT_1373c0ee2f1179ff,TOK_NAME_83f38c69354ea4fc,credit,2538.33,Payroll - Keystone Insurance,ACH
+T2110,2026-10-03,TOK_ACCT_1373c0ee2f1179ff,TOK_NAME_83f38c69354ea4fc,debit,255.95,Card - Corner Pharmacy,card
+T2111,2026-10-03,TOK_ACCT_1373c0ee2f1179ff,TOK_NAME_83f38c69354ea4fc,debit,1523.00,Rent / mortgage payment,ACH
+T2112,2026-10-06,TOK_ACCT_1373c0ee2f1179ff,TOK_NAME_83f38c69354ea4fc,debit,232.95,Card - Greenleaf Grocers,card
+T2113,2026-10-09,TOK_ACCT_1373c0ee2f1179ff,TOK_NAME_83f38c69354ea4fc,debit,45.13,Card - Corner Pharmacy,card
+T2114,2026-10-14,TOK_ACCT_1373c0ee2f1179ff,TOK_NAME_83f38c69354ea4fc,debit,108.71,Card - Bistro 22,card
+T2115,2026-10-15,TOK_ACCT_1373c0ee2f1179ff,TOK_NAME_83f38c69354ea4fc,credit,2538.33,Payroll - Keystone Insurance,ACH
+T2116,2026-10-21,TOK_ACCT_1373c0ee2f1179ff,TOK_NAME_83f38c69354ea4fc,debit,122.76,Card - City Parking,card
+T2117,2026-10-29,TOK_ACCT_1373c0ee2f1179ff,TOK_NAME_83f38c69354ea4fc,debit,204.16,Card - City Parking,card
+T2118,2026-10-30,TOK_ACCT_1373c0ee2f1179ff,TOK_NAME_83f38c69354ea4fc,debit,189.02,Card - Corner Pharmacy,card
+T2119,2026-10-01,TOK_ACCT_e55f608eb162889b,TOK_NAME_08fa970a2067ea33,credit,3208.33,Payroll - Metro Transit Authority,ACH
+T2120,2026-10-03,TOK_ACCT_e55f608eb162889b,TOK_NAME_08fa970a2067ea33,debit,1925.00,Rent / mortgage payment,ACH
+T2121,2026-10-06,TOK_ACCT_e55f608eb162889b,TOK_NAME_08fa970a2067ea33,credit,9371.55,Cash deposit - Branch 12,teller
+T2122,2026-10-09,TOK_ACCT_e55f608eb162889b,TOK_NAME_08fa970a2067ea33,debit,182.88,Card - Metro Transit,card
+T2123,2026-10-09,TOK_ACCT_e55f608eb162889b,TOK_NAME_08fa970a2067ea33,credit,8215.61,Cash deposit - Branch 12,teller
+T2124,2026-10-10,TOK_ACCT_e55f608eb162889b,TOK_NAME_08fa970a2067ea33,debit,27.53,Card - Bistro 22,card
+T2125,2026-10-11,TOK_ACCT_e55f608eb162889b,TOK_NAME_08fa970a2067ea33,debit,76.47,Card - Corner Pharmacy,card
+T2126,2026-10-12,TOK_ACCT_e55f608eb162889b,TOK_NAME_08fa970a2067ea33,debit,42.87,Card - City Parking,card
+T2127,2026-10-13,TOK_ACCT_e55f608eb162889b,TOK_NAME_08fa970a2067ea33,credit,8833.68,Cash deposit - Branch 12,teller
+T2128,2026-10-15,TOK_ACCT_e55f608eb162889b,TOK_NAME_08fa970a2067ea33,credit,3208.33,Payroll - Metro Transit Authority,ACH
+T2129,2026-10-18,TOK_ACCT_e55f608eb162889b,TOK_NAME_08fa970a2067ea33,debit,165.94,Card - Bistro 22,card
+T2130,2026-10-28,TOK_ACCT_e55f608eb162889b,TOK_NAME_08fa970a2067ea33,debit,200.99,Card - StreamBox Subscription,card
+T2131,2026-10-01,TOK_ACCT_42c1e1486e1f4c5b,TOK_NAME_68aadf9c0e414e4b,credit,3828.33,Payroll - Metro Transit Authority,ACH
+T2132,2026-10-03,TOK_ACCT_42c1e1486e1f4c5b,TOK_NAME_68aadf9c0e414e4b,debit,2297.00,Rent / mortgage payment,ACH
+T2133,2026-10-07,TOK_ACCT_42c1e1486e1f4c5b,TOK_NAME_68aadf9c0e414e4b,debit,73.56,Card - Greenleaf Grocers,card
+T2134,2026-10-12,TOK_ACCT_42c1e1486e1f4c5b,TOK_NAME_68aadf9c0e414e4b,debit,122.58,Card - Corner Pharmacy,card
+T2135,2026-10-15,TOK_ACCT_42c1e1486e1f4c5b,TOK_NAME_68aadf9c0e414e4b,debit,226.45,Card - Fuel Stop,card
+T2136,2026-10-15,TOK_ACCT_42c1e1486e1f4c5b,TOK_NAME_68aadf9c0e414e4b,credit,3828.33,Payroll - Metro Transit Authority,ACH
+T2137,2026-10-20,TOK_ACCT_42c1e1486e1f4c5b,TOK_NAME_68aadf9c0e414e4b,debit,29.15,Card - Greenleaf Grocers,card
+T2138,2026-10-21,TOK_ACCT_42c1e1486e1f4c5b,TOK_NAME_68aadf9c0e414e4b,debit,236.55,Card - Greenleaf Grocers,card
+T2139,2026-10-23,TOK_ACCT_42c1e1486e1f4c5b,TOK_NAME_68aadf9c0e414e4b,debit,190.49,Card - Metro Transit,card
+T2140,2026-10-28,TOK_ACCT_42c1e1486e1f4c5b,TOK_NAME_68aadf9c0e414e4b,debit,239.72,Card - Bistro 22,card
+T2141,2026-10-01,TOK_ACCT_9df497d534a79d1a,TOK_NAME_e758963e7f1d01ff,credit,3143.33,Payroll - Lakeside Logistics,ACH
+T2142,2026-10-02,TOK_ACCT_9df497d534a79d1a,TOK_NAME_e758963e7f1d01ff,debit,153.10,Card - StreamBox Subscription,card
+T2143,2026-10-03,TOK_ACCT_9df497d534a79d1a,TOK_NAME_e758963e7f1d01ff,debit,1886.00,Rent / mortgage payment,ACH
+T2144,2026-10-07,TOK_ACCT_9df497d534a79d1a,TOK_NAME_e758963e7f1d01ff,debit,35.24,Card - StreamBox Subscription,card
+T2145,2026-10-08,TOK_ACCT_9df497d534a79d1a,TOK_NAME_e758963e7f1d01ff,debit,184.27,Card - Bistro 22,card
+T2146,2026-10-08,TOK_ACCT_9df497d534a79d1a,TOK_NAME_e758963e7f1d01ff,debit,157.21,Card - City Parking,card
+T2147,2026-10-14,TOK_ACCT_9df497d534a79d1a,TOK_NAME_e758963e7f1d01ff,debit,245.25,Card - Metro Transit,card
+T2148,2026-10-15,TOK_ACCT_9df497d534a79d1a,TOK_NAME_e758963e7f1d01ff,credit,3143.33,Payroll - Lakeside Logistics,ACH
+T2149,2026-10-21,TOK_ACCT_9df497d534a79d1a,TOK_NAME_e758963e7f1d01ff,debit,204.00,Card - City Parking,card
+T2150,2026-10-26,TOK_ACCT_9df497d534a79d1a,TOK_NAME_e758963e7f1d01ff,debit,50.28,Card - Harbor Utilities,card
+T2151,2026-10-26,TOK_ACCT_9df497d534a79d1a,TOK_NAME_e758963e7f1d01ff,debit,222.27,Card - StreamBox Subscription,card
+T2152,2026-10-28,TOK_ACCT_9df497d534a79d1a,TOK_NAME_e758963e7f1d01ff,debit,33.68,Card - Corner Pharmacy,card
+T2153,2026-10-01,TOK_ACCT_e5a0f61db14b2d1d,TOK_NAME_3bfe50ce3ace28eb,credit,6038.33,Payroll - Brightline Schools,ACH
+T2154,2026-10-03,TOK_ACCT_e5a0f61db14b2d1d,TOK_NAME_3bfe50ce3ace28eb,debit,3623.00,Rent / mortgage payment,ACH
+T2155,2026-10-08,TOK_ACCT_e5a0f61db14b2d1d,TOK_NAME_3bfe50ce3ace28eb,debit,209.05,Card - Harbor Utilities,card
+T2156,2026-10-09,TOK_ACCT_e5a0f61db14b2d1d,TOK_NAME_3bfe50ce3ace28eb,debit,78.29,Card - City Parking,card
+T2157,2026-10-15,TOK_ACCT_e5a0f61db14b2d1d,TOK_NAME_3bfe50ce3ace28eb,credit,6038.33,Payroll - Brightline Schools,ACH
+T2158,2026-10-16,TOK_ACCT_e5a0f61db14b2d1d,TOK_NAME_3bfe50ce3ace28eb,debit,197.12,Card - Corner Pharmacy,card
+T2159,2026-10-17,TOK_ACCT_e5a0f61db14b2d1d,TOK_NAME_3bfe50ce3ace28eb,debit,53.82,Card - Harbor Utilities,card
+T2160,2026-10-20,TOK_ACCT_e5a0f61db14b2d1d,TOK_NAME_3bfe50ce3ace28eb,debit,92.77,Card - Metro Transit,card
+T2161,2026-10-21,TOK_ACCT_e5a0f61db14b2d1d,TOK_NAME_3bfe50ce3ace28eb,debit,125.15,Card - Bistro 22,card
+T2162,2026-10-28,TOK_ACCT_e5a0f61db14b2d1d,TOK_NAME_3bfe50ce3ace28eb,debit,89.22,Card - StreamBox Subscription,card
+T2163,2026-10-01,TOK_ACCT_ca64fc7d9fc7779e,TOK_NAME_e8bcd80daa1007c3,credit,2533.33,Payroll - Lakeside Logistics,ACH
+T2164,2026-10-03,TOK_ACCT_ca64fc7d9fc7779e,TOK_NAME_e8bcd80daa1007c3,debit,1520.00,Rent / mortgage payment,ACH
+T2165,2026-10-09,TOK_ACCT_ca64fc7d9fc7779e,TOK_NAME_e8bcd80daa1007c3,debit,189.76,Card - City Parking,card
+T2166,2026-10-12,TOK_ACCT_ca64fc7d9fc7779e,TOK_NAME_e8bcd80daa1007c3,debit,195.21,Card - City Parking,card
+T2167,2026-10-15,TOK_ACCT_ca64fc7d9fc7779e,TOK_NAME_e8bcd80daa1007c3,credit,2533.33,Payroll - Lakeside Logistics,ACH
+T2168,2026-10-16,TOK_ACCT_ca64fc7d9fc7779e,TOK_NAME_e8bcd80daa1007c3,debit,85.27,Card - StreamBox Subscription,card
+T2169,2026-10-18,TOK_ACCT_ca64fc7d9fc7779e,TOK_NAME_e8bcd80daa1007c3,debit,115.23,Card - Harbor Utilities,card
+T2170,2026-10-23,TOK_ACCT_ca64fc7d9fc7779e,TOK_NAME_e8bcd80daa1007c3,debit,127.26,Card - Harbor Utilities,card
+T2171,2026-10-25,TOK_ACCT_ca64fc7d9fc7779e,TOK_NAME_e8bcd80daa1007c3,debit,96.66,Card - Harbor Utilities,card
+T2172,2026-10-26,TOK_ACCT_ca64fc7d9fc7779e,TOK_NAME_e8bcd80daa1007c3,debit,56.27,Card - Fuel Stop,card
+T2173,2026-10-01,TOK_ACCT_e629c250888c3567,TOK_NAME_9acdaa569e18a53e,credit,6608.33,Payroll - Brightline Schools,ACH
+T2174,2026-10-03,TOK_ACCT_e629c250888c3567,TOK_NAME_9acdaa569e18a53e,debit,245.15,Card - StreamBox Subscription,card
+T2175,2026-10-03,TOK_ACCT_e629c250888c3567,TOK_NAME_9acdaa569e18a53e,debit,3965.00,Rent / mortgage payment,ACH
+T2176,2026-10-09,TOK_ACCT_e629c250888c3567,TOK_NAME_9acdaa569e18a53e,debit,148.63,Card - City Parking,card
+T2177,2026-10-14,TOK_ACCT_e629c250888c3567,TOK_NAME_9acdaa569e18a53e,debit,26.67,Card - Bistro 22,card
+T2178,2026-10-15,TOK_ACCT_e629c250888c3567,TOK_NAME_9acdaa569e18a53e,debit,203.47,Card - Corner Pharmacy,card
+T2179,2026-10-15,TOK_ACCT_e629c250888c3567,TOK_NAME_9acdaa569e18a53e,credit,6608.33,Payroll - Brightline Schools,ACH
+T2180,2026-10-17,TOK_ACCT_e629c250888c3567,TOK_NAME_9acdaa569e18a53e,debit,93.86,Card - Bistro 22,card
+T2181,2026-10-17,TOK_ACCT_e629c250888c3567,TOK_NAME_9acdaa569e18a53e,debit,215.17,Card - City Parking,card
+T2182,2026-10-22,TOK_ACCT_e629c250888c3567,TOK_NAME_9acdaa569e18a53e,debit,46.24,Card - Greenleaf Grocers,card
+T2183,2026-10-27,TOK_ACCT_e629c250888c3567,TOK_NAME_9acdaa569e18a53e,debit,29.47,Card - StreamBox Subscription,card
+T2184,2026-10-01,TOK_ACCT_aa229badc7b1411c,TOK_NAME_485ecd86ddb0f5b1,credit,1608.33,Payroll - Brightline Schools,ACH
+T2185,2026-10-03,TOK_ACCT_aa229badc7b1411c,TOK_NAME_485ecd86ddb0f5b1,debit,80.60,Card - Corner Pharmacy,card
+T2186,2026-10-03,TOK_ACCT_aa229badc7b1411c,TOK_NAME_485ecd86ddb0f5b1,debit,965.00,Rent / mortgage payment,ACH
+T2187,2026-10-07,TOK_ACCT_aa229badc7b1411c,TOK_NAME_485ecd86ddb0f5b1,debit,157.95,Card - StreamBox Subscription,card
+T2188,2026-10-09,TOK_ACCT_aa229badc7b1411c,TOK_NAME_485ecd86ddb0f5b1,debit,206.53,Card - StreamBox Subscription,card
+T2189,2026-10-10,TOK_ACCT_aa229badc7b1411c,TOK_NAME_485ecd86ddb0f5b1,debit,26.00,Card - Fuel Stop,card
+T2190,2026-10-11,TOK_ACCT_aa229badc7b1411c,TOK_NAME_485ecd86ddb0f5b1,debit,25.94,Card - Bistro 22,card
+T2191,2026-10-15,TOK_ACCT_aa229badc7b1411c,TOK_NAME_485ecd86ddb0f5b1,credit,1608.33,Payroll - Brightline Schools,ACH
+T2192,2026-10-19,TOK_ACCT_aa229badc7b1411c,TOK_NAME_485ecd86ddb0f5b1,debit,171.20,Card - Corner Pharmacy,card
+T2193,2026-10-22,TOK_ACCT_aa229badc7b1411c,TOK_NAME_485ecd86ddb0f5b1,debit,115.14,Card - Corner Pharmacy,card
+T2194,2026-10-01,TOK_ACCT_c01d4ffeb4daf257,TOK_NAME_424564c14f4dc648,credit,3923.33,Payroll - Northgate Medical Group,ACH
+T2195,2026-10-03,TOK_ACCT_c01d4ffeb4daf257,TOK_NAME_424564c14f4dc648,debit,2354.00,Rent / mortgage payment,ACH
+T2196,2026-10-07,TOK_ACCT_c01d4ffeb4daf257,TOK_NAME_424564c14f4dc648,debit,167.97,Card - Metro Transit,card
+T2197,2026-10-15,TOK_ACCT_c01d4ffeb4daf257,TOK_NAME_424564c14f4dc648,credit,3923.33,Payroll - Northgate Medical Group,ACH
+T2198,2026-10-17,TOK_ACCT_c01d4ffeb4daf257,TOK_NAME_424564c14f4dc648,debit,126.44,Card - City Parking,card
+T2199,2026-10-22,TOK_ACCT_c01d4ffeb4daf257,TOK_NAME_424564c14f4dc648,debit,238.85,Card - Bistro 22,card
+T2200,2026-10-26,TOK_ACCT_c01d4ffeb4daf257,TOK_NAME_424564c14f4dc648,debit,126.57,Card - Fuel Stop,card
+T2201,2026-10-26,TOK_ACCT_c01d4ffeb4daf257,TOK_NAME_424564c14f4dc648,debit,153.21,Card - StreamBox Subscription,card
+T2202,2026-10-01,TOK_ACCT_82df9e7b4065a67b,TOK_NAME_d960f9034de94fc3,credit,6848.33,Payroll - Self-employed,ACH
+T2203,2026-10-03,TOK_ACCT_82df9e7b4065a67b,TOK_NAME_d960f9034de94fc3,debit,138.65,Card - Corner Pharmacy,card
+T2204,2026-10-03,TOK_ACCT_82df9e7b4065a67b,TOK_NAME_d960f9034de94fc3,debit,4109.00,Rent / mortgage payment,ACH
+T2205,2026-10-04,TOK_ACCT_82df9e7b4065a67b,TOK_NAME_d960f9034de94fc3,debit,258.05,Card - Corner Pharmacy,card
+T2206,2026-10-11,TOK_ACCT_82df9e7b4065a67b,TOK_NAME_d960f9034de94fc3,debit,147.17,Card - Greenleaf Grocers,card
+T2207,2026-10-15,TOK_ACCT_82df9e7b4065a67b,TOK_NAME_d960f9034de94fc3,credit,6848.33,Payroll - Self-employed,ACH
+T2208,2026-10-16,TOK_ACCT_82df9e7b4065a67b,TOK_NAME_d960f9034de94fc3,debit,38.60,Card - Bistro 22,card
+T2209,2026-10-19,TOK_ACCT_82df9e7b4065a67b,TOK_NAME_d960f9034de94fc3,debit,241.77,Card - Fuel Stop,card
+T2210,2026-10-21,TOK_ACCT_82df9e7b4065a67b,TOK_NAME_d960f9034de94fc3,debit,165.60,Card - Bistro 22,card
+T2211,2026-10-22,TOK_ACCT_82df9e7b4065a67b,TOK_NAME_d960f9034de94fc3,debit,186.87,Card - Corner Pharmacy,card
+T2212,2026-10-26,TOK_ACCT_82df9e7b4065a67b,TOK_NAME_d960f9034de94fc3,debit,59.30,Card - Greenleaf Grocers,card

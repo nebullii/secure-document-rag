@@ -4,7 +4,7 @@ routed = exact-ID route first, then multi.
 routed+sql = transaction rows from Postgres first, then routed (needs AGENT_DB_URL).
 +rerank = top 20 re-scored by the local cross-encoder, then top k (routed+sql+rerank is what the graph runs).
 
-Usage: python eval/eval_retrieval.py [--split dev|test|all] [--k 5] [--rewrite]
+Usage: python eval/eval_retrieval.py [--split dev|test|all] [--k 5] [--rewrite] [--modes m1,m2] [--json out.json]
 """
 import argparse, csv, json, os, re
 from collections import defaultdict
@@ -68,7 +68,12 @@ def main():
     p.add_argument("--split", default="dev", choices=["dev", "test", "all"])
     p.add_argument("--k", type=int, default=5)
     p.add_argument("--rewrite", action="store_true", help="clean each question first, like the graph")
+    p.add_argument("--modes", default=",".join(MODES), help="comma-separated subset of " + " ".join(MODES))
+    p.add_argument("--json", help="write the scores here (eval/gate.py reads them)")
     args = p.parse_args()
+    modes = args.modes.split(",")
+    if unknown := set(modes) - set(MODES):
+        p.error(f"unknown modes: {sorted(unknown)}")
 
     rows = [json.loads(line) for line in open("eval/golden.jsonl")]
     rows = [r for r in rows if args.split == "all" or r["split"] == args.split]
@@ -80,8 +85,9 @@ def main():
         print("AGENT_DB_URL not set: routed+sql runs without the database")
     queries = search_queries(bedrock, rows, args.rewrite)
     reranker = rr.CrossEncoder()
+    results = {}
 
-    for mode in MODES:
+    for mode in modes:
         found, mrr, leaks, misses = 0, 0.0, 0, []
         rerank_checks = defaultdict(int)
         by_cat = defaultdict(lambda: [0, 0])          # category -> [found, total]
@@ -121,6 +127,12 @@ def main():
         print("  missed:", " ".join(misses) or "none")
         if rerank_checks:
             print("  rerank checks:", dict(rerank_checks))
+        results[mode] = {"recall": round(found / n, 4), "mrr": round(mrr / n, 4), "leaks": leaks,
+                         "answerable": n, "missed": misses}
+
+    if args.json:
+        with open(args.json, "w") as f:
+            json.dump({"split": args.split, "k": args.k, "rewrite": args.rewrite, "modes": results}, f, indent=2)
 
 
 if __name__ == "__main__":

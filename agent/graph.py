@@ -8,7 +8,7 @@ from typing import Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 from langgraph.runtime import Runtime
 
-from generate import check, generate
+import generate as gen
 from observe import observed
 from retrieve import make_clients, retrieve_routed
 import rerank as rr
@@ -30,7 +30,7 @@ class State(TypedDict, total=False):      # data that changes, shared by the nod
     chunks: list[dict]
     answer: str
     citations: list[int]
-    guard: str            # 'passed' or why the answer was blocked
+    guard: str            # 'passed' or why the answer was blocked (quote_not_found, unsupported_number, ...)
     usage: dict           # token counts, for cost
 
 @dataclass(frozen=True)                   # fixed for this run; the LLM cannot change it
@@ -90,14 +90,13 @@ def after_retrieve(state: State):         # conditional edge: picks the next nod
 
 def generate_node(state: State, runtime: Runtime[Context]):
     try:
-        out, usage = generate(runtime.context.bedrock, state["question"], state["chunks"])
+        out, usage = gen.generate(runtime.context.bedrock, state["question"], state["chunks"])
     except ValueError:                    # broken output never reaches the user
         return {"guard": "bad_schema", "citations": []}
-    guard = check(out, state["chunks"])
-    cites = [n for n in out["citations"] if type(n) is int]   # only numbers reach the log
-    update = {"guard": guard, "citations": cites, "usage": usage}
+    guard = gen.check(out, state["chunks"], state["question"])   # quotes and numbers checked in code, not trusted
+    update = {"guard": guard, "citations": gen.citations(out), "usage": usage}
     if guard == "passed":
-        update["answer"] = out["answer"]
+        update["answer"] = gen.answer_text(out)   # built only from checked claims
     return update
 
 

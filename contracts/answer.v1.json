@@ -1,0 +1,28 @@
+{
+  "name": "answer",
+  "version": 1,
+  "description": "What generate must return (forced tool call). The user sees only claims whose quote and numbers pass generate.check(); the answer text is built from them in code.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "answered": {
+        "type": "boolean",
+        "description": "false if the sources do not answer the question"
+      },
+      "claims": {
+        "type": "array",
+        "description": "One entry per fact in the answer. Empty when answered is false.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text":   {"type": "string",  "description": "One sentence of the answer"},
+            "source": {"type": "integer", "description": "Number of the source that supports it, for example 2"},
+            "quote":  {"type": "string",  "description": "Words copied exactly from that source that prove the sentence"}
+          },
+          "required": ["text", "source", "quote"]
+        }
+      }
+    },
+    "required": ["answered", "claims"]
+  }
+}

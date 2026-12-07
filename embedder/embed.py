@@ -21,7 +21,16 @@ OPENSEARCH_ENDPOINT = os.environ.get("OPENSEARCH_ENDPOINT", "")
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "1000"))
 BATCH_SIZE = int(os.environ.get("BATCH_SIZE", "50"))
 WORKERS = int(os.environ.get("WORKERS", "4"))
-CONTRACT = pathlib.Path(__file__).parent / "contracts" / "search_chunks.v2.json"
+def contract_path(name):
+    """contracts/ sits next to this file inside the image, and at the repo root in development."""
+    here = pathlib.Path(__file__).parent
+    for folder in (here / "contracts", here.parent / "contracts"):
+        if (folder / name).exists():
+            return folder / name
+    raise FileNotFoundError(f"contract {name} not found")
+
+
+CONTRACT = contract_path("search_chunks.v2.json")
 
 COLUMNS = ["chunk_id", "doc_id", "version", "doc_type", "sensitivity", "allowed_roles", "is_active",
            "effective_date", "section", "page", "source_key", "text", "embed_text", "embed_status"]

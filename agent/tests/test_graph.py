@@ -5,9 +5,10 @@ import pytest
 
 import graph
 from generate import generate
+import generate as gen
 
 SECRET = "SSN 123-45-6789"
-GOOD = {"answered": True, "answer": SECRET, "citations": [1]}
+GOOD = {"answered": True, "claims": [{"text": SECRET, "source": 1, "quote": SECRET}]}
 seen = []                                  # what retrieve was asked to search for
 
 
@@ -43,7 +44,7 @@ def run(monkeypatch, caplog, role, scores, fail=None, model=GOOD, rewriter=None,
     monkeypatch.setattr(graph.sql, "lookup", fake_lookup)
     monkeypatch.setattr(graph.rw, "rewrite", fake_rewrite)
     monkeypatch.setattr(graph, "retrieve_routed", fake_retrieve)
-    monkeypatch.setattr(graph, "generate", fake_generate)
+    monkeypatch.setattr(graph.gen, "generate", fake_generate)
     caplog.set_level(logging.INFO, logger="agent")
     ctx = graph.Context(role, None, None, "req-1", db, reranker)
     return graph.build_graph().invoke({"question": question}, context=ctx)
@@ -95,10 +96,16 @@ def test_good_answer_is_returned_and_logged_without_text(monkeypatch, caplog):
     assert all(SECRET not in json.dumps(l) for l in lines(caplog))   # no PII, no answer text
 
 
+def claim(text=SECRET, source=1, quote=SECRET):
+    return {"answered": True, "claims": [{"text": text, "source": source, "quote": quote}]}
+
+
 @pytest.mark.parametrize("model, reason", [
-    ({"answered": True, "answer": SECRET, "citations": [7]}, "bad_citation"),   # source we never sent
-    ({"answered": True, "answer": SECRET, "citations": []}, "bad_citation"),    # no source at all
-    ({"answered": False, "answer": "", "citations": []}, "no_answer"),
+    (claim(source=7), "bad_citation"),                                  # source we never sent
+    ({"answered": True, "claims": []}, "no_claims"),                    # no evidence at all
+    ({"answered": False, "claims": []}, "no_answer"),
+    (claim(quote="a quote that is not in the source"), "quote_not_found"),   # made-up evidence
+    (claim(text="SSN 999-99-9999", quote=SECRET), "unsupported_number"),     # number not in source
     (ValueError("schema"), "bad_schema"),
 ])
 def test_blocked_answer_becomes_refusal(monkeypatch, caplog, model, reason):
@@ -202,8 +209,10 @@ CHUNK = [{"doc_id": "D", "page": 1, "text": "t"}]
 @pytest.mark.parametrize("tool_inputs", [
     [],                                                                  # no tool call
     [GOOD, GOOD],                                                        # two tool calls
-    [{"answered": "yes", "answer": "a", "citations": [1]}],              # wrong type
-    [{"answered": True, "answer": "a"}],                                 # missing field
+    [{"answered": "yes", "claims": []}],                                 # wrong type
+    [{"answered": True}],                                                # missing claims
+    [{"answered": True, "claims": [{"text": "a", "source": "1", "quote": "q"}]}],   # source not int
+    [{"answered": True, "claims": [{"text": "a", "source": 1}]}],        # missing quote
 ])
 def test_generate_rejects_broken_output(tool_inputs):
     with pytest.raises(ValueError):

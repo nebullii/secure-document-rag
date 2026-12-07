@@ -14,7 +14,16 @@ import pyarrow as pa
 from deltalake import DeltaTable, write_deltalake
 from deltalake.exceptions import DeltaError, TableNotFoundError
 
-CONTRACT = pathlib.Path(__file__).parent / "contracts" / "silver_chunks.v1.json"
+def contract_path(name):
+    """contracts/ sits next to this file inside the image, and at the repo root in development."""
+    here = pathlib.Path(__file__).parent
+    for folder in (here / "contracts", here.parent / "contracts"):
+        if (folder / name).exists():
+            return folder / name
+    raise FileNotFoundError(f"contract {name} not found")
+
+
+CONTRACT = contract_path("silver_chunks.v1.json")
 TYPES = {"string": pa.string(), "int32": pa.int32(), "float64": pa.float64(),
          "bool": pa.bool_(), "list<string>": pa.list_(pa.string())}
 SAFE_ID = re.compile(r"^[A-Za-z0-9._:-]+$")  # doc_id/version go into SQL predicates: allow-list only

@@ -199,7 +199,8 @@ Backlog:
 ## Where things live
 
 ```text
-worker/     extract, pii, chunk, store, load_transactions, retire_doc + tests + data contracts
+worker/     extract, pii, chunk, store, load_transactions, retire_doc + tests
+contracts/  data and output contracts: silver_chunks, search_chunks (index), answer (LLM output)
 embedder/   Titan embeddings into OpenSearch
 retriever/  hybrid search, ID route, reranker + tests
 agent/      LangGraph graph, rewrite, sql_tool, generate, observe + tests

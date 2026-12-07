@@ -5,7 +5,7 @@ name: ci
 on:
   pull_request:
     branches: [main]
-    paths: ["agent/**", "retriever/**", "eval/**", "worker/**", "embedder/**", "k8s/postgres.yaml", ".github/workflows/**"]
+    paths: ["agent/**", "retriever/**", "eval/**", "worker/**", "embedder/**", "contracts/**", "k8s/postgres.yaml", ".github/workflows/**"]
   push:
     branches: [main]
   workflow_dispatch:
@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: worker tests in the same image Kubernetes runs (test stage)
         run: |
-          docker build --target test -t worker-test worker
+          docker build -f worker/Dockerfile --target test -t worker-test .
           docker run --rm -v "$PWD/data/raw:/data:ro" -e DATA_DIR=/data worker-test   # sample files, as deploy.sh does
 
   eval-gate:
